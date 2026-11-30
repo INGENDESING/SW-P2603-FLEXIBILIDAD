@@ -37,5 +37,5 @@
 \contentsline {section}{\numberline {8}Conclusiones}{21}{section.8}%
 \contentsline {section}{\numberline {9}Recomendaciones}{21}{section.9}%
 \let \numberline \tmptocnumberline 
-\contentsline {section}{\numberline {Ap\'{e}ndice~A}Resultados Graficos del Modelo (CAESAR II)}{22}{appendix.Alph1}%
-\contentsline {section}{\numberline {Ap\'{e}ndice~B}Documentos Tecnicos Consultados}{22}{appendix.Alph2}%
+\contentsline {section}{\numberline {Ap\'{e}ndice~A}Resultados Graficos del Modelo (CAESAR II)}{22}{section.A}%
+\contentsline {section}{\numberline {Ap\'{e}ndice~B}Documentos Tecnicos Consultados}{22}{section.B}%

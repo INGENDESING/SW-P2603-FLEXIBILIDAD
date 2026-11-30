@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.6.3)  10 OCT 2026 17:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.6.3)  30 NOV 2026 11:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2268,9 +2268,6 @@ LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
 (Font)              scaled to size 5.5pt on input line 19.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 10.0pt on input line 22.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 59.
@@ -2279,9 +2276,6 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 59.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 6.0pt on input line 59.
 
@@ -2295,9 +2289,6 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 24.88pt on input line 14.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 12.0pt on input line 25.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 72.
@@ -2306,9 +2297,6 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 72.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
@@ -2416,9 +2404,6 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (sections/02_resumen.tex) (sections/03_nomenclatura.tex
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 14.0pt on input line 2.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 32.
@@ -2427,9 +2412,6 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 32.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
@@ -2440,8 +2422,6 @@ l.32
 
 {C:/Users/ingen/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/newtx/ntx-ot1-tlf
 .enc}]
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 58.
@@ -2450,19 +2430,12 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 58.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[2])
+ [2])
 (C:\Users\ingen\OneDrive\1.0 PROYECTOS DML\CARTON COLOMBIA\P2603 SW-K60\9.0 Fle
 xibilidad\ISOS ANALISIS FLEXIBILIDAD\informes\SIM-023\build\I24.104-PP30-PP01-P
 -DOCS-191.toc
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 41.
@@ -2471,11 +2444,7 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 41.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[3])
+ [3])
 \tf@toc=\write6
 \openout6 = `I24.104-PP30-PP01-P-DOCS-191.toc'.
 
@@ -2495,9 +2464,6 @@ xibilidad\ISOS ANALISIS FLEXIBILIDAD\informes\SIM-023\build\I24.104-PP30-PP01-P
 -DOCS-191.lof
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 10.
@@ -2506,16 +2472,9 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 10.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[4])
+ [4])
 \tf@lof=\write8
 \openout8 = `I24.104-PP30-PP01-P-DOCS-191.lof'.
-
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
 
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
@@ -2525,18 +2484,11 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 26.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[5] (sections/04_introduccion.tex
+ [5] (sections/04_introduccion.tex
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/it' will be
 (Font)              scaled to size 12.0pt on input line 70.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/it' will be
 (Font)              scaled to size 11.0pt on input line 70.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 83.
@@ -2545,20 +2497,13 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 83.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[6]
+ [6]
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
 (Font)              scaled to size 12.0pt on input line 100.
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
 (Font)              scaled to size 8.8pt on input line 100.
 LaTeX Font Info:    Font shape `OT1/minntx/b/n' will be
 (Font)              scaled to size 6.6pt on input line 100.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 162.
@@ -2567,13 +2512,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 162.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[7]) (sections/05_objetivos.tex) (sections/06_alcance.tex
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [7])
+(sections/05_objetivos.tex) (sections/06_alcance.tex
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 24.
@@ -2582,13 +2522,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 24.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[8]) (sections/07_bases_disenio.tex
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [8])
+(sections/07_bases_disenio.tex
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 34.
@@ -2597,13 +2532,7 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 34.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[9]
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [9]
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 98.
@@ -2612,13 +2541,7 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 98.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[10]
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [10]
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 98.
@@ -2627,11 +2550,7 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 98.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[11] (assets/tab_casos.tex
+ [11] (assets/tab_casos.tex
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 10.95pt on input line 3.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
@@ -2694,9 +2613,8 @@ LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
 (Font)              scaled to size 8.0pt on input line 6.
 LaTeX Font Info:    Font shape `TS1/ntxtlf/m/n' will be
 (Font)              scaled to size 6.1pt on input line 6.
-)) (sections/08_metodologia.tex
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+))
+(sections/08_metodologia.tex
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 25.
@@ -2705,11 +2623,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 25.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[12]) (sections/09_resultados.tex (assets/tab_desplazamientos_max.tex)
+ [12]) (sections/09_resultados.tex
+(assets/tab_desplazamientos_max.tex)
 <assets/fig_desplazamientos.png, id=432, 578.16pt x 303.534pt>
 File: assets/fig_desplazamientos.png Graphic file (type png)
 <use assets/fig_desplazamientos.png>
@@ -2728,9 +2643,6 @@ File: assets/graf_desplazamiento.png Graphic file (type png)
 Package pdftex.def Info: assets/graf_desplazamiento.png  used on input line 39.
 
 (pdftex.def)             Requested size: 411.14528pt x 191.05676pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 45.
@@ -2739,13 +2651,7 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 45.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[13]
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [13]
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 45.
@@ -2754,12 +2660,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 45.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[14 <./assets/fig_desplazamientos.png> <./assets/graf_desplazamiento.png (PNG c
-opy)>]
+ [14 <./assets/fig_desplazamientos.png> <./assets/graf_desplazamiento.png (PNG 
+copy)>]
 <assets/fig_esfuerzos.png, id=449, 578.16pt x 303.534pt>
 File: assets/fig_esfuerzos.png Graphic file (type png)
 <use assets/fig_esfuerzos.png>
@@ -2771,28 +2673,10 @@ File: assets/graf_stress_percent.png Graphic file (type png)
 Package pdftex.def Info: assets/graf_stress_percent.png  used on input line 63.
 
 (pdftex.def)             Requested size: 411.14528pt x 216.90518pt.
- (assets/tab_esfuerzos_critico.tex
-ignored: Infinite glue shrinkage found in box being sp
-lit
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
 
-File: logos/logo1.png Graphic file (type png)
-<use logos/logo1.png>
-Package pdftex.def Info: logos/logo1.png  used on input line 420.
-(pdftex.def)             Requested size: 56.90265pt x 21.75862pt.
-File: logos/logo2.png Graphic file (type png)
-<use logos/logo2.png>
-Package pdftex.def Info: logos/logo2.png  used on input line 420.
-(pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[15 <./assets/fig_esfuerzos.png>]
+(assets/tab_esfuerzos_critico.tex
 ignored: Infinite glue shrinkage found in box being spl
 it
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 420.
@@ -2801,14 +2685,19 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 420.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[16]
+ [15 <./assets/fig_esfuerzos.png>]
+ignored: Infinite glue shrinkage found in box being sp
+lit
+File: logos/logo1.png Graphic file (type png)
+<use logos/logo1.png>
+Package pdftex.def Info: logos/logo1.png  used on input line 420.
+(pdftex.def)             Requested size: 56.90265pt x 21.75862pt.
+File: logos/logo2.png Graphic file (type png)
+<use logos/logo2.png>
+Package pdftex.def Info: logos/logo2.png  used on input line 420.
+(pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
+ [16]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 420.
@@ -2817,14 +2706,9 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 420.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 
 [17]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 420.
@@ -2833,14 +2717,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 420.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[18]
+ [18]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 620.
@@ -2849,14 +2727,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 620.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[19]
+ [19]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 620.
@@ -2865,14 +2737,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 620.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[20]
+ [20]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 620.
@@ -2881,14 +2747,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 620.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[21]
+ [21]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 620.
@@ -2897,14 +2757,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 620.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[22]
+ [22]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 674.
@@ -2913,14 +2767,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 674.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[23]
+ [23]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 674.
@@ -2929,14 +2777,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 674.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[24]
+ [24]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 674.
@@ -2945,14 +2787,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 674.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[25]
+ [25]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 674.
@@ -2961,14 +2797,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 674.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[26]
+ [26]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 674.
@@ -2977,13 +2807,7 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 674.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[27])
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [27])
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 71.
@@ -2992,15 +2816,10 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 71.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[28] (assets/tab_restricciones_ope.tex
-ignored: Infinite glue shrinkage found in box bein
-g split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [28]
+(assets/tab_restricciones_ope.tex
+ignored: Infinite glue shrinkage found in box being spl
+it
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 95.
@@ -3009,15 +2828,9 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 95.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[29 <./assets/graf_stress_percent.png (PNG copy)>]
-ignored: Infinite glue shrinkage found
- in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [29 <./assets/graf_stress_percent.png (PNG copy)>]
+ignored: Infinite glue shrinkage foun
+d in box being split
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 95.
@@ -3026,15 +2839,9 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 95.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[30]) (assets/tab_restricciones_sus.tex
-ignored: Infinite glue shrinkage found in box bei
-ng split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [30]) (assets/tab_restricciones_sus.tex
+ignored: Infinite glue shrinkage found in box be
+ing split
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 95.
@@ -3043,15 +2850,10 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 95.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[31]) (assets/tab_restricciones_exp.tex
-ignored: Infinite glue shrinkage found in box bei
-ng split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [31])
+(assets/tab_restricciones_exp.tex
+ignored: Infinite glue shrinkage found in box being spl
+it
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 95.
@@ -3060,14 +2862,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 95.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[32]
+ [32]
 ignored: Infinite glue shrinkage found in box being split
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 95.
@@ -3076,11 +2872,7 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 95.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[33])
+ [33])
 <assets/graf_nodos_soporte.png, id=555, 2561.57pt x 1190.4475pt>
 File: assets/graf_nodos_soporte.png Graphic file (type png)
 <use assets/graf_nodos_soporte.png>
@@ -3104,9 +2896,6 @@ File: assets/graf_nodos_soporte_4.png Graphic file (type png)
 Package pdftex.def Info: assets/graf_nodos_soporte_4.png  used on input line 12
 0.
 (pdftex.def)             Requested size: 411.14528pt x 191.05676pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 126.
@@ -3115,13 +2904,7 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 126.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[34 <./assets/graf_nodos_soporte.png (PNG copy)>]
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [34 <./assets/graf_nodos_soporte.png (PNG copy)>]
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 126.
@@ -3130,21 +2913,14 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 126.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[35 <./assets/graf_nodos_soporte_2.png (PNG copy)> <./assets/graf_nodos_soporte
-_3.png (PNG copy)> <./assets/graf_nodos_soporte_4.png (PNG copy)>]
+ [35 <./assets/graf_nodos_soporte_2.png (PNG copy)> <./assets/graf_nodos_soport
+e_3.png (PNG copy)> <./assets/graf_nodos_soporte_4.png (PNG copy)>]
 <assets/PCF119.png, id=571, 1248.91594pt x 545.78906pt>
 File: assets/PCF119.png Graphic file (type png)
 <use assets/PCF119.png>
 Package pdftex.def Info: assets/PCF119.png  used on input line 134.
 (pdftex.def)             Requested size: 459.51054pt x 200.80617pt.
-)
-(sections/10_analisis.tex (assets/tab_top5_ratio.tex)
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+) (sections/10_analisis.tex (assets/tab_top5_ratio.tex)
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 38.
@@ -3153,14 +2929,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 38.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[36 <./assets/PCF119.png>]) (sections/11_conclusiones.tex)
-(sections/12_recomendaciones.tex
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
+ [36 <./assets/PCF119.png>]) (sections/11_conclusiones.tex) (sections/12_recome
+ndaciones.tex
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 1.
@@ -3169,16 +2939,11 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 1.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 
 [37])
 (C:\Users\ingen\OneDrive\1.0 PROYECTOS DML\CARTON COLOMBIA\P2603 SW-K60\9.0 Fle
 xibilidad\ISOS ANALISIS FLEXIBILIDAD\informes\SIM-023\build\I24.104-PP30-PP01-P
 -DOCS-191.bbl
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 1.
@@ -3187,19 +2952,13 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 1.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[38]
+ [38]
 Underfull \hbox (badness 1609) in paragraph at lines 20--24
 []\T1/ntxtlf/m/n/12 (+20) The En-gi-nee-ring Tool-Box, Fi-xed pi-pes -- stress 
 vs. chan-ge in tem-pe-ra-tu-re, [][]$\T1/ntxtt/m/n/12 https :
  []
 
 ) (sections/13_anexos.tex
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 16.
@@ -3208,16 +2967,10 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 16.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
-
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[39]
+ [39]
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 10.95pt on input line 27.
 )
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
 File: logos/logo1.png Graphic file (type png)
 <use logos/logo1.png>
 Package pdftex.def Info: logos/logo1.png  used on input line 46.
@@ -3226,11 +2979,8 @@ File: logos/logo2.png Graphic file (type png)
 <use logos/logo2.png>
 Package pdftex.def Info: logos/logo2.png  used on input line 46.
 (pdftex.def)             Requested size: 56.90211pt x 19.46964pt.
+ [40]
 
-Overfull \vbox (8.48424pt too high) has occurred while \output is active []
-
-
-[40] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 
 (C:\Users\ingen\OneDrive\1.0 PROYECTOS DML\CARTON COLOMBIA\P2603 SW-K60\9.0 Fle
@@ -3250,7 +3000,7 @@ anged.
 Here is how much of TeX's memory you used:
  42039 strings out of 467683
  831858 string characters out of 5414722
- 1395722 words of memory out of 5000000
+ 1395701 words of memory out of 5000000
  69939 multiletter control sequences out of 15000+600000
  781147 words of font info for 367 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -3267,7 +3017,7 @@ ublic/newtx/ztmr.pfb><C:/Users/ingen/AppData/Local/Programs/MiKTeX/fonts/type1/
 public/newtx/ztmri.pfb>
 Output written on "C:\Users\ingen\OneDrive\1.0 PROYECTOS DML\CARTON COLOMBIA\P2
 603 SW-K60\9.0 Flexibilidad\ISOS ANALISIS FLEXIBILIDAD\informes\SIM-023\build\I
-24.104-PP30-PP01-P-DOCS-191.pdf" (42 pages, 3854674 bytes).
+24.104-PP30-PP01-P-DOCS-191.pdf" (42 pages, 3853600 bytes).
 PDF statistics:
  695 PDF objects out of 1000 (max. 8388607)
  127 named destinations out of 1000 (max. 500000)

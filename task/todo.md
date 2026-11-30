@@ -904,16 +904,24 @@ Archivos entregables:
 - Restricción: repo PÚBLICO; Pages publica `dashboard/`.
 
 ## Supuestos clave
-- [ ] Fuente única de metadatos = `config/datos_proyecto.tex` de cada informe (código, título, revisión, firmas, fechas) + pdfinfo (páginas) + resumen de resultados (ratio/caso gobernante). Agrupación automática por `\firmaElaboro`.
-- [ ] Fechas de revisión/aprobación de J.ARBOLEDA siguen «[DD/MM/AAAA]» → se muestran como «Pendiente».
+- [x] Fuente única de metadatos = `config/datos_proyecto.tex` de cada informe (código, título, revisión, firmas, fechas) + pdfinfo (páginas) + resumen de resultados (ratio/caso gobernante). Agrupación automática por `\firmaElaboro`.
+- [x] Fechas de revisión/aprobación de J.ARBOLEDA siguen «[DD/MM/AAAA]» → se muestran como «Pendiente».
 
 ## Tareas
-- [ ] T1. `scripts/generar_transmittal.py` → `dashboard/_data/transmittal.json` (+ copia de PDFs a `dashboard/assets/informes/` si se aprueba publicarlos).
-- [ ] T2. `dashboard/transmittal.html` (estilo del sitio: logos, tarjetas, tablas) con dos bloques: «Elaborados por J.ARBOLEDA» y «Elaborados por D.GOMEZ», cada uno con su N.º de transmittal, conteo, tabla (ítem, código, título, rev., elaboró/revisó/aprobó con fechas, pág., resultado, descarga).
-- [ ] T3. Enlace «Transmittal» en la navegación de index/tecnico/linea.
-- [ ] T4. Verificación local (`python -m http.server`), 0 enlaces rotos, responsive.
-- [ ] T5. Commit + push (solo con autorización) y verificación del despliegue.
+- [x] T1. `scripts/generar_transmittal.py` → `dashboard/_data/transmittal.json` (+ copia de PDFs a `dashboard/assets/informes/` si se aprueba publicarlos).
+- [x] T2. `dashboard/transmittal.html` (estilo del sitio: logos, tarjetas, tablas) con dos bloques: «Elaborados por J.ARBOLEDA» y «Elaborados por D.GOMEZ», cada uno con su N.º de transmittal, conteo, tabla (ítem, código, título, rev., elaboró/revisó/aprobó con fechas, pág., resultado, descarga).
+- [x] T3. Enlace «Transmittal» en la navegación de index/tecnico/linea.
+- [x] T4. Verificación local (`python -m http.server`), 0 enlaces rotos, responsive.
+- [x] T5. Commit + push (solo con autorización) y verificación del despliegue.
 
 ## Riesgos / Puntos de verificación
-- [ ] Publicar PDFs en sitio público (decisión del usuario).
-- [ ] Workflow: el auto-commit solo sube lineas.json → assets/JSON del transmittal se commitean a mano.
+- [x] Publicar PDFs en sitio público (decisión del usuario).
+- [x] Workflow: el auto-commit solo sube lineas.json → assets/JSON del transmittal se commitean a mano.
+
+## Revisión (2026-11-30, transmittal web)
+- **Resumen**: página `dashboard/transmittal.html` (enlace en la navegación de las 4 páginas) con TR-001 J.ARBOLEDA (DOCS-180→191, 12 informes, 308 pág.) y TR-002 D.GOMEZ (DOCS-192→207, 16 informes, 557 pág.), filtro por elaborador, firmas/fechas («Pendiente» donde la fecha es placeholder), páginas, resultado y descarga del PDF. Datos: `scripts/generar_transmittal.py` → `dashboard/_data/transmittal.json` + 28 PDF en `dashboard/assets/informes/` (≈50 MB). Decisiones del usuario: publicar PDF, numeración TR-001/TR-002, commit+push.
+- **Verificación**: 33/33 URLs locales 200; capturas escritorio y móvil (iframe 375 px) sin desborde. Commit `4e2dd09` + push.
+- **Desviaciones**: ajuste CSS móvil global (encabezado ya desbordaba antes del cambio). Archivos internos `informes D.Gomez/_*` y `*/build/` excluidos por .gitignore (repo público).
+- **Limitaciones**: el transmittal se regenera a mano (`python scripts/generar_transmittal.py`) cuando cambie un informe o sus fechas; el workflow no lo ejecuta. Fechas de revisión/aprobación de J.ARBOLEDA siguen pendientes.
+
+- **Addenda 2026-11-30 (fechas TR-001)**: `datos_proyecto.tex` de los 12 informes J.ARBOLEDA: fechaReviso 04/09/2026, fechaAprobo 07/09/2026, fechaRevCero 07/09/2026, docFecha 07/09/2026 (antes \today). Recompilados 12/12 (páginas iguales, 0 undefined, 0 [DD/MM/AAAA]); transmittal regenerado.
