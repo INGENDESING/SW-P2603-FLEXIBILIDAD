@@ -52428,7 +52428,7 @@
       "job_name": "P2603-PR-SIM-021",
       "nombre": "17.0 TUBERIA DESCARGA DESDE PMTUB6-094-PUB-6",
       "carpeta": "17.0 TUBERIA DESCARGA DESDE PMTUB6-094-PUB-6",
-      "isometrico": null,
+      "isometrico": "assets/iso/PCF-302.JPG",
       "reporte_md": "assets/md/P2603-PR-SIM-021.md",
       "resultados_graficos": null,
       "fecha_analisis": "2026-10-06",
