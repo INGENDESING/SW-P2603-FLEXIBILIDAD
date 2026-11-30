@@ -1,0 +1,144 @@
+% ===================== RESULTADOS =====================
+\section{Resultados}
+\label{sec:resultados}
+
+Los resultados se extrajeron programáticamente del reporte de salida de
+CAESAR II v15 de la línea PCF 207 (fecha de análisis: 04/10/2026). El
+reporte incluye los esfuerzos de los casos 1 (HYD), 5 (SUS) y 7 (EXP), los
+desplazamientos de los casos 2 y 6 (OPE) y las cargas en restricciones de los
+casos 1 (HYD), 8 y 9 (OPE). Los esfuerzos se expresan en \si{MPa}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos}
+\label{ssec:desplazamientos}
+
+La Tabla~\ref{tab:desplaz-max} resume los desplazamientos máximos, con signo y
+nodo, de los casos 2 (OPE) W+T1+P1 y 6 (OPE) L6=L2-L3, y la
+Figura~\ref{fig:desplazamientos} presenta el perfil nodal de $DX$, $DY$ y $DZ$
+del caso 2. El desplazamiento máximo es de \num{9.446}~\si{mm} en la
+dirección $+Z$ en el nodo 169 (caso 2) y de \num{9.358}~\si{mm} en el mismo
+nodo para el efecto térmico aislado del caso 6; la similitud de ambos valores
+indica que el movimiento es esencialmente térmico y corresponde a la
+dilatación del tramo elevado orientado según $Z$, que empuja el codo del nodo
+170 y el extremo superior de la subida (nodo 160, $DZ = 8.725$~\si{mm}). En
+el desvío de los nodos 180 a 210 el caso 2 registra $DX = -6.541$~\si{mm} y
+$DY = -7.375$~\si{mm} en el nodo 210; de este último, solo
+\num{-1.148}~\si{mm} corresponden al efecto térmico (caso 6), y el resto,
+unos 6.2~\si{mm}, es la flecha por peso del vano sin soporte comprendido entre
+los apoyos de los nodos 175 y 220, de 6.8~\si{m} de longitud desarrollada.
+En operación la tubería se separa de los apoyos de los nodos 151
+($DY = 1.177$~\si{mm}) y 360 ($DY = 3.466$~\si{mm}), y las restricciones $Z$
+de los nodos 151 y 290 alcanzan desplazamientos de \num{3.000}~\si{mm} y
+\num{-3.000}~\si{mm}, iguales a su holgura, y entran en contacto. Las guías
+de los nodos 175 y 260, la restricción $X$ del nodo 360 y la restricción $Z$
+del nodo 370 no cierran su holgura de 3.0~\si{mm} (desplazamiento lateral
+máximo de 2.74~\si{mm}, en la guía del nodo 175).
+
+\input{assets/tab_desplazamientos_max.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_desplazamientos.png}
+    \caption{Perfil de desplazamientos nodales $DX$, $DY$ y $DZ$, caso 2 (OPE) W+T1+P1. Nodos en el orden del modelo.}
+    \label{fig:desplazamientos}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Esfuerzos}
+\label{ssec:esfuerzos}
+
+La Tabla~\ref{tab:cumplimiento} presenta el resultado de la verificación de
+esfuerzos de los tres casos con admisible de código. Los tres casos cumplen:
+el caso 1 (HYD) WW+HP alcanza 30.8~\% en el nodo 158 (\num{53.1}~\si{MPa}
+frente a \num{172.4}~\si{MPa}); el caso 5 (SUS) W+P1, 54.0~\% en el nodo 158
+(\num{62.2}~\si{MPa} frente a \num{115.1}~\si{MPa}); y el caso 7 (EXP)
+L7=L2-L5, 43.2~\% en el nodo 10 (\num{114.2}~\si{MPa} frente a
+\num{264.5}~\si{MPa}). El caso gobernante es el 5 (SUS).
+
+\input{assets/tab_cumplimiento.tex}
+
+La Figura~\ref{fig:esfuerzos} muestra la relación de utilización nodo a nodo
+de los tres casos. El caso sostenido presenta sus máximos en el codo de los
+nodos 158 a 160, en lo alto de la subida (entre 44.8~\% y 54.0~\%), en el
+apoyo del nodo 220 (42.5~\%) y en el codo del nodo 280, al pie del lazo
+vertical (40.4~\%), y permanece por debajo de 32~\% en el resto de la línea;
+el caso hidrostático reproduce la misma forma con menor amplitud, porque su
+admisible es mayor; y el caso de expansión tiene un pico aislado en la te del
+nodo 10 (43.2~\%) y no supera 22~\% en ningún otro nodo.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_esfuerzos.png}
+    \caption{Relación entre el esfuerzo de código y el admisible por nodo para los casos 1 (HYD), 5 (SUS) y 7 (EXP). La línea discontinua indica el límite de 100~\%.}
+    \label{fig:esfuerzos}
+\end{figure}
+
+La Tabla~\ref{tab:top5-ratio} lista los cinco nodos de mayor relación de
+utilización del caso gobernante. En el nodo 158 el esfuerzo de flexión
+(\num{50.34}~\si{MPa}) aporta la mayor parte del esfuerzo de código
+(\num{62.23}~\si{MPa}), con un SIF en el plano de 4.063, propio de un codo de
+pared delgada; el resto corresponde al esfuerzo longitudinal de presión
+($S_{LP} = 12.39$~\si{MPa}). Los nodos 159 y 160 del mismo codo alcanzan
+50.1~\% y 44.8~\%, y los nodos 220 y 280, 42.5~\% y 40.4~\%. Las tablas
+completas de esfuerzos por nodo de los tres casos se presentan en el
+\ref{appendix:esfuerzos}.
+
+\input{assets/tab_top5_ratio.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Cargas en Restricciones}
+\label{ssec:restricciones}
+
+La Tabla~\ref{tab:soportes} lista las restricciones del modelo. Las
+Tablas~\ref{tab:restricciones-c8} y~\ref{tab:restricciones-c9} presentan las
+cargas de las envolventes de operación, casos 8 (máximo algebraico) y 9
+(mínimo algebraico) de los casos 2 y 3; las cargas del caso 1 (HYD) se
+presentan en el \ref{appendix:restricciones}. Las restricciones con
+holgura (GUI w/gap, X w/gap y Z w/gap) y los apoyos unidireccionales (+Y)
+hacen que el análisis sea no lineal: una restricción con holgura transmite
+carga solo cuando el desplazamiento cierra su holgura de 3.0~\si{mm}, y un
+apoyo +Y deja de transmitirla cuando la tubería se levanta.
+
+\input{assets/tab_soportes.tex}
+
+\input{assets/tab_restricciones_c8.tex}
+
+\input{assets/tab_restricciones_c9.tex}
+
+Las cargas máximas corresponden al anclaje del nodo 420, con
+$M_Z = \num{-8084}$~\si{N.m}, $F_Y = \num{-6303}$~\si{N} y
+$F_X = \num{-1487}$~\si{N} en el caso 9, frente a $M_Z = \num{-241}$~\si{N.m}
+en el caso 1 (HYD), y al anclaje del nodo 70, con $F_Y = \num{-5189}$~\si{N}
+y $M_Z = \num{-2032}$~\si{N.m} en el caso 9 y $M_Y = \num{1296}$~\si{N.m} en
+el caso 8. La mayor carga vertical de un apoyo en operación es la del nodo 20
+($F_Y = \num{-9475}$~\si{N}, caso 9), seguida de los nodos 220
+($F_Y = \num{-7146}$~\si{N}) y 370 ($F_Y = \num{-6405}$~\si{N}); el apoyo del
+nodo 20 registra además una fuerza de fricción $F_X = \num{2516}$~\si{N} en
+el caso 8. Los apoyos de los nodos 151 y 360 registran $F_Y = 0$ en el caso
+8, lo que confirma su despegue en operación, y las restricciones $Z$ de los
+nodos 151 ($F_Z = \num{2284}$~\si{N}, caso 8) y 290
+($F_Z = \num{-818}$~\si{N}, caso 9) transmiten carga al cerrar su holgura. En
+el caso 1 (HYD) la mayor carga vertical se registra en el apoyo del nodo 360,
+con $F_Y = \num{-6876}$~\si{N}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Figuras del Modelo}
+\label{ssec:figuras}
+
+La Figura~\ref{fig:modelo3d} presenta el trazado de la línea en el modelo de
+diseño, del que se obtuvo la geometría del análisis. Se distinguen el
+conjunto inferior con válvulas, la subida hacia el nivel elevado, el
+recorrido horizontal con sus desvíos, soportado en la estructura existente, y
+el lazo vertical de llegada, con su descenso hasta el nivel inferior. Las
+llamadas numeradas señalan las zonas de soportación del trazado; una misma
+zona puede agrupar varias de las restricciones de la
+Tabla~\ref{tab:soportes}. La figura se incluye como referencia del trazado;
+la verificación se sustenta en las tablas y curvas obtenidas del reporte de
+salida del análisis.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_1.png}
+    \caption{Vista tridimensional del trazado de la línea PCF 207 en el modelo de diseño.}
+    \label{fig:modelo3d}
+\end{figure}

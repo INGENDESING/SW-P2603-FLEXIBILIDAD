@@ -1,0 +1,110 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Rango de Expansión en el Nodo 50}
+\label{ssec:gobernante}
+
+El caso 7 (EXP) L7=L2-L5 gobierna la línea con una relación de utilización
+de 41.6~\% en el nodo 50 (\num{117.7}~\si{MPa} frente a
+\num{282.7}~\si{MPa}), lo que deja un margen de 58~\% respecto al rango
+admisible $S_A$. El nodo 50 es el \textit{weldolet} de la conexión de NPS 2
+sobre el arranque de NPS 4 Sch 10S, a 0.39~\si{m} del anclaje del nodo 10,
+que representa la boquilla de descarga de la bomba. En ese punto el rango de
+esfuerzo está dominado por la flexión (\num{114.56}~\si{MPa} de
+\num{117.66}~\si{MPa}), amplificada por el SIF en el plano del
+\textit{weldolet} (2.502); el esfuerzo de flexión sin intensificar es de
+$114.56/2.502 = 45.79$~\si{MPa}.
+
+El origen del rango de esfuerzo es la dilatación del tramo horizontal de
+NPS 8 de los nodos 130 a 170. Su punto de desplazamiento axial nulo se ubica
+cerca del apoyo del nodo 140, de modo que los 4.3~\si{m} de tubería
+comprendidos entre ese punto y el codo del nodo 130 empujan el extremo
+superior de la pierna de arranque \num{4.262}~\si{mm} en $+Z$. La pierna de
+arranque, de 2.0~\si{m} de altura, está empotrada en la boquilla de la bomba
+y absorbe ese desplazamiento por flexión alrededor del eje $X$, con el momento
+máximo en su base: el anclaje del nodo 10 recibe
+$M_X = \num{2327}$~\si{N.m} y $F_Z = \num{2117}$~\si{N} (caso 8). La flexión
+sin intensificar disminuye con la altura sobre el anclaje
+(\num{82.13}~\si{MPa} en el nodo 20, \num{45.79}~\si{MPa} en el nodo 50 y
+\num{41.97}~\si{MPa} en el nodo 60), como corresponde a un voladizo cargado
+en su extremo; el máximo de la relación de utilización se produce en el nodo
+50 porque allí coincide un momento todavía elevado con el SIF del
+\textit{weldolet}, y en un tramo de NPS 4 Sch 10S, la sección de menor
+módulo resistente de la pierna.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 5 (SUS) W+P1 alcanza su máximo en el codo del nodo 398 (32.3~\%;
+\num{37.2}~\si{MPa} frente a \num{115.1}~\si{MPa}), con un esfuerzo de
+flexión de \num{27.08}~\si{MPa} intensificado por el SIF en el plano del codo
+NPS 6 (3.611) y un esfuerzo longitudinal de presión de 10.05~\si{MPa}
+(Tabla~\ref{tab:top5-sus}). El codo del nodo 400 está a 0.34~\si{m} del apoyo
+del nodo 390 y soporta el voladizo de la pierna descendente de los nodos 400 a
+430, que aloja la válvula de \num{638}~\si{N} de los nodos 410 a 420. Los
+nodos siguientes del caso sostenido (380, 130, 198 y 378) son también codos y
+se sitúan entre 19.3~\% y 21.6~\%. El esfuerzo sostenido del nodo 50 es de
+solo 4.5~\%, lo que confirma que la criticidad del arranque es de origen
+térmico.
+
+\input{assets/tab_top5_sus.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 398 (17.6~\%), con un
+esfuerzo de código de \num{30.3}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su
+menor relación de utilización no proviene de un esfuerzo menor en términos
+relativos, sino de un admisible mayor (\num{172.4}~\si{MPa}, igual al
+esfuerzo de fluencia del material asignado en el modelo) frente al admisible
+sostenido de \num{115.1}~\si{MPa}; los nodos de mayor relación en el caso HYD
+(398, 130, 380, 198 y 200) son, salvo el orden, los mismos del caso SUS. La
+prueba hidrostática no condiciona el diseño. El admisible del caso EXP varía
+de nodo a nodo porque el modelo aplica la forma liberal de $S_A$
+(Ecuación~\ref{eq:sa_lib}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+El anclaje del nodo 10 concentra las cargas más relevantes del sistema porque
+representa la boquilla de descarga de la bomba. Además del momento
+$M_X = \num{2327}$~\si{N.m} y de la fuerza $F_Z = \num{2117}$~\si{N} de origen
+térmico, su carga vertical pasa de $F_Y = \num{-2740}$~\si{N} con solo el peso
+(caso 8) a \num{-5885}~\si{N} en operación (caso 9): la dilatación vertical de
+la pierna de arranque separa la tubería de los apoyos de los nodos 135 y 150,
+y el peso que estos soportaban en frío se transfiere a la boquilla. Estas
+cargas se obtienen con la boquilla modelada como un anclaje rígido e inmóvil
+(sección~\ref{sec:alcance}); su aceptación depende de las cargas admisibles
+que establezca el fabricante de la bomba o, en su defecto, de los criterios de
+API 610~\cite{api610} para la boquilla de descarga.
+
+El desplazamiento máximo, \num{6.176}~\si{mm} en el nodo 189, se produce en el
+desvío que sigue al tramo horizontal largo y corresponde a la dilatación de
+ese tramo hacia el lado opuesto a la bomba. El anclaje del nodo 480 recibe
+$M_Z = \num{-1433}$~\si{N.m} y $F_Y = \num{-3085}$~\si{N} en el caso 9,
+cargas que debe resistir la estructura que lo materializa. Los apoyos de los nodos 160, 390 y
+230 soportan las mayores cargas verticales en operación (hasta
+\num{-5462}~\si{N} en el nodo 160). La restricción $Z$ del nodo 370 cierra su
+holgura de 3.0~\si{mm} en operación, aunque con una carga pequeña
+(\num{-23}~\si{N}), mientras que las guías no llegan a cerrarla; como la
+solución depende del estado de contacto de estas restricciones y de los
+apoyos que despegan, las holguras reales de montaje influyen en la
+distribución de cargas.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 206 cumple ASME B31.3-2022 en los tres casos verificados. El
+diseño está gobernado por el rango de expansión en el \textit{weldolet} del
+nodo 50 (41.6~\%), en el arranque de NPS 4 junto a la boquilla de la bomba,
+que absorbe por flexión el desplazamiento impuesto por la dilatación del tramo
+horizontal largo; el caso sostenido (32.3~\%) y la prueba hidrostática
+(17.6~\%) tienen margen amplio. El punto que requiere atención prioritaria es
+la verificación de las cargas sobre la boquilla de descarga de la bomba
+($M_X = \num{2327}$~\si{N.m}; $F_Y = \num{-5885}$~\si{N};
+$F_Z = \num{2117}$~\si{N}); son también relevantes el despegue de los apoyos
+de los nodos 135, 150 y 210 en operación y la condición real de los extremos
+libres de los nodos 260, 520, 530 y 550.

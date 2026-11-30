@@ -1,0 +1,64 @@
+% ===================== ALCANCE =====================
+\section{Alcance y Limitaciones}
+\label{sec:alcance}
+
+\subsection{Alcance del Estudio}
+
+El análisis comprende la línea PCF 207, de 45.6~\si{m} de longitud modelada,
+compuesta por un colector en NPS 12 con un extremo en NPS 8, la línea
+principal en NPS 10 y un tramo final en NPS 8
+(Tabla~\ref{tab:alcance_incluido}). El modelo de análisis se extiende entre
+el anclaje del nodo 70, en el colector inferior, y el anclaje del nodo 420, al
+final del descenso del lazo vertical.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos incluidos en el alcance del análisis.}
+    \label{tab:alcance_incluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Modelo de elementos finitos de la línea PCF 207 con 43 elementos, 10 codos, 2 reductores, 4 válvulas bridadas, 3 bridas y 1 derivación sin refuerzo (Tabla~\ref{tab:componentes}). \\
+        & Evaluación de esfuerzos según ASME B31.3-2022 en los tres casos con verificación de código: 1 (HYD) WW+HP, 5 (SUS) W+P1 y 7 (EXP) L7=L2-L5. \\
+        & Desplazamientos nodales del caso de operación 2 (OPE) W+T1+P1 y del caso térmico 6 (OPE) L6=L2-L3. \\
+        & Cargas en restricciones del caso 1 (HYD) y de las envolventes de operación 8 y 9 (OPE). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Condiciones de Frontera del Modelo}
+
+Los puntos fijos del modelo son los anclajes de los nodos 70 y 420. El nodo
+1, extremo bridado de NPS 8 del colector, no tiene restricción asignada en el
+modelo: se comporta como extremo libre y, en consecuencia, el análisis no
+calcula cargas en esa conexión y sus desplazamientos son los de un extremo sin
+restricción. El nodo 150 es el extremo de un elemento rígido corto de peso
+nulo unido al nodo 140, sin otra conexión. La soportación intermedia consiste
+en apoyos verticales (+Y) en los nodos 20, 151, 175, 220, 240, 260, 290, 360
+y 370, guías laterales con holgura de 3.0~\si{mm} en los nodos 175 y 260 y
+restricciones con holgura de 3.0~\si{mm} en dirección $Z$ en los nodos 151,
+290 y 370 y en dirección $X$ en el nodo 360, todas con coeficiente de
+fricción $\mu = 0.30$ (Tabla~\ref{tab:soportes}).
+
+\subsection{Limitaciones del Estudio}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos excluidos del alcance del análisis.}
+    \label{tab:alcance_excluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Cargas ocasionales de viento y sismo: no están definidas en el modelo ni en los casos de carga; su evaluación, de requerirse, corresponde a un análisis posterior. \\
+        & Conexión en el extremo libre del nodo 1: al no estar restringida, el análisis no reporta cargas en ella. Si corresponde a una boquilla de equipo o a otra línea, sus cargas y la compatibilidad de desplazamientos deben verificarse por separado. \\
+        & Cambios de dirección de los nodos 180, 190, 200 y 210: el modelo los representa como intersecciones de tubería recta, sin elemento de codo; los resultados en esos puntos no incluyen la flexibilidad ni la intensificación de esfuerzos propias de un codo (sección~\ref{ssec:geometria}). \\
+        & Espesor del tramo de NPS 12 de los nodos 4 a 20: el espesor modelado (3.759~\si{mm}) no corresponde a una cédula normalizada de NPS 12, y los resultados de la te del nodo 10 dependen de él (sección~\ref{ssec:geometria}). \\
+        & Verificación estructural de los soportes y de los anclajes: el informe reporta las cargas que la tubería transmite, no la capacidad de las estructuras que las reciben. \\
+        & Fatiga detallada: el rango de expansión se verifica con el criterio de B31.3; no se ejecuta un análisis de fatiga específico por ciclos de operación. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

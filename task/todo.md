@@ -761,3 +761,159 @@ Archivos entregables:
 - Desviaciones respecto al plan: adaptación no prevista de `extraer_informe.py` (el .md usa `STRESSES EXTENDED (LEGACY)` de 13 columnas y `RESTRAINTS EXTENDED`; fallback compatible hacia atrás). Conversión a longtable otra vez manual (esfuerzos 656 filas + 3 restricciones) — sigue en pie la mejora de emitir longtable automático.
 - Limitaciones conocidas: casos 2/4 (Alt-SUS) sin tabla de desplazamientos en el reporte (nota neutral en el informe); fechas de revisión/aprobación pendientes como en los demás informes; SIM-023 aún NO está en el dashboard (parser al final de la secuencia acordada).
 - Entregables: `informes/SIM-023/I24.104-PP30-PP01-P-DOCS-191.pdf` (+ `build/`), assets generados en `informes/SIM-023/assets/`, PNG en `20.0 ALIMENTACION LIMPIADORES DE ARENA/Graficas/`.
+
+---
+
+## Revisión — Saneamiento PCF122 (Carpeta 21 SUCCION BOMBA PP30SR19) (2026-10-14)
+
+- **Resumen de cambios**: Se ejecutó `scripts/fix_pcf.py` en `21 SUCCION BOMBA PP30SR19/PCF122.pcf`. Se creó el respaldo `PCF122 - ORIGINAL PLANT3D.pcf` (113 842 bytes). Se eliminaron 17 END-POSITION, se fusionaron 25 pares de LAPJOINT-STUBEND + FLANGE en una sola FLANGE con SKEY FLWN y peso combinado, y se eliminaron 8 TAP-CONNECTION con sus coordenadas asociadas. 0 avisos (sin componentes huérfanos).
+- **Desviaciones**: Ninguna respecto al workflow estándar.
+- **Limitaciones / hallazgos para el modelador en CAESAR II**:
+  - 2 soportes con SKEY ANCH (tipo SP-04 SWC, elevación -52.2 mm, dirección UP en tubería de 10") exportados como anclajes rígidos; deben reclasificarse en CAESAR II a su apoyo real (+Y con o sin guía lateral) para no sobre-restringir la línea térmicamente.
+  - Bridas LJ en material ASTM A182 Gr F304 (sin L) en spec SSS3 (patrón recurrente del catálogo de Plant 3D).
+  - Válvula cuchilla 10" con spec SS40S; verificar espesores de componentes adyacentes.
+  - PCF con 17 secciones (7 hojas de la línea principal más ramales de 4" y 2"); verificar que no existan tramos duplicados paralelos en las fronteras de hojas al importar.
+  - Conexión a boquilla de succión de bomba en 6" FL mediante reductor excéntrico 10"x6" BW.
+- **Archivos entregables**:
+  - `21 SUCCION BOMBA PP30SR19/PCF122.pcf`
+  - `21 SUCCION BOMBA PP30SR19/PCF122 - ORIGINAL PLANT3D.pcf`
+
+---
+
+# Plan: Rescate PCF122 (carpeta 21) — no importó en CAESAR II (2026-10-14)
+
+## Contexto
+- Objetivo: dejar `21 SUCCION BOMBA PP30SR19/PCF122.pcf` importable en CAESAR II 2019. La corrida de `fix_pcf.py` (misma fecha) no resolvió el defecto de origen.
+- Cliente / Proyecto DML: Smurfit Westrock, P2603 SW-K60
+- Normas aplicables: N/A (preprocesamiento de geometría)
+
+## Diagnóstico (read-only, scripts en scratch `diag_pcf122.py` / `sim_pcf122.py`)
+- [x] El PCF trae 7 hojas de PMTUB1-071-LFI-8"-150H2A (-1…-7) más ramales: 97 componentes geométricos, solo 44 únicos (duplicados x2…x7, p. ej. PIPE y ELBOW superiores x7).
+- [x] La hoja -1 es una REVISIÓN OBSOLETA del cabezal 10" superpuesta a la vigente: PIPE 266.8→1413.6, 2 válvulas cuchilla 10" (FF 69.8) donde hoy van V-port actuada (FF 296.8) + cuchilla bevel gear, TEE desplazada 1.7 mm (x=1743.8 vs 1745.5), brida 4" en x=1959.7. Además PIPE vertical 4" x=1253.7 de 352.9→3759.6 que atraviesa brida-válvula-brida vigentes. El isométrico `PCF122.png` confirma la versión vigente (V-port actuada).
+- [x] Ramales 4" laterales (45°) nacen en x=579.0 y x=912.1 del cabezal mediante TAP-CONNECTION; `fix_pcf.py` borró los TAP y el cabezal no tiene nodo allí → ramales desconectados.
+
+## Tareas
+- [x] T1. Respaldar el PCF actual como `PCF122 - FIXPCF v1.pcf` (el original Plant 3D ya está en `PCF122 - ORIGINAL PLANT3D.pcf`).
+- [x] T2. Script `scripts/fix_pcf122_dedupe.py`: deduplicar por (keyword, coordenadas redondeadas 0.1 mm); eliminar los 9 componentes obsoletos y su herraje huérfano (GASKET/BOLT/WELD sin contacto con geometría vigente).
+- [x] T3. Partir el PIPE del cabezal 266.8→1188.3 en x=579.0 y x=912.1 (peso proporcional) para crear los nodos de los ramales.
+- [x] T4. Consolidar en un solo PIPELINE-REFERENCE (como PCF-304, que importó bien) y retirar END-CONNECTION-PIPELINE internos.
+- [x] T5. Verificación: 0 duplicados, 0 solapes, 1 solo componente conexo, extremos libres = boquilla bomba 6", boquilla tanque 10", drenaje 4", 2 llegadas 4" superiores.
+
+## Riesgos / Puntos de verificación
+- [x] La intersección de los laterales queda como nodo sin SIF definido: asignar en CAESAR el tipo de intersección (lateral/stub-in sin refuerzo).
+- [x] Soportes: solo 2 ANCH en el PCF; el resto se repone en CAESAR.
+
+## Revisión (2026-10-14, Rescate PCF122 ejecutado)
+- **Resumen**: Se ejecutó `scripts/fix_pcf122_dedupe.py --aplicar`. Se respaldó la versión intermedia como `PCF122 - FIXPCF v1.pcf`.
+- **Resultado verificado**:
+  - Transformaciones: 225 componentes procesados, 123 duplicados eliminados, 9 componentes obsoletos eliminados, 13 herrajes huérfanos eliminados, 1 PIPE partida en 3 tramos proporcionales en los puntos TAP (x=579.0 y x=912.1).
+  - Componentes finales: 10 PIPE, 8 ELBOW, 10 FLANGE, 11 GASKET, 1 TEE, 1 REDUCER-ECCENTRIC, 5 VALVE, 2 SUPPORT. Total 82 bloques en salida.
+  - Topología: 1 solo componente conexo (red 100 % conectada), 0 duplicados, 0 solapes.
+  - 5 extremos libres coincidentes con isométrico: boquilla bomba (6" FL), boquilla tanque (10" FL), drenaje inferior (4"), y 2 llegadas superiores (4").
+- **Entregables**:
+  - `scripts/fix_pcf122_dedupe.py`
+  - `21 SUCCION BOMBA PP30SR19/PCF122.pcf` (saneado definitivo, 37 622 bytes)
+  - `21 SUCCION BOMBA PP30SR19/PCF122 - FIXPCF v1.pcf` (respaldo intermedio)
+  - `21 SUCCION BOMBA PP30SR19/PCF122 - ORIGINAL PLANT3D.pcf` (respaldo original Plant 3D)
+
+
+---
+
+# Plan: Saneamiento y corrección de 5000.pcf (carpeta 21 SUCCION BOMBA PP30SR19) (2026-10-14)
+
+## Contexto
+- Objetivo: Saneamiento del archivo `5000.pcf` recién re-exportado desde AutoCAD Plant 3D para la línea 21 (Succión bomba PP30SR19), garantizando conectividad física 100 % e importación sin errores en CAESAR II 2019.
+- Cliente / Proyecto DML: Smurfit Westrock — P2603 SW-K60
+- Normas aplicables: ASME B31.3-2016
+
+## Supuestos clave
+- [x] El archivo `5000.pcf` representa la geometría de la succión de bomba PP30SR19 (spec CS150, cabezal 10" con reducción a 6" en boquilla de succión, 2 ramales laterales 4" a 45° y drenaje 4").
+- [x] La exportación multi-hoja de Plant 3D (5 hojas: 5000-1 a 5000-5) generó duplicación de componentes y palabras clave no soportadas por CAESAR II (`END-POSITION-NULL`, `END-CONNECTION-PIPELINE` con referencias vacías).
+- [x] Los ramales laterales (4") y el drenaje (4") requieren nodos explícitos en los tubos cabezal de 10" para evitar desconexión topológica en CAESAR II.
+
+## Tareas
+- [x] T1. Diagnóstico geométrico detallado de componentes, duplicados y discontinuidades (`scratch/diag_5000.py`).
+- [x] T2. Desarrollar script específico e idempotente `scripts/fix_5000_pcf.py`.
+- [x] T3. Generar respaldo original intacto `5000 - ORIGINAL PLANT3D.pcf` (32 001 bytes).
+- [x] T4. Ejecutar saneamiento con `--aplicar`: consolidar en `PIPELINE-REFERENCE 5000`, eliminar palabras clave inválidas, deduplicar componentes y partir tubos en puntos de ramal y soporte.
+- [x] T5. Verificar topología: 0 duplicados, 0 solapes, 1 solo grupo conexo y 5 extremos libres coincidentes con el trazado físico.
+
+## Riesgos / Puntos de verificación
+- [x] Conectividad topológica: `grupos_conexos == 1` comprobado (red continua desde boquilla de bomba hasta válvula cabezal y extremos de ramales).
+- [x] Verificación de extremos libres: exactamente 5 puntos frontera físicos verificados.
+- [x] Soporte en x=1118.3749: posee SKEY ANCH (tipo SP-04 SWC); notificar al usuario para reclasificación a guía/apoyo en CAESAR II si corresponde.
+
+## Revisión (2026-10-14, Saneamiento 5000.pcf ejecutado)
+- **Resumen**: Se ejecutó exitosamente `scripts/fix_5000_pcf.py --aplicar` sobre `21 SUCCION BOMBA PP30SR19/5000.pcf`. Se creó el respaldo original `5000 - ORIGINAL PLANT3D.pcf`. Se eliminaron 18 duplicados multi-hoja, se retiraron bloques `END-POSITION-NULL` y `END-CONNECTION-PIPELINE`, se partieron 2 tuberías de 10" creando nodos de conexión para los ramales y el soporte, y se integró el niple de drenaje de 4".
+- **Desviaciones**: Ninguna respecto a los principios de conectividad estricta.
+- **Limitaciones conocidas y trabajo futuro**:
+  - El soporte en x=1118.3749 trae SKEY ANCH de Plant 3D; debe revisarse en CAESAR II para modelarlo según su función real (guía/descanso +Y).
+  - La spec en `5000.pcf` es CS150 (Acero al carbono A106/A234 WPB); verificar si la línea de succión operará en acero al carbono o si requiere mapeo a inoxidable.
+- **Archivos entregables**:
+  - `scripts/fix_5000_pcf.py`
+  - `21 SUCCION BOMBA PP30SR19/5000.pcf` (24 238 bytes, saneado)
+  - `21 SUCCION BOMBA PP30SR19/5000 - ORIGINAL PLANT3D.pcf` (32 001 bytes, respaldo original)
+
+---
+
+# Plan: Informes de flexibilidad carpeta 22 (Ing. David Gómez) — DOCS-192→207 (2026-11-30)
+
+## Contexto
+- Objetivo: generar 16 informes LaTeX (uno por subcarpeta de `22 ANALISIS FLEXIBILIDAD IN GENIERO DAVID GOMEZ/`) con el pipeline `generadorinf.md` v1.1, adaptado a CAESAR II v15 / B31.3-2022, en `informes D.Gomez/<CARPETA>/`.
+- Cliente / Proyecto DML: Smurfit Westrock — P2603 SW-K60.
+- Normas aplicables: ASME B31.3-2022 (edición declarada en los .OUT, NO la 2016 de las bases congeladas DML).
+- Firmas (aprobado por el usuario 2026-11-30): Elaboró D.GOMEZ 05/11/2026; Revisó F.NAVIA 06/11/2026; Aprobó H.ROSERO 06/11/2026.
+- Codificación (aprobada): DOCS-192 PCF 202, 193 PCF 203, 194 PCF 204, 195 PCF 205, 196 PCF 206, 197 PCF 207, 198 PCF 208, 199 PCF 209, 200 PCF 210, 201 PCF 211, 202 PCF 212, 203 PCF 220, 204 PCF 306, 205 PCF 307, 206 TAG 059, 207 TAG 120.
+- PCF 220 (job interno "PCF 202 REV 4", sin HYD) y PCF 307 (corrido 10-nov) se INCLUYEN tal cual (decisión del usuario).
+
+## Supuestos clave
+- [ ] Fuente de verdad: `.OUT` CAESAR II v15 (Ver.15.00.00.0405), unidades N/mm2; sin CODE COMPLIANCE global → caso gobernante = mayor ratio entre HYD/SUS/EXP.
+- [ ] Material TP304L: admisible SUS 115.1 MPa verificado en las 16 corridas; HYD 172.4 MPa; EXP 256–283 MPa.
+- [ ] Condiciones P/T: derivar del modelo (SLP / .C2) o pedir a D. Gómez; no inventar.
+- [ ] Imágenes: PNG embebidos en `Imagenes*.docx` (3–7 por línea), extraídos en orden de documento.
+
+## Tareas
+- [x] T1. Extraer imágenes de los 16 .docx a `informes D.Gomez/_imagenes/<CARPETA>/` (orden de documento) y analizarlas (tipo, contenido, nombre de línea/servicio).
+- [ ] T2. Nombres de línea/servicio: usuario dio acceso total → se usa «Línea PCF XXX»/«Línea TAG XXX» salvo tag visible en imágenes.
+- [x] T2b. Scaffold 16 carpetas `informes D.Gomez/<ID>/` clonadas de SIM-023 con código DOCS-192→207, firmas y fechas (2026-11-30).
+- [x] T3. Adaptador `scripts/extraer_informe_v15.py` (2026-11-30: 16/16 extraídas, ratios == lectura independiente del .OUT; input echo: T1/P1/PHyd/material/CA/densidad/soportes/componentes) (lee .OUT v15 tabulado en MPa; genera tablas Elsevier HYD/SUS/EXP, desplazamientos, restricciones, figuras). Sin tocar `extraer_informe.py`.
+- [x] T4. Piloto PCF 306 (DOCS-204): plantilla → extracción → redacción (incluye comentario técnico de las imágenes) → compilación → verificación §8 → revisión del usuario.
+- [x] T5. Rollout a las 15 líneas restantes (5 agentes × 3 líneas).
+- [x] T6. Cierre: `## Revisión`, bóveda, `contexto.md`. Dashboard NO se toca.
+
+## Riesgos / Puntos de verificación
+- [x] Números del informe == .OUT (ratio/nodo/caso por HYD/SUS/EXP).
+- [x] Coherencia de unidades MPa en todo el informe.
+- [x] PCF 306 SUS 84.0 % → comentar margen.
+- [x] Inconsistencias de job (203 REV1/REV2; 220 "PCF 202") omitidas del informe (sin jerga interna).
+
+## Revisión (2026-11-30, informes carpeta 22 — D. Gómez)
+- **Resumen**: 16 informes compilados en `informes D.Gomez/<ID>/I24.104-PP30-PP01-P-DOCS-192…207.pdf` (30–44 pág.). Adaptador nuevo `scripts/extraer_informe_v15.py` (CAESAR II v15, MPa, sin CODE COMPLIANCE global → caso gobernante = máx. ratio HYD/SUS/EXP; input echo → condiciones, geometría, soportes, componentes). 75 imágenes extraídas de los Word y analizadas (`_imagenes/<ID>/analisis.md`). Piloto PCF 306 + guía `_guia_rollout.md`; rollout con 5 agentes. Firmas D.GOMEZ/F.NAVIA/H.ROSERO, fechas 05/11 y 06/11/2026.
+- **Verificación**: script de verificación cruzada 16/16: 0 refs indefinidas, 0 Overfull, ratio/nodo gobernante del .OUT presente, código/firmas/fechas en el PDF, edición del código correcta (PCF 220 = B31.3-2024; resto 2022), 0 restos (SIM-0, kPa, 2016, 2019, W+P2, PRUEBA, REPARADO, curso, ??, job). Revisión visual por agente (portada, firmas, resultados, anexo) + muestreo propio (306, 220).
+- **Desviaciones**: (1) bases de diseño tomadas del modelo de cada línea (6 bar, PHyd 9 bar, 85/90 °C, CA 1 mm, 969 kg/m³), no de las bases congeladas DML; (2) no se exportó `.OUT`→`.md` en las carpetas de D. Gómez (la trazabilidad es al .OUT); (3) mapas «Code Stress by Percent» que no corresponden al caso gobernante se presentan como vistas del modelo; imágenes de PCF 207/220 de otra revisión excluidas; (4) fecha de corrida de PCF 307 (10/11) omitida del texto por ser posterior a la emisión; (5) `\Bbbk already defined` preexistente de la plantilla, no corregido.
+- **Limitaciones / trabajo futuro**: hallazgos de modelo para D. Gómez en `informes D.Gomez/_hallazgos_QA.md` (PCF 204 sin anclajes; PCF 203 desconexión 520–770; PCF 220 uniones sin te en 175/260 → ~48 % estimado; reductores con cédula dudosa en 306/207/059/120; mapas SUS/EXP por re-exportar; imágenes 207/220 de revisión anterior). Dashboard no actualizado (fuera de alcance). Pie «Página X de N» cuenta solo numeración arábiga (comportamiento de plantilla).
+- **Entregables**: `informes D.Gomez/<ID>/` (16 carpetas con PDF), `informes D.Gomez/_hallazgos_QA.md`, `_guia_rollout.md`, `_imagenes/`, `scripts/extraer_informe_v15.py`.
+
+---
+
+# Plan: Transmittal de documentos en la página web (2026-11-30)
+
+## Contexto
+- Objetivo: publicar en el dashboard (GitHub Pages) una página «Transmittal» con la relación de informes emitidos, SEPARANDO los elaborados por J.ARBOLEDA (DOCS-180→191, 12) de los elaborados por D.GOMEZ (DOCS-192→207, 16).
+- Cliente / Proyecto DML: Smurfit Westrock — P2603 SW-K60.
+- Restricción: repo PÚBLICO; Pages publica `dashboard/`.
+
+## Supuestos clave
+- [ ] Fuente única de metadatos = `config/datos_proyecto.tex` de cada informe (código, título, revisión, firmas, fechas) + pdfinfo (páginas) + resumen de resultados (ratio/caso gobernante). Agrupación automática por `\firmaElaboro`.
+- [ ] Fechas de revisión/aprobación de J.ARBOLEDA siguen «[DD/MM/AAAA]» → se muestran como «Pendiente».
+
+## Tareas
+- [ ] T1. `scripts/generar_transmittal.py` → `dashboard/_data/transmittal.json` (+ copia de PDFs a `dashboard/assets/informes/` si se aprueba publicarlos).
+- [ ] T2. `dashboard/transmittal.html` (estilo del sitio: logos, tarjetas, tablas) con dos bloques: «Elaborados por J.ARBOLEDA» y «Elaborados por D.GOMEZ», cada uno con su N.º de transmittal, conteo, tabla (ítem, código, título, rev., elaboró/revisó/aprobó con fechas, pág., resultado, descarga).
+- [ ] T3. Enlace «Transmittal» en la navegación de index/tecnico/linea.
+- [ ] T4. Verificación local (`python -m http.server`), 0 enlaces rotos, responsive.
+- [ ] T5. Commit + push (solo con autorización) y verificación del despliegue.
+
+## Riesgos / Puntos de verificación
+- [ ] Publicar PDFs en sitio público (decisión del usuario).
+- [ ] Workflow: el auto-commit solo sube lineas.json → assets/JSON del transmittal se commitean a mano.

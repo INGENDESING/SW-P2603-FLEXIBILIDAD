@@ -1,0 +1,341 @@
+{
+  "id": "PCF-204",
+  "carpeta": "PCF 204",
+  "out": "22 ANALISIS FLEXIBILIDAD IN GENIERO DAVID GOMEZ\\PCF 204\\PCF 204\\PCF-204 10 DE OCT REV 7 (CON SOPORTES).OUT",
+  "job": "PCF-204 10 DE OCT REV 7 (CON SOPORTES)",
+  "version_caesar": "v.15 Ver.15.00.00.0405",
+  "fecha_corrida": "OCT 12, 2026",
+  "codigo": "B31.3-2022 (January 31, 2023)",
+  "casos": [
+    {
+      "n": 1,
+      "tipo": "HYD",
+      "comb": "WW+HP"
+    },
+    {
+      "n": 2,
+      "tipo": "OPE",
+      "comb": "W+T1+P1"
+    },
+    {
+      "n": 3,
+      "tipo": "OPE",
+      "comb": "W"
+    },
+    {
+      "n": 4,
+      "tipo": "Alt-SUS",
+      "comb": "W+P1"
+    },
+    {
+      "n": 5,
+      "tipo": "SUS",
+      "comb": "W+P1"
+    },
+    {
+      "n": 6,
+      "tipo": "OPE",
+      "comb": "L6=L2-L3"
+    },
+    {
+      "n": 7,
+      "tipo": "EXP",
+      "comb": "L7=L2-L5"
+    },
+    {
+      "n": 8,
+      "tipo": "OPE",
+      "comb": "L8=L2,L3"
+    },
+    {
+      "n": 9,
+      "tipo": "OPE",
+      "comb": "L9=L2,L3"
+    }
+  ],
+  "evaluados": [
+    {
+      "n": 1,
+      "tipo": "HYD",
+      "comb": "WW+HP",
+      "passed": true,
+      "ratio": 23.9,
+      "node": 50,
+      "code": 41.3,
+      "allow": 172.4,
+      "n_sin_admisible": 2,
+      "n_filas": 114
+    },
+    {
+      "n": 5,
+      "tipo": "SUS",
+      "comb": "W+P1",
+      "passed": true,
+      "ratio": 37.2,
+      "node": 50,
+      "code": 42.9,
+      "allow": 115.1,
+      "n_sin_admisible": 2,
+      "n_filas": 114
+    },
+    {
+      "n": 7,
+      "tipo": "EXP",
+      "comb": "L7=L2-L5",
+      "passed": true,
+      "ratio": 29.8,
+      "node": 288,
+      "code": 82.4,
+      "allow": 276.5,
+      "n_sin_admisible": 2,
+      "n_filas": 114
+    }
+  ],
+  "gobernante": {
+    "n": 5,
+    "tipo": "SUS",
+    "comb": "W+P1",
+    "ratio": 37.2,
+    "node": 50,
+    "code": 42.9,
+    "allow": 115.1
+  },
+  "passed_global": true,
+  "casos_desplazamiento": [
+    2,
+    6
+  ],
+  "caso_fig_desplazamiento": 2,
+  "casos_restricciones": [
+    1,
+    8,
+    9
+  ],
+  "desplazamiento_max_abs_mm": {
+    "2": 11.113,
+    "6": 7.183
+  },
+  "carga_max_restriccion": {
+    "1": {
+      "node": 60,
+      "fx": 1070.0,
+      "fy": -14694.0,
+      "fz": -224.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    },
+    "8": {
+      "node": 60,
+      "fx": 1053.0,
+      "fy": -14407.0,
+      "fz": 1559.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    },
+    "9": {
+      "node": 360,
+      "fx": -3797.0,
+      "fy": -28623.0,
+      "fz": 4.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    }
+  },
+  "input": {
+    "longitud_m": 43.58,
+    "n_elementos": 41,
+    "dimensiones": [
+      {
+        "od_mm": 508.0,
+        "pared_mm": 6.35,
+        "nps": "20",
+        "n_bloques": 2
+      },
+      {
+        "od_mm": 406.4,
+        "pared_mm": 6.35,
+        "nps": "16",
+        "n_bloques": 1
+      },
+      {
+        "od_mm": 273.05,
+        "pared_mm": 4.191,
+        "nps": "10",
+        "n_bloques": 1
+      },
+      {
+        "od_mm": 88.9,
+        "pared_mm": 5.486,
+        "nps": "3",
+        "n_bloques": 1
+      },
+      {
+        "od_mm": 60.325,
+        "pared_mm": 3.912,
+        "nps": "2",
+        "n_bloques": 1
+      }
+    ],
+    "T1_C": [
+      90.0
+    ],
+    "P1_bar": [
+      6.0
+    ],
+    "PHyd_bar": [
+      9.0
+    ],
+    "materiales": [
+      "(1) LOW CARBON STEEL",
+      "(157) A312 TP304L"
+    ],
+    "densidad_fluido_kgm3": [
+      969.0
+    ],
+    "corrosion_mm": [
+      1.0
+    ],
+    "Sc_MPa": 115.0,
+    "Sh_MPa": 115.0,
+    "Sy_MPa": 172.0,
+    "T_ambiente_C": 21.1142,
+    "codos": 14,
+    "reductores": 2,
+    "rigidos": [
+      {
+        "peso_N": 2770.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 4192.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 1610.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 264.0,
+        "tipo": "Flange"
+      },
+      {
+        "peso_N": 993.0,
+        "tipo": "Flange"
+      },
+      {
+        "peso_N": 6.45,
+        "tipo": "Unspecified"
+      }
+    ],
+    "sif_tees": [
+      {
+        "node": 20,
+        "tipo": "Unreinforced"
+      }
+    ],
+    "restricciones_input": [
+      {
+        "node": 60,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 60,
+        "tipo": "Z",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 90,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 90,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 120,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 170,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 170,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 180,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 220,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 220,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 260,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 260,
+        "tipo": "Z",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 300,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 360,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 360,
+        "tipo": "X",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      }
+    ]
+  },
+  "imagenes": [
+    "img_1.png",
+    "img_2.png",
+    "img_3.png",
+    "img_4.png"
+  ]
+}

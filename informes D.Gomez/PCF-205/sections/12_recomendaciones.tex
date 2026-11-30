@@ -1,0 +1,22 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 205.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Verificar que el componente o la estructura que materializa el anclaje del nodo 290 resiste la fuerza vertical ascendente de \num{4800}~\si{N} de la envolvente de operación, junto con $M_X = \num{323}$~\si{N.m} y $F_Z = \num{-3132}$~\si{N}, y la de \num{1895}~\si{N} de la prueba hidrostática (Tablas~\ref{tab:restricciones-c8}, \ref{tab:restricciones-c9} y~\ref{tab:restricciones-c1}). El anclaje debe estar diseñado para sujetar la tubería hacia abajo, no solo para apoyarla. \\
+        & Ingeniería & Verificar la estructura del apoyo del nodo 270 con la carga vertical de operación de \num{8796}~\si{N} y la fuerza de fricción asociada de \num{2667}~\si{N}. \\
+        & Ingeniería & Confirmar la condición real de los extremos de los nodos 10 y 240, modelados como libres, y de las conexiones de NPS 3 de los nodos 300 y 310. Si los tramos de NPS 8 continúan o se conectan a equipos, incorporar esa condición al modelo y verificar de nuevo el rango de expansión y las cargas resultantes. \\
+        & Ingeniería & Evaluar si el despegue del apoyo del nodo 150 en operación es aceptable para el tipo de soporte previsto; en caso contrario, considerar un soporte que acompañe el movimiento vertical, por ejemplo de tipo resorte, y reevaluar la distribución de cargas entre el apoyo del nodo 270 y el anclaje del nodo 290. \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías de los nodos 20 y 230 y de la restricción $Z$ del nodo 170, así como el coeficiente de fricción supuesto en los apoyos, porque la distribución de cargas calculada depende de esas condiciones. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

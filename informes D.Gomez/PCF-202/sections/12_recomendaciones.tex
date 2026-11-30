@@ -1,0 +1,22 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 202.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Verificar contra la hoja de datos del fabricante el peso de la válvula bridada NPS 8 de los nodos 150 a 160, modelada con \num{14.23}~\si{N} mientras que las demás válvulas NPS 8 de la línea tienen \num{687}~\si{N}, y el del elemento rígido de los nodos 690 a 700, con el mismo peso. Si difieren, actualizar el modelo y recalcular los esfuerzos sostenidos del codo del nodo 128 y de su entorno. \\
+        & Ingeniería & Verificar los apoyos de los nodos 600 y 495 y su estructura para las cargas verticales de operación ($F_Y = \num{-9874}$~\si{N} y \num{-6745}~\si{N}, caso 9), que igualan o superan el doble de las de peso por la dilatación vertical de los tramos contiguos. \\
+        & Ingeniería & Confirmar si los anclajes de los nodos 10 y 810 corresponden a boquillas de equipo; en tal caso, comparar las cargas de las envolventes de operación (Tablas~\ref{tab:restricciones-c8} y~\ref{tab:restricciones-c9}) con las admisibles del fabricante y, de ser necesario, incorporar la rigidez de la boquilla al modelo. Verificar la estructura de los anclajes de los nodos 550 y 700 con las mismas tablas. \\
+        & Ingeniería & Confirmar la condición real del extremo del ramal NPS 3 en el nodo 820, modelado como libre, y la función del apoyo del nodo 630, que no recibe carga en ninguno de los casos reportados. \\
+        & Construcción & Respetar en campo la holgura de 1.0~\si{mm} de las guías y del tope $Z$ del nodo 680 y la de 3.0~\si{mm} de la guía del nodo 495 y del tope $Z$ del nodo 515, porque la distribución de cargas calculada depende del cierre de esas holguras y del levantamiento de los apoyos verticales. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

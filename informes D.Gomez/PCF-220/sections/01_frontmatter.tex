@@ -1,0 +1,51 @@
+% Separador decimal: punto (convencion del paquete). babel-spanish convierte el punto
+% decimal en coma dentro del modo matematico (y por tanto en num de siunitx);
+% el comando decimalpoint de babel lo anula.
+\decimalpoint
+
+\pagestyle{corporativo}
+
+\begin{frontmatter}
+
+	\title{\projecttitle}
+
+	\author[inst1]{D. Gómez}
+
+	\author[inst1]{F. Navia}
+
+	\author[inst1]{H. Rosero}
+
+	\address[inst1]{DML Ingenieros Consultores S.A.S., Cali, Colombia, 760025}
+
+	\begin{abstract}
+		\thispagestyle{corporativo}
+		Se presenta el análisis de flexibilidad de la línea PCF 220 del
+		proyecto P2603 SW-K60 para Smurfit Westrock, ejecutado conforme a
+		ASME B31.3-2024 con el software CAESAR II v15. La línea, de acero
+		inoxidable ASTM A312 TP304L, consta de un cabezal en NPS 18 que
+		alimenta una estación de válvulas con trazados en NPS 12 y NPS 16
+		interconectados en anillo, y opera a 6~\si{bar} y 90~\si{\celsius}.
+		Se definieron nueve casos de carga; el reporte de salida incluye la
+		verificación de código de dos de ellos: sostenido (SUS) y rango de
+		expansión (EXP). Ambos casos cumplen el criterio de esfuerzo. El caso
+		gobernante es el 5 (SUS) W+P1, con un esfuerzo de código de
+		\num{34.2}~\si{MPa} frente a un admisible de \num{115.1}~\si{MPa} en
+		el nodo 570, extremo del reductor NPS 12$\times$16 contiguo a un apoyo
+		vertical, lo que corresponde a una relación de utilización de
+		29.7~\%. El caso EXP alcanza 22.3~\% en la te del nodo 300. La línea
+		es aceptable según ASME B31.3-2024. Se identifican puntos de
+		verificación: dos uniones de ramal sin te definida (nodos 175 y 260),
+		el desplazamiento lateral de 16.9~\si{mm} del tramo largo sin guías y
+		los momentos del anclaje del nodo 10 en operación.
+	\end{abstract}
+
+	\begin{keyword}
+		flexibilidad de tuberías \sep CAESAR II \sep ASME B31.3 \sep
+		esfuerzo sostenido \sep rango de esfuerzo por desplazamiento \sep
+		estación de válvulas
+	\end{keyword}
+
+\end{frontmatter}
+
+\pagestyle{corporativo}
+\thispagestyle{corporativo}

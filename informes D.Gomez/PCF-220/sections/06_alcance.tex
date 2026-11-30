@@ -1,0 +1,64 @@
+% ===================== ALCANCE =====================
+\section{Alcance y Limitaciones}
+\label{sec:alcance}
+
+\subsection{Alcance del Estudio}
+
+El análisis comprende la línea PCF 220, de 62.3~\si{m} de longitud modelada,
+compuesta por un cabezal en NPS 18 y una estación de válvulas con trazados en
+NPS 12 y NPS 16 interconectados en anillo (Tabla~\ref{tab:alcance_incluido}).
+El modelo de análisis se extiende desde el anclaje del nodo 10, en el extremo
+del cabezal, hasta los cuatro extremos de la estación de válvulas (nodos 320,
+390, 530 y 600).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos incluidos en el alcance del análisis.}
+    \label{tab:alcance_incluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Modelo de elementos finitos de la línea PCF 220 con 61 elementos, 14 codos, 5 reductores, 6 válvulas bridadas, 4 ramales sin refuerzo y 1 te soldada (Tabla~\ref{tab:componentes}). \\
+        & Evaluación de esfuerzos según ASME B31.3-2024 en los dos casos con verificación de código incluidos en el reporte de salida: 5 (SUS) W+P1 y 7 (EXP) L7=L2-L5. \\
+        & Desplazamientos nodales del caso de operación 2 (OPE) W+T1+P1 y del caso sostenido 5 (SUS) W+P1. \\
+        & Cargas en restricciones de los casos 2 (OPE) y 5 (SUS) y de las envolventes de operación 8 y 9 (OPE). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Condiciones de Frontera del Modelo}
+
+El único punto fijo del modelo es el anclaje del nodo 10, en el extremo del
+cabezal en NPS 18. Los nodos 320 y 390 (extremos en NPS 12) y 530 y 600
+(extremos en NPS 16) no tienen restricción asignada en el modelo: se comportan
+como extremos libres y, en consecuencia, el análisis no calcula cargas en esas
+conexiones y sus desplazamientos son los de un extremo sin restricción. La
+soportación intermedia consiste en nueve apoyos verticales (+Y) con
+coeficiente de fricción $\mu = 0.30$, en los nodos 70, 100, 110, 140, 160,
+310, 520, 570 y 590, y en dos restricciones en dirección $Z$ con holgura de
+3.0~\si{mm} en los nodos 180 y 380 (Tabla~\ref{tab:soportes}). El modelo no
+incluye guías laterales, de modo que el movimiento horizontal de los tramos
+largos solo está limitado por la fricción de los apoyos.
+
+\subsection{Limitaciones del Estudio}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos excluidos del alcance del análisis.}
+    \label{tab:alcance_excluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Prueba hidrostática: el modelo define el caso 1 (HYD) WW+HP, pero el reporte de salida no incluye su verificación de esfuerzos ni sus cargas en restricciones; la prueba no se evalúa en este informe. \\
+        & Cargas ocasionales de viento y sismo: no están definidas en el modelo ni en los casos de carga; su evaluación, de requerirse, corresponde a un análisis posterior. \\
+        & Conexiones en los extremos libres (nodos 320, 390, 530 y 600): al no estar restringidas, el análisis no reporta cargas en ellas. Si alguno de estos extremos corresponde a una boquilla de equipo o a otra línea, sus cargas y la compatibilidad de desplazamientos deben verificarse por separado, con la conexión incorporada al modelo. \\
+        & Cargas en boquillas de equipo: el anclaje del nodo 10 se representa como una restricción rígida ideal, sin la rigidez ni los desplazamientos térmicos propios de ningún equipo; las cargas reportadas en él no se comparan con admisibles de fabricante. \\
+        & Verificación estructural de los soportes y del anclaje: el informe reporta las cargas que la tubería transmite, no la capacidad de las estructuras que las reciben. \\
+        & Fatiga detallada: el rango de expansión se verifica con el criterio de B31.3; no se ejecuta un análisis de fatiga específico por ciclos de operación. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

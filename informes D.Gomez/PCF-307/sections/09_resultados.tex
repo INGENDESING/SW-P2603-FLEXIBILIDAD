@@ -1,0 +1,179 @@
+% ===================== RESULTADOS =====================
+\section{Resultados}
+\label{sec:resultados}
+
+Los resultados se extrajeron programáticamente del reporte de salida de
+CAESAR II v15 de la línea PCF 307. El
+reporte incluye los esfuerzos de los casos 1 (HYD), 5 (SUS) y 7 (EXP), los
+desplazamientos de los casos 2, 6 y 9 (OPE) y las cargas en restricciones de
+los casos 1 (HYD) y 8 (OPE). Los esfuerzos se expresan en \si{MPa}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos}
+\label{ssec:desplazamientos}
+
+La Tabla~\ref{tab:desplaz-max} resume los desplazamientos máximos, con signo y
+nodo, de los casos 2 (OPE) W+T1+P1, 6 (OPE) L6=L2-L3 y 9 (OPE), y la
+Figura~\ref{fig:desplazamientos} presenta el perfil nodal de $DX$, $DY$ y $DZ$
+del caso 2. El desplazamiento máximo en operación es de \num{5.891}~\si{mm}
+en la dirección $+Z$ en el nodo 230, extremo libre del ramal superior; el
+efecto térmico aislado (caso 6) da en ese nodo \num{4.75}~\si{mm}. El extremo
+libre del ramal horizontal (nodo 170) se desplaza \num{4.12}~\si{mm} en $-X$,
+igual en los casos 2 y 9, por la dilatación del ramal de 5.9~\si{m} que nace
+en la te del nodo 140. El mayor desplazamiento vertical, \num{4.86}~\si{mm}
+hacia arriba en el codo del nodo 59 (caso 2), es de origen térmico
+(\num{4.88}~\si{mm} en el caso 6): el tramo horizontal comprendido entre los
+nodos 40 y 60 se eleva y el apoyo del nodo 50 pierde contacto
+($DY = +4.18$~\si{mm}). El montante de 3.76~\si{m} se dilata en ambos
+sentidos: el nodo 90 sube \num{1.26}~\si{mm} y se separa de su apoyo
+vertical, mientras que el codo inferior del nodo 80 desciende
+\num{2.59}~\si{mm}. La restricción $X$ del nodo 90 cierra su holgura
+($DX = 3.000$~\si{mm}); las guías de los nodos 70, 150 y 225 no llegan a
+cerrarla, y el apoyo con holgura del nodo 150 tampoco entra en contacto, con
+un descenso máximo de \num{1.89}~\si{mm} (caso 9) frente a una holgura de
+3.0~\si{mm}. En la envolvente mínima (caso 9) destaca el descenso de
+\num{3.69}~\si{mm} del nodo 230, en voladizo de 1.78~\si{m} más allá del apoyo
+del nodo 225.
+
+\input{assets/tab_desplazamientos_max.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_desplazamientos.png}
+    \caption{Perfil de desplazamientos nodales $DX$, $DY$ y $DZ$, caso 2 (OPE) W+T1+P1. Nodos en el orden del modelo.}
+    \label{fig:desplazamientos}
+\end{figure}
+
+La Figura~\ref{fig:deformada} muestra el modelo de análisis con la
+configuración deformada en operación superpuesta a la geometría sin
+deformar. Se aprecian el desplazamiento del extremo libre del nodo 230 en
+dirección $Z$, el del extremo libre del nodo 170 en dirección $-X$ y la
+elevación del tramo horizontal de los nodos 40 a 60, coherentes con la
+Tabla~\ref{tab:desplaz-max}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_4.png}
+    \caption{Modelo de análisis de la línea PCF 307 con numeración de nodos y restricciones, y configuración deformada en operación (escala amplificada).}
+    \label{fig:deformada}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Esfuerzos}
+\label{ssec:esfuerzos}
+
+La Tabla~\ref{tab:cumplimiento} presenta el resultado de la verificación de
+esfuerzos de los tres casos con admisible de código. Los tres casos cumplen:
+el caso 1 (HYD) WW+HP alcanza 26.0~\% en el nodo 98 (\num{44.9}~\si{MPa}
+frente a \num{172.4}~\si{MPa}); el caso 5 (SUS) W+P1, 49.7~\% en el nodo 98
+(\num{57.3}~\si{MPa} frente a \num{115.1}~\si{MPa}); y el caso 7 (EXP)
+L7=L2-L5, 23.3~\% en el nodo 80 (\num{64.0}~\si{MPa} frente a
+\num{275.0}~\si{MPa}). El caso gobernante es el 5 (SUS).
+
+\input{assets/tab_cumplimiento.tex}
+
+La Figura~\ref{fig:esfuerzos} muestra la relación de utilización nodo a nodo
+de los tres casos. El caso sostenido presenta su máximo en el codo superior
+del montante (nodos 98 y 99) y un segundo pico en la te del nodo 140; el
+resto de la línea permanece por debajo de 26~\%. El caso hidrostático
+reproduce la misma forma con menor amplitud, porque su admisible es mayor, y
+el caso de expansión tiene su máximo en el codo inferior del montante
+(nodos 79 y 80).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_esfuerzos.png}
+    \caption{Relación entre el esfuerzo de código y el admisible por nodo para los casos 1 (HYD), 5 (SUS) y 7 (EXP). La línea discontinua indica el límite de 100~\%.}
+    \label{fig:esfuerzos}
+\end{figure}
+
+La Tabla~\ref{tab:top5-ratio} lista los cinco nodos de mayor relación de
+utilización del caso gobernante. En el nodo 98 el esfuerzo de flexión
+intensificado (\num{49.41}~\si{MPa}) aporta la mayor parte del esfuerzo de
+código (\num{57.28}~\si{MPa}), con SIF de 3.611 en el plano y 3.009 fuera
+del plano. La relación de 49.8~\% de la tabla es el valor nodal de 49.75~\%
+redondeado, que el resumen del reporte presenta como 49.7~\%. Los nodos
+siguientes son el 99, en el mismo codo (40.3~\%), la te del nodo 140
+(38.5~\%) y los codos de los nodos 108 (25.8~\%) y 199 (25.0~\%). Las tablas
+completas de esfuerzos por nodo de los tres casos se presentan en el
+\ref{appendix:esfuerzos}.
+
+\input{assets/tab_top5_ratio.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Cargas en Restricciones}
+\label{ssec:restricciones}
+
+La Tabla~\ref{tab:soportes} lista las restricciones del modelo. La
+Tabla~\ref{tab:restricciones-c8} presenta las cargas de la envolvente máxima
+de operación, caso 8 (máximo algebraico de los casos 2 y 3); las cargas del
+caso 1 (HYD) se presentan en el \ref{appendix:restricciones}. Las
+restricciones con holgura (GUI w/gap, X w/gap y +Y w/gap) y los apoyos
+unidireccionales (+Y) hacen que el análisis sea no lineal: una restricción con
+holgura transmite carga solo cuando el desplazamiento cierra su holgura de
+3.0~\si{mm}, y un apoyo +Y deja de transmitirla cuando la tubería se eleva.
+
+\input{assets/tab_soportes.tex}
+
+\input{assets/tab_restricciones_c8.tex}
+
+En la envolvente máxima, las mayores cargas verticales corresponden a los
+apoyos de los nodos 160 ($F_Y = \num{-1305}$~\si{N}) y 225
+($F_Y = \num{-1162}$~\si{N}, con $F_Z = \num{326}$~\si{N}) y al anclaje del
+nodo 10 ($F_Y = \num{-1202}$~\si{N}); la mayor carga horizontal es la de la
+restricción $X$ del nodo 90 ($F_X = \num{627}$~\si{N}), que cierra su
+holgura en operación. Los apoyos de los nodos 50 y 90 tienen $F_Y = 0$ en el
+caso 8 porque se separan de la tubería en el caso 2, y el apoyo con holgura
+del nodo 150 y las tres guías no transmiten carga. En el caso 1 (HYD) la
+mayor carga corresponde al apoyo vertical del nodo 90, con
+$F_Y = \num{-4261}$~\si{N}, que recibe el peso del montante y del conjunto de
+válvulas de la elevación superior.
+
+La Figura~\ref{fig:cargas-ope} reproduce el reporte de cargas en
+restricciones del caso 2 (OPE) W+T1+P1 emitido por CAESAR II. Ninguna de sus
+componentes supera el máximo algebraico del caso 8, y varias coinciden con
+él (nodo 70: $F_X = \num{238}$~\si{N} y $F_Z = \num{302}$~\si{N}; nodo 90,
+restricción $X$: $F_X = \num{627}$~\si{N}; nodo 225: $F_Y =
+\num{-1162}$~\si{N}). Este reporte muestra que, con los apoyos de los nodos 50
+y 90 separados, la carga vertical se concentra en el apoyo del nodo 70, con
+$F_Y = \num{-5420}$~\si{N}, la mayor del sistema, y que el anclaje del nodo 10
+recibe en operación $M_X = \num{-822}$~\si{N.m}, $F_X = \num{-458}$~\si{N} y
+$F_Z = \num{-452}$~\si{N}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{assets/img_1.png}
+    \caption{Cargas en restricciones para el caso 2 (OPE) W+T1+P1 (reporte de CAESAR II v15).}
+    \label{fig:cargas-ope}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Figuras del Modelo}
+\label{ssec:figuras}
+
+Las Figuras~\ref{fig:vista-general} y~\ref{fig:vista-detalle} son vistas del
+modelo de análisis. La Figura~\ref{fig:vista-general} recorre la línea
+completa con su numeración de nodos: el anclaje del nodo 10 con la primera
+válvula, el tramo horizontal en L de los nodos 40 a 80, el montante hasta el
+nodo 100, el conjunto de válvulas en torno a la te del nodo 140 y los dos
+ramales que terminan en los nodos 170 y 230. La
+Figura~\ref{fig:vista-detalle} amplía el tramo comprendido entre el anclaje
+y el apoyo del nodo 225, donde se identifican los apoyos y guías de los
+nodos 50, 70 y 90, los codos del montante y las válvulas de los elementos
+120--130 y 180--190. Estas vistas se incluyen como referencia geométrica; la
+verificación de esfuerzos se sustenta en las Tablas~\ref{tab:cumplimiento}
+y~\ref{tab:top5-ratio}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_2.png}
+    \caption{Vista general del modelo de análisis con numeración de nodos, válvulas y restricciones.}
+    \label{fig:vista-general}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_3.png}
+    \caption{Vista de detalle del modelo de análisis entre el anclaje del nodo 10 y el apoyo del nodo 225: numeración de nodos, válvulas y restricciones.}
+    \label{fig:vista-detalle}
+\end{figure}

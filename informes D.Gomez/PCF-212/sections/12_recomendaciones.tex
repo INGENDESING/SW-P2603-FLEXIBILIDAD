@@ -1,0 +1,23 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 212.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Verificar el esfuerzo sostenido con la configuración de apoyos de operación (caso 4, Alt-SUS, definido en el modelo), dado que los apoyos de los nodos 150, 190, 320 y 410 pierden contacto en operación, e incluir esa verificación en el reporte de salida. \\
+        & Ingeniería & Verificar el apoyo del nodo 180 y su estructura para la carga de operación ($F_Y = \num{-19777}$~\si{N}, caso 9), muy superior a la de peso, y confirmar que su condición sin fricción corresponde al apoyo real. \\
+        & Ingeniería & Corregir la definición de la te del nodo 470, que el modelo define dos veces (te soldada y ramal sin refuerzo) y en la que el reporte aplica un SIF de 1.000; asignar un único tipo de te y, si es necesario, llevar la derivación en NPS 1/2 a un nodo propio. \\
+        & Ingeniería & Confirmar la condición real de la brida del nodo 490, modelada libre mientras que su homóloga del nodo 290 está anclada, y la de los extremos de los nodos 460, 520, 530 y 540. Si alguno corresponde a una boquilla de equipo o a otra línea, incorporar esa condición al modelo y verificar las cargas resultantes. \\
+        & Ingeniería & Verificar las estructuras que reciben los anclajes de los nodos 10 ($F_X = \num{3421}$~\si{N}; $M_Z = \num{2433}$~\si{N.m}) y 290 ($F_Y = \num{-5718}$~\si{N}; $F_Z = \num{2724}$~\si{N}) con las cargas de las Tablas~\ref{tab:restricciones-c8}, \ref{tab:restricciones-c9} y~\ref{tab:restricciones-c1}. \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías de los nodos 80, 150, 190 y 410, porque la distribución de cargas calculada depende del cierre de la holgura de la guía del nodo 150 y del contacto de los apoyos verticales. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

@@ -1,0 +1,141 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Rango de Expansión en el Nodo 99}
+\label{ssec:gobernante}
+
+El caso 7 (EXP) L7=L2-L5 gobierna la línea con una relación de utilización
+de 66.6~\% en el nodo 99 (\num{180.1}~\si{MPa} frente a
+\num{270.2}~\si{MPa}), lo que deja un margen de 33~\% respecto al rango
+admisible $S_A$. El nodo 99 es el punto medio del codo de 45\textdegree{} del
+nodo 100, en el extremo inferior del desvío que une los dos tramos
+horizontales largos de la línea. En ese punto el rango de esfuerzo es casi
+exclusivamente de flexión: con el esfuerzo axial del reporte
+($F/A = -4.88$~\si{MPa}), la flexión intensificada ($S_b = 175.21$~\si{MPa})
+y la torsión ($S_t = 0.90$~\si{MPa}), la Ecuación~(\ref{eq:se}) da
+$S_E = \sqrt{(4.88 + 175.21)^2 + (2 \times 0.90)^2} = \num{180.10}$~\si{MPa},
+el valor del reporte. El SIF del codo en el plano (4.045) es el que amplifica
+el momento.
+
+El origen del rango es la dilatación de los dos tramos horizontales hacia el
+desvío, que es el único cambio de dirección entre ambos. En el caso 2 el
+nodo 90, extremo superior del desvío, se desplaza \num{3.65}~\si{mm} en $-X$
+y el nodo 100, extremo inferior, \num{4.03}~\si{mm} en $+X$, con descensos de
+\num{1.51}~\si{mm} y \num{12.44}~\si{mm}, respectivamente. Proyectado sobre el
+eje del desvío, de 2.01~\si{m} de longitud a 45\textdegree{}, el movimiento
+relativo del nodo 100 respecto al 90 se descompone en una elongación axial de
+2.29~\si{mm}, compatible con la dilatación térmica del propio tramo
+(Ecuación~\ref{eq:expansion}), y en un desplazamiento transversal de
+13.2~\si{mm}, que el desvío solo puede absorber por flexión. Esa flexión se
+concentra en los dos codos de 45\textdegree{} del desvío: el inferior
+(nodos 98 a 100, entre 61.1 y 66.7~\%) y el superior (nodos 88 y 89, en
+torno a 46~\%). El margen disponible indica que el trazado tiene flexibilidad
+suficiente, pero también que el desvío trabaja como el principal elemento
+de compensación de la línea, por lo que cualquier restricción añadida en su
+entorno reduciría ese margen.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 5 (SUS) alcanza 28.0~\% en el nodo 88, inicio del codo superior del
+desvío (\num{32.3}~\si{MPa} frente a \num{115.1}~\si{MPa}), y el caso 1 (HYD)
+17.2~\% en el mismo nodo (\num{29.6}~\si{MPa} frente a \num{172.4}~\si{MPa}).
+Los cinco nodos de mayor relación de ambos casos son los mismos y en el mismo
+orden: 88, 120, 70, 110 y 89
+(Tablas~\ref{tab:top5-sus} y~\ref{tab:top5-hyd}), como corresponde a dos
+casos de peso y presión que difieren en la presión aplicada, en el contenido
+de agua y en el admisible. El esfuerzo sostenido se reparte entre el codo del
+nodo 88 y los vanos largos entre apoyos, y la prueba hidrostática no
+condiciona el diseño. El admisible del caso EXP varía de nodo a nodo porque
+el modelo aplica la forma liberal de $S_A$ (Ecuación~\ref{eq:sa_lib}); con
+esfuerzos sostenidos bajos en toda la línea, el admisible de expansión se
+mantiene entre \num{255.6} y \num{286.5}~\si{MPa}.
+
+\input{assets/tab_top5_sus.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+El extremo NPS 8 de la reducción 160--170 se modela con un espesor mayor que
+el de la tubería NPS 8 de la línea. El esfuerzo longitudinal por presión del
+reporte en el nodo 170 es de 4.13~\si{MPa}, frente a 11.46~\si{MPa} en la
+tubería NPS 8 Sch 10S de los nodos 190 a 220. Ambos valores se reproducen
+con la expresión
+\begin{equation}
+    S_{LP} = \frac{P \, d^2}{D_o^2 - d^2},
+    \qquad d = D_o - 2\,(t_n - c),
+    \label{eq:slp}
+\end{equation}
+donde $P = 0.6$~\si{MPa} es la presión de operación, $D_o =
+219.075$~\si{mm} el diámetro exterior, $t_n$ el espesor nominal,
+$c = 1.0$~\si{mm} el sobreespesor de corrosión y $d$ el diámetro interior
+corroído: con $t_n = 8.179$~\si{mm} (Sch 40S) resulta 4.13~\si{MPa} y con
+$t_n = 3.759$~\si{mm} (Sch 10S), 11.46~\si{MPa}. El extremo menor de la
+reducción adopta, por tanto, el espesor del elemento rígido de la válvula
+contigua. El módulo resistente de la sección,
+\begin{equation}
+    Z = \frac{\pi \left( D_o^4 - d^4 \right)}{32\, D_o},
+    \label{eq:z}
+\end{equation}
+es de \num{245.1e3}~\si{mm^3} con el espesor corroído de la cédula 40S y de
+\num{100.1e3}~\si{mm^3} con el de la cédula 10S, un cociente de 2.45. Si la
+reducción real tiene en su extremo menor el espesor Sch 10S de la línea, el
+rango de esfuerzo EXP del nodo 170, hoy de 15.0~\%, aumentaría en esa
+proporción, a igualdad de momento y de SIF (2.0), hasta un valor estimado
+del orden de 38~\%, inferior al del caso gobernante. El veredicto de
+la línea no cambia, pero el espesor modelado debe confirmarse
+(sección~\ref{sec:recomendaciones}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+El segundo tramo horizontal, de 14.6~\si{m}, se dilata hacia el tramo
+vertical y desplaza el codo superior de este (nodo 140) \num{7.57}~\si{mm} en
+$-X$. El tramo vertical está guiado en el nodo 150, 1.27~\si{m} por debajo
+del codo, y en la brida del nodo 230; ambas guías cierran su holgura de
+3.0~\si{mm} en sentidos opuestos ($DX = -3.000$~\si{mm} en el nodo 150 y
+$+3.000$~\si{mm} en el nodo 230), de modo que el tramo vertical gira y se
+flexiona entre ellas. Por eso la guía del nodo 150 recibe la mayor carga del
+sistema, $F_X = \num{-15958}$~\si{N}, y la del nodo 230 $F_X =
+\num{6098}$~\si{N}. Se trata de cargas de origen térmico que no aparecen en
+la prueba hidrostática, donde ambas guías tienen carga nula
+(Tabla~\ref{tab:restricciones-c1}). La magnitud de la carga en la guía del
+nodo 150 depende directamente de su holgura real de montaje.
+
+El descenso térmico de \num{12.44}~\si{mm} del nodo 100 redistribuye la carga
+vertical del segundo tramo horizontal: el apoyo del nodo 110 pasa de
+$F_Y = \num{-4751}$~\si{N} en la prueba hidrostática a $F_Y =
+\num{-11080}$~\si{N} en operación (caso 9), mientras que el apoyo del nodo
+120, a 6.25~\si{m}, se descarga hasta $F_Y = \num{-631}$~\si{N} (caso 8), como
+corresponde a un vano que gira sobre el apoyo del nodo 110. En el arranque de
+la línea, la guía del nodo 35 cierra su holgura ($F_X = \num{5068}$~\si{N}) y
+su apoyo vertical se separa de la tubería ($DY = +0.63$~\si{mm}). El anclaje
+del nodo 10 recibe $F_X = \num{8422}$~\si{N} y $M_Y = \num{10790}$~\si{N.m}
+(caso 8), además de $F_Z = \num{-4165}$~\si{N} y $M_X = \num{-1599}$~\si{N.m}
+(caso 9); en la prueba hidrostática sus cargas son muy inferiores
+($F_Z = \num{328}$~\si{N}; $M_Y = \num{92}$~\si{N.m}), lo que confirma que
+las cargas de operación del anclaje son de origen térmico.
+
+La brida del nodo 230 solo está guiada: desciende \num{1.68}~\si{mm} en
+operación y el modelo no le asigna restricción vertical ni rotacional. Si esa
+brida se conecta a una boquilla de equipo o a otra línea, el desplazamiento y
+las cargas de la conexión deben evaluarse con esa condición incorporada al
+modelo (sección~\ref{sec:alcance}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea TAG 059 cumple ASME B31.3-2022 en los tres casos verificados. El
+diseño está gobernado por el rango de expansión en el codo inferior del
+desvío a 45\textdegree{} (nodo 99, 66.6~\%), que absorbe por flexión la
+dilatación de los dos tramos horizontales largos; el esfuerzo sostenido
+(28.0~\%) y la prueba hidrostática (17.2~\%) tienen margen amplio. Los puntos
+que requieren atención son la carga lateral de \num{-15958}~\si{N} en la guía
+del nodo 150, las cargas térmicas sobre el anclaje del nodo 10, la carga de
+operación del apoyo del nodo 110, la condición de frontera real de la brida
+del nodo 230 y dos aspectos de consistencia del modelo: el material del
+elemento rígido 10--20 y el espesor del extremo menor de la reducción
+160--170.

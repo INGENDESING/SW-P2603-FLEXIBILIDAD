@@ -1,0 +1,95 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 230}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+25.1~\% en el nodo 230 (\num{28.9}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 74.9~\% respecto al admisible $S_h$. El nodo 230 es
+el extremo del codo NPS 6 de los nodos 220 a 230, al pie del bajante, donde la
+línea gira hacia el tramo horizontal de 0.53~\si{m} que llega al anclaje del
+nodo 270. El bajante, de 2.3~\si{m}, aloja las dos válvulas bridadas de
+\num{638}~\si{N} cada una y no tiene soporte vertical propio, de modo que su
+peso desciende hasta el codo del nodo 230 y se transmite al anclaje. El
+esfuerzo de flexión (\num{18.93}~\si{MPa}) aporta el 65~\% del esfuerzo de
+código, con el SIF en el plano del codo (3.611); el resto corresponde a la
+presión ($S_{LP} = 10.05$~\si{MPa}).
+
+Como comprobación de orden de magnitud, el peso del bajante lleno, estimado
+con las densidades del modelo y el espesor de la cédula 10S, es de unos
+0.33~\si{kN/m}, es decir, unos 0.76~\si{kN} en 2.3~\si{m}, que sumados a los
+\num{1276}~\si{N} de las dos válvulas dan unos 2.0~\si{kN}, del mismo orden que
+la fuerza vertical que recibe el anclaje del nodo 270 en la prueba
+hidrostática ($F_Y = \num{-2245}$~\si{N}). El esfuerzo del nodo 230 es, por
+tanto, primario por peso, de magnitud baja, y está asociado a la
+concentración de masa de las válvulas en el bajante.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 230 (14.0~\%), con un
+esfuerzo de código de \num{24.1}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su menor
+relación de utilización no proviene de un esfuerzo menor, sino de un
+admisible mayor (\num{172.4}~\si{MPa}, igual al esfuerzo de fluencia del
+material asignado en el modelo) frente al admisible sostenido de
+\num{115.1}~\si{MPa}. La prueba hidrostática, por tanto, no condiciona el
+diseño.
+
+El caso 7 (EXP) alcanza 10.0~\% en el codo del nodo 48 (\num{27.7}~\si{MPa}
+frente a \num{277.5}~\si{MPa}), seguido de los nodos 49, 180, 179 y 138
+(Tabla~\ref{tab:top5-exp}). El codo de los nodos 48 a 49, próximo al anclaje
+del nodo 10, absorbe la dilatación del primer tramo en dirección $Z$
+(2.5~\si{m}), y el codo de los nodos 179 a 180, en la parte superior del
+bajante, la dilatación vertical del bajante frente al anclaje del nodo 270.
+El admisible del caso EXP varía de nodo a nodo porque el modelo aplica la
+forma liberal de $S_A$ (Ecuación~\ref{eq:sa_lib}). Pese a que la línea está
+anclada en sus dos extremos, los trece codos del trazado le proporcionan
+flexibilidad suficiente para mantener el rango de expansión en un 10~\% del
+admisible.
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+La Tabla~\ref{tab:top5-hyd} muestra que los nodos de mayor relación en el
+caso HYD (230, 250, 75, 260 y 88) coinciden en su mayoría con los del caso
+SUS, con mayor peso relativo del reductor y del tramo NPS 8 (nodos 250 y 260),
+cuyo esfuerzo longitudinal de presión aumenta con la presión de prueba.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+Los desplazamientos en operación son moderados (máximo de
+\num{5.690}~\si{mm} en el nodo 139) y ninguna guía cierra su holgura. La guía
+del nodo 110, con un desplazamiento lateral de 2.799~\si{mm}, queda a
+0.2~\si{mm} de cerrarla, de modo que una holgura de montaje menor que la
+modelada la pondría en contacto y modificaría la distribución de cargas; por
+ello conviene respetar en campo la holgura de 3.0~\si{mm}.
+
+La dilatación vertical del bajante ($DY = 2.06$~\si{mm} en el nodo 179)
+descarga parcialmente el apoyo del nodo 170 ($F_Y$ de \num{-1164}~\si{N} en el
+caso 9 a \num{-545}~\si{N} en el caso 8) y transfiere esa carga al anclaje
+del nodo 270, cuya fuerza vertical pasa de \num{-2229}~\si{N} (caso 8) a
+\num{-2865}~\si{N} (caso 9), con $M_Z = \num{-1229}$~\si{N.m} y
+$M_X = \num{-305}$~\si{N.m}. El anclaje del nodo 10 recibe cargas menores,
+dominadas por el empuje térmico del primer tramo ($F_Z = \num{1054}$~\si{N} y
+$M_Y = \num{344}$~\si{N.m}, caso 8). Estas cargas son bajas, pero deben
+compararse con los admisibles de las boquillas de los equipos a los que se
+unen las dos bridas ancladas, dato que no forma parte del modelo.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 210 cumple ASME B31.3-2022 en los tres casos verificados con
+margen amplio: el esfuerzo sostenido gobierna con 25.1~\% en el codo del nodo
+230, al pie del bajante con las dos válvulas; la prueba hidrostática alcanza
+14.0~\% y el rango de expansión 10.0~\%. Las condiciones de frontera son
+completas (dos anclajes y ningún extremo libre) y no se identifican
+anomalías de modelo relevantes. Los puntos que requieren atención son la
+verificación de las cargas de los dos anclajes contra los admisibles de las
+boquillas y el respeto de la holgura de la guía del nodo 110.

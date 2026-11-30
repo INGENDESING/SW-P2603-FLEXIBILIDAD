@@ -1,0 +1,22 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 206.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Verificar las cargas sobre la boquilla de descarga de la bomba (anclaje del nodo 10: $M_X = \num{2327}$~\si{N.m}, $F_Z = \num{2117}$~\si{N} y $M_Z = \num{287}$~\si{N.m} en el caso 8; $F_Y = \num{-5885}$~\si{N} en el caso 9) contra las cargas admisibles del fabricante de la bomba o, en su defecto, contra los criterios de API 610~\cite{api610}, incorporando en la verificación el desplazamiento térmico de la boquilla si el fabricante lo suministra. \\
+        & Ingeniería & Si las cargas en la boquilla no resultan admisibles, evaluar una restricción axial en dirección $Z$ cerca del codo del nodo 130 que dirija la dilatación del tramo horizontal de los nodos 130 a 170 hacia el lado opuesto a la bomba, y un soporte vertical que acompañe el levantamiento de la tubería en los nodos 135 o 150, por ejemplo de tipo resorte; reevaluar la línea con la modificación adoptada. \\
+        & Ingeniería & Verificar la estructura que recibe el anclaje del nodo 480 con las cargas de las envolventes de operación ($M_Z = \num{-1433}$~\si{N.m}; $F_Y = \num{-3085}$~\si{N}) y de la prueba hidrostática (Tablas~\ref{tab:restricciones-c8}, \ref{tab:restricciones-c9} y~\ref{tab:restricciones-c1}). \\
+        & Ingeniería & Confirmar la condición real de los extremos de los nodos 260, 520, 530 y 550, modelados como libres. Si alguno se conecta a una boquilla de equipo o a otra línea, incorporar esa condición al modelo y verificar las cargas resultantes. \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías de los nodos 135, 160, 230 y 390 y la de la restricción $Z$ del nodo 370, que cierra su holgura en operación, porque la distribución de cargas calculada depende de esas holguras. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

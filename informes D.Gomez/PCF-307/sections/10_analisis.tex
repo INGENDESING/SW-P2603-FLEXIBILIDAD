@@ -1,0 +1,130 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 98}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+49.7~\% en el nodo 98 (\num{57.3}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 50~\% respecto al admisible $S_h$. El nodo 98 es el
+extremo inicial del codo de radio largo del nodo 100, cuyo vértice se sitúa
+en la parte superior del montante, 0.70~\si{m} por encima del apoyo vertical
+del nodo 90.
+Sobre ese codo se apoya, en voladizo respecto al eje del montante, el
+conjunto de la elevación superior: los codos de los nodos 100 y 110, la
+válvula bridada de \num{500}~\si{N} del elemento 120--130, la te del nodo
+140 y el arranque de sus dos ramales, uno de ellos con la tercera válvula de
+\num{500}~\si{N}. El apoyo vertical más próximo a ese conjunto es el del
+nodo 90, en el propio montante, ya que el apoyo con holgura del nodo 150 no
+entra en contacto (sección~\ref{ssec:desplazamientos}) y el ramal horizontal
+queda soportado solo en el nodo 160, a 4.83~\si{m} de la te. Se trata, por
+tanto, de un esfuerzo primario de flexión producido por el peso excéntrico
+de las válvulas y de la te, no por la presión ni por la expansión térmica.
+
+La composición del esfuerzo en el nodo 98 es coherente con la formulación
+del código. El esfuerzo longitudinal por presión del reporte,
+$S_{LP} = 10.05$~\si{MPa}, se reproduce con el espesor corroído:
+\begin{equation}
+    S_{LP} = \frac{P \, d^2}{D_o^2 - d^2},
+    \qquad d = D_o - 2\,(t_n - c),
+    \label{eq:slp}
+\end{equation}
+donde $P = 0.6$~\si{MPa} es la presión de operación, $D_o =
+168.275$~\si{mm} el diámetro exterior, $t_n = 3.404$~\si{mm} el espesor
+nominal, $c = 1.0$~\si{mm} el sobreespesor de corrosión y $d =
+163.467$~\si{mm} el diámetro interior corroído; resulta $S_{LP} =
+\num{10.05}$~\si{MPa}. Con el esfuerzo axial del reporte ($F/A =
+-2.20$~\si{MPa}), la flexión intensificada ($S_b = 49.41$~\si{MPa}) y la
+torsión ($S_t = 0.68$~\si{MPa}), la forma de la Ecuación~(\ref{eq:se})
+aplicada al esfuerzo sostenido da $\sqrt{(|10.05 - 2.20| + 49.41)^2 + (2
+\times 0.68)^2} = \num{57.28}$~\si{MPa}, el esfuerzo de código del reporte.
+La flexión domina: del lado recto del nodo 98 la flexión es de
+15.02~\si{MPa}, y el cociente entre ambos valores (3.29) queda comprendido
+entre el SIF fuera del plano (3.009) y el SIF en el plano (3.611) del codo,
+como corresponde a un momento con componentes en ambos planos
+(Ecuación~\ref{eq:sb}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 98 (26.0~\%), con un
+esfuerzo de código de \num{44.9}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su
+menor relación de utilización no proviene de un esfuerzo menor en términos
+relativos, sino de un admisible mayor (\num{172.4}~\si{MPa}, igual al
+esfuerzo de fluencia del material asignado en el modelo) frente al admisible
+sostenido de \num{115.1}~\si{MPa}. La prueba hidrostática, por tanto, no
+condiciona el diseño.
+
+El caso 7 (EXP) alcanza 23.3~\% en el codo del nodo 80 (\num{64.0}~\si{MPa}
+frente a \num{275.0}~\si{MPa}), seguido del nodo 79 del mismo codo y de los
+nodos 60, 59 y 58 del codo del nodo 60 (Tabla~\ref{tab:top5-exp}). El codo
+del nodo 80, en la base del montante, absorbe por flexión la dilatación del
+montante de 3.76~\si{m} y la del tramo horizontal de los nodos 60 a 80; el
+SIF en el plano del codo (3.611) concentra el rango de esfuerzo en ese punto.
+El admisible del caso EXP varía de nodo a nodo porque el modelo aplica la
+forma liberal de $S_A$ (Ecuación~\ref{eq:sa_lib}): en el nodo 98, donde el
+esfuerzo sostenido es mayor, el admisible de expansión baja a
+\num{230.58}~\si{MPa}, y la relación de utilización EXP en ese nodo es de
+solo 5.85~\%, lo que confirma que su criticidad es de origen sostenido.
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+La Tabla~\ref{tab:top5-hyd} confirma que los nodos de mayor relación en el
+caso HYD (98, 99, 140, 108 y 199) son los mismos del caso SUS y en el mismo
+orden, como corresponde a dos casos de peso y presión que difieren en la
+presión aplicada, en el contenido de agua y en el admisible.
+
+El caso 4 (Alt-SUS), que evalúa el sostenido con el estado de contacto de
+las restricciones en operación, no forma parte del reporte de esfuerzos
+emitido. Como los apoyos de los nodos 50 y 90 se separan de la tubería en
+operación, la distribución de momentos del estado sostenido con esa
+configuración puede diferir de la del caso 5, en particular en el codo del
+nodo 98, contiguo al apoyo del nodo 90. Esta verificación se recoge en la
+sección~\ref{sec:recomendaciones}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+Los desplazamientos de operación son moderados: el máximo,
+\num{5.891}~\si{mm} en el nodo 230, se produce en el extremo libre del ramal
+superior, y el extremo libre del ramal horizontal (nodo 170) se desplaza
+\num{4.12}~\si{mm}. Si alguno de estos extremos se conecta en campo a un
+equipo o a otra línea, esos desplazamientos no podrían desarrollarse
+libremente y generarían cargas no evaluadas en este análisis
+(sección~\ref{sec:alcance}).
+
+El comportamiento de la soportación en operación está gobernado por la
+dilatación vertical. La elevación del tramo de los nodos 40 a 60 y la del
+extremo superior del montante separan de la tubería los apoyos de los nodos
+50 y 90, y la carga vertical se transfiere al apoyo del nodo 70, que en el
+caso 2 recibe $F_Y = \num{-5420}$~\si{N} (Figura~\ref{fig:cargas-ope}),
+frente a $F_Y = \num{-434}$~\si{N} en la prueba hidrostática, cuando los
+apoyos de los nodos 50, 70 y 90 están en contacto. El mismo
+efecto se refleja en el apoyo del nodo 90, que pasa de
+$F_Y = \num{-4261}$~\si{N} en el caso 1 a carga nula en operación. En
+consecuencia, el apoyo del nodo 70 debe diseñarse para la carga de
+operación y no para la de peso. El anclaje del nodo 10 recibe cargas
+moderadas: en la envolvente máxima $F_Y = \num{-1202}$~\si{N} y
+$M_Z = \num{107}$~\si{N.m}, y en el caso 2 un momento $M_X =
+\num{-822}$~\si{N.m}. Como la solución depende del estado de contacto de
+los apoyos y de las restricciones con holgura, las holguras reales de
+montaje influyen directamente en la distribución de estas cargas.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 307 cumple ASME B31.3-2022 en los tres casos verificados. El
+diseño está gobernado por el esfuerzo sostenido en el codo superior del
+montante (nodo 98, 49.7~\%), producido por el peso excéntrico del conjunto
+de válvulas y de la te de la elevación superior; la te del nodo 140 le
+sigue con 38.5~\%. El rango de expansión (23.3~\%) y la prueba hidrostática
+(26.0~\%) tienen margen amplio. Los puntos que requieren atención son la
+carga de operación del apoyo del nodo 70, la condición real del apoyo con
+holgura del nodo 150, la verificación del caso 4 (Alt-SUS) y la condición
+de frontera real de los extremos de los nodos 170 y 230.

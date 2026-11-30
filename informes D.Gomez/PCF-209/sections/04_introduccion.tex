@@ -1,0 +1,183 @@
+% ===================== INTRODUCCION =====================
+% Subsecciones "Marco Teorico" y "Estructura del Documento": texto comun del
+% paquete. "Antecedentes", "Descripcion del Sistema" y "Motivacion": especificos.
+\section{Introducción}
+\label{sec:intro}
+
+Las tuberías de proceso operan sometidas simultáneamente a presión interna,
+peso propio y gradientes térmicos entre la condición de instalación y la de
+operación. La dilatación térmica restringida por anclajes, guías y equipos
+induce esfuerzos y cargas que, si no se verifican, pueden comprometer la
+integridad de la tubería, de los soportes y de las conexiones. El análisis de
+flexibilidad es la verificación que exige el código ASME
+B31.3~\cite{asme_b313_2022} para demostrar que un sistema de tuberías soporta
+dichas cargas dentro de límites admisibles. El presente informe documenta el
+análisis de flexibilidad de la línea PCF 209 del proyecto P2603 SW-K60 para
+Smurfit Westrock, ejecutado con el software CAESAR II
+v15~\cite{caesar2_v15_ug} bajo la edición 2022 del código.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Antecedentes}
+
+El proyecto P2603 SW-K60 comprende la modificación y ampliación de sistemas de
+tuberías de la planta de Cartón Colombia de Smurfit Westrock. Dentro del
+paquete de análisis de flexibilidad, cada línea se modela a partir del modelo
+tridimensional de diseño y se verifica de forma independiente. La línea PCF
+209 se analizó el 04/10/2026 con ASME B31.3-2022 y CAESAR II v15.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Descripción del Sistema}
+
+La línea PCF 209 es de acero inoxidable austenítico ASTM A312
+TP304L~\cite{astm_a312} y opera a 6~\si{bar}, con una temperatura de
+85~\si{\celsius} o 90~\si{\celsius} según el tramo
+(sección~\ref{ssec:condiciones}). Su recorrido modelado, de 27.1~\si{m}, parte
+de una brida NPS 14 anclada (nodo 200) y, tras un tramo corto en NPS 14 con
+dos derivaciones de pequeño diámetro (nodo 20), reduce a NPS 10 (nodos 30 a
+40). En NPS 10 sube hasta la cota de los nodos 60 a 90, recorre en dirección
+$Z$ un tramo elevado de unos 14.2~\si{m} (nodos 60 a 120) con un cambio de cota
+vertical de 2.0~\si{m} (nodos 90 a 100) y un desvío en planta a
+45\textdegree{} (nodos 100 a 110), gira en dirección $X$ (nodos 120 a 130) y
+desciende por un bajante vertical de 3.8~\si{m} (nodos 130 a 290) que aloja
+tres válvulas y reduce a NPS 6 (nodos 260 a 270) antes de terminar en la
+brida del nodo 290. La línea se soporta en apoyos verticales, guías con
+holgura y una restricción direccional con holgura (sección~\ref{sec:alcance}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Motivación del Estudio}
+
+Toda línea nueva o modificada del proyecto debe demostrar el cumplimiento de
+los criterios de esfuerzo de ASME B31.3 antes de su puesta en servicio. La
+pregunta técnica que responde este informe es si la configuración geométrica y
+de soportación de la línea PCF 209 mantiene los esfuerzos de código dentro de
+los admisibles en la prueba hidrostática, en operación sostenida y en el rango
+de expansión térmica, y qué cargas transmite a sus restricciones, en
+particular al anclaje de la brida NPS 14.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Marco Teórico}
+\label{ssec:marco}
+
+\subsubsection{Expansión térmica en tuberías restringidas}
+
+Una tubería instalada a temperatura ambiente y operada a mayor temperatura
+experimenta una dilatación axial libre:
+\begin{equation}
+    \Delta L = \alpha \, L \, \Delta T,
+    \label{eq:expansion}
+\end{equation}
+donde $\alpha$ es el coeficiente de expansión térmica lineal del material, $L$
+la longitud del tramo y $\Delta T$ la diferencia entre la temperatura de
+operación y la de instalación. Si la dilatación estuviera totalmente impedida,
+se convertiría en un esfuerzo axial de compresión proporcional a
+$E\,\alpha\,\Delta T$, con $E$ el módulo de elasticidad. Los cambios de
+dirección, codos y lazos del trazado aportan la flexibilidad que transforma esa
+dilatación en flexión distribuida y reduce las cargas transmitidas a anclajes
+y equipos~\cite{peng_pipe_stress}.
+
+\subsubsection{Modelo numérico}
+
+CAESAR II representa la línea como un conjunto de elementos viga
+tridimensionales unidos en nodos con seis grados de libertad cada uno (tres
+traslaciones y tres rotaciones)~\cite{caesar2_v15_ug,caesar2_v15_trm}. El
+equilibrio estático del sistema se expresa como:
+\begin{equation}
+    \mathbf{K} \, \mathbf{u} = \mathbf{F},
+    \label{eq:fem}
+\end{equation}
+donde $\mathbf{K}$ es la matriz de rigidez global, ensamblada a partir de la
+geometría, el material, los componentes y las restricciones; $\mathbf{u}$ el
+vector de desplazamientos y rotaciones nodales; y $\mathbf{F}$ el vector de
+cargas (peso, presión y efectos térmicos)~\cite{peng_pipe_stress}. Cuando el
+modelo contiene restricciones no lineales, como apoyos unidireccionales,
+guías con holgura o fricción, la solución es iterativa: el estado de contacto
+de cada restricción se actualiza hasta que es compatible con los
+desplazamientos calculados. Resueltos los desplazamientos, el programa
+obtiene las fuerzas internas de cada elemento, las cargas en las
+restricciones y los esfuerzos de código.
+
+\subsubsection{Criterios de esfuerzo de ASME B31.3-2022}
+
+El código distingue entre cargas primarias y cargas secundarias. Las
+\textbf{cargas sostenidas} (peso y presión) son primarias y no
+autolimitantes. El esfuerzo longitudinal sostenido $S_L$ se calcula según el
+párrafo 320 del código como combinación de los esfuerzos axial, de flexión y
+de torsión producidos por dichas cargas, afectados por los factores de
+intensificación de cada componente, y debe cumplir (párrafo 302.3.5(c)):
+\begin{equation}
+    S_L \leq S_h.
+    \label{eq:sl}
+\end{equation}
+La formulación vigente de $S_L$ corresponde a la que en ediciones anteriores
+era opcional como \textit{Code Case} 178, opción activa en el
+modelo~\cite{hexagon_cc178}. En el reporte de CAESAR II, el esfuerzo de código
+del caso SUS incluye la componente longitudinal de presión (columna SLP).
+
+Las \textbf{cargas por desplazamiento}, como la expansión térmica, son
+secundarias y autolimitantes: una fluencia local redistribuye el esfuerzo, y
+el modo de falla asociado es la fatiga por ciclos. El rango de esfuerzo por
+desplazamiento $S_E$ se calcula según el párrafo 319.4.4:
+\begin{equation}
+    S_E = \sqrt{\left( |S_a| + S_b \right)^2 + \left( 2 S_t \right)^2},
+    \label{eq:se}
+\end{equation}
+con el esfuerzo de flexión intensificado
+\begin{equation}
+    S_b = \frac{\sqrt{\left( i_i M_i \right)^2 + \left( i_o M_o \right)^2}}{Z},
+    \label{eq:sb}
+\end{equation}
+y el esfuerzo de torsión
+\begin{equation}
+    S_t = \frac{i_t \, M_t}{2 Z},
+    \label{eq:st}
+\end{equation}
+donde $S_a$ es el esfuerzo axial, $i_i$, $i_o$ e $i_t$ los factores de
+intensificación en el plano, fuera del plano y a torsión, $M_i$, $M_o$ y $M_t$
+los momentos correspondientes y $Z$ el módulo resistente de la sección. El
+rango calculado se compara con el rango admisible $S_A$ del párrafo
+302.3.5(d), Ecuación (1a) del código:
+\begin{equation}
+    S_A = f \left( 1.25\, S_c + 0.25\, S_h \right),
+    \label{eq:sa}
+\end{equation}
+o, cuando $S_h$ supera a $S_L$, con la forma liberal de la Ecuación (1b):
+\begin{equation}
+    S_A = f \left[ 1.25 \left( S_c + S_h \right) - S_L \right],
+    \label{eq:sa_lib}
+\end{equation}
+donde $S_c$ y $S_h$ son los esfuerzos admisibles básicos a las temperaturas
+mínima y máxima del ciclo y $f$ es el factor de reducción del rango de
+esfuerzo por número de ciclos~\cite{asme_b313_2022}. CAESAR II aplica la
+Ecuación~(\ref{eq:sa_lib}) cuando la opción de admisible liberal está
+activa~\cite{hexagon_liberal}, como ocurre en el modelo de esta línea; por ello
+el admisible del caso EXP varía de nodo a nodo. A modo de comprobación, en el
+codo del nodo 130 el esfuerzo sostenido es $S_L = 16.74$~\si{MPa} y la
+Ecuación~(\ref{eq:sa_lib}) con $S_c = S_h = 115.15$~\si{MPa} y $f = 1.0$ da
+$S_A = \num{271.1}$~\si{MPa}, el mismo valor del reporte.
+
+La \textbf{prueba hidrostática} se realiza, según el párrafo 345.4.2, a una
+presión no inferior a 1.5 veces la presión de diseño, corregida por la
+relación de admisibles a las temperaturas de prueba y de
+diseño~\cite{asme_b313_2022}. En el modelo de esta línea la presión de prueba
+es de 9~\si{bar}, 1.5 veces $P_1$, y el caso HYD se evalúa con el admisible
+que asigna CAESAR II en el reporte de salida (\num{172.4}~\si{MPa}), que
+coincide numéricamente con el esfuerzo de fluencia $S_y$ del material en el
+modelo.
+
+En los reportes de CAESAR II, la columna \textit{Code} contiene el esfuerzo de
+código calculado, \textit{Allowable} el admisible aplicable al caso y
+\textit{Ratio} su cociente en porcentaje; una relación de utilización igual o
+inferior a 100~\% implica cumplimiento.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Estructura del Documento}
+
+La sección~\ref{sec:objetivos} presenta los objetivos del estudio; la
+sección~\ref{sec:alcance}, su alcance y limitaciones; la
+sección~\ref{sec:bases}, las bases de diseño y los casos de carga del modelo;
+la sección~\ref{sec:metodologia}, el flujo de trabajo; la
+sección~\ref{sec:resultados}, los desplazamientos, esfuerzos y cargas en
+restricciones; la sección~\ref{sec:analisis}, la discusión de los resultados;
+y las secciones~\ref{sec:conclusiones} y~\ref{sec:recomendaciones}, las
+conclusiones y recomendaciones. Los anexos recogen las tablas completas de
+esfuerzos y las cargas del caso de prueba hidrostática.

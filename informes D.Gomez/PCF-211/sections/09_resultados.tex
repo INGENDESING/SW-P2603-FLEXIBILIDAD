@@ -1,0 +1,163 @@
+% ===================== RESULTADOS =====================
+\section{Resultados}
+\label{sec:resultados}
+
+Los resultados se extrajeron programáticamente del reporte de salida de
+CAESAR II v15 de la línea PCF 211 (fecha de análisis: 05/10/2026). El
+reporte incluye los esfuerzos de los casos 1 (HYD), 5 (SUS) y 7 (EXP), los
+desplazamientos de los casos 2 y 6 (OPE) y las cargas en restricciones de los
+casos 1 (HYD), 8 y 9 (OPE). Los esfuerzos se expresan en \si{MPa}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos}
+\label{ssec:desplazamientos}
+
+La Tabla~\ref{tab:desplaz-max} resume los desplazamientos máximos, con signo y
+nodo, de los casos 2 (OPE) W+T1+P1 y 6 (OPE) L6=L2-L3, y la
+Figura~\ref{fig:desplazamientos} presenta el perfil nodal de $DX$, $DY$ y $DZ$
+del caso 2. El desplazamiento máximo es de \num{4.796}~\si{mm} en la
+dirección $+Z$ en el nodo 10, extremo libre del primer ramal, y es idéntico en
+el caso 2 y en el efecto térmico aislado del caso 6, de modo que el movimiento
+es de origen térmico. El extremo del cabezal en el nodo 110 se desplaza
+\num{3.571}~\si{mm} en $-X$ en ambos casos. Todo el conjunto comprendido entre
+los nodos 10 y 190 gira alrededor del eje vertical (rotación $RY$ de
+$-0.084$\textdegree{} en el caso 2), mientras que el tramo final del segundo
+ramal, entre el codo del nodo 200 y el anclaje del nodo 260, apenas rota. El
+desplazamiento vertical de \num{-2.465}~\si{mm} del nodo 10 en el caso 2
+proviene del peso, ya que en el caso 6 es de solo \num{0.057}~\si{mm}: el
+primer ramal, de 1.9~\si{m} entre la te del nodo 90 y la brida del nodo 10,
+no tiene apoyos y trabaja en voladizo con la válvula de \num{2667}~\si{N} de
+los nodos 70--80. La guía del nodo 95 alcanza en el caso 2 un desplazamiento
+lateral de 3.0~\si{mm}, igual a su holgura, es decir, cierra la holgura y
+entra en contacto; la guía del nodo 210 se desplaza \num{0.649}~\si{mm} y no
+llega a cerrarla.
+
+\input{assets/tab_desplazamientos_max.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_desplazamientos.png}
+    \caption{Perfil de desplazamientos nodales $DX$, $DY$ y $DZ$, caso 2 (OPE) W+T1+P1. Nodos en el orden del modelo.}
+    \label{fig:desplazamientos}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Esfuerzos}
+\label{ssec:esfuerzos}
+
+La Tabla~\ref{tab:cumplimiento} presenta el resultado de la verificación de
+esfuerzos de los tres casos con admisible de código. Los tres casos cumplen:
+el caso 1 (HYD) WW+HP alcanza 16.0~\% en el nodo 130 (\num{27.6}~\si{MPa}
+frente a \num{172.4}~\si{MPa}); el caso 5 (SUS) W+P1, 23.6~\% en el nodo 130
+(\num{27.2}~\si{MPa} frente a \num{115.1}~\si{MPa}); y el caso 7 (EXP)
+L7=L2-L5, 11.5~\% en el nodo 240 (\num{31.3}~\si{MPa} frente a
+\num{272.3}~\si{MPa}). El caso gobernante es el 5 (SUS).
+
+\input{assets/tab_cumplimiento.tex}
+
+La Figura~\ref{fig:esfuerzos} muestra la relación de utilización nodo a nodo
+de los tres casos. El caso sostenido presenta dos picos de forma simétrica en
+las tes soldadas de los nodos 90 y 130, donde los dos ramales en NPS 16 se
+unen al cabezal, y valores entre 16.9~\% y 18.1~\% en el codo (nodos 198 a
+200) y en el ramal sin refuerzo del nodo 180; las derivaciones en NPS 6 y
+NPS 4 no superan 3.3~\%. El caso hidrostático reproduce la misma forma con menor amplitud,
+porque su admisible es mayor, y el caso de expansión solo adquiere valores
+apreciables en el codo del nodo 200 y en el reductor de los nodos 230--240,
+contiguos al anclaje.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_esfuerzos.png}
+    \caption{Relación entre el esfuerzo de código y el admisible por nodo para los casos 1 (HYD), 5 (SUS) y 7 (EXP). La línea discontinua indica el límite de 100~\%.}
+    \label{fig:esfuerzos}
+\end{figure}
+
+La Tabla~\ref{tab:top5-ratio} lista los cinco nodos de mayor relación de
+utilización del caso gobernante. En el nodo 130 el esfuerzo de flexión
+(\num{15.68}~\si{MPa}) aporta la mayor parte del esfuerzo de código
+(\num{27.15}~\si{MPa}), con SIF de 1.917 en el plano y 2.117 fuera del
+plano. El nodo 90, te homóloga del primer ramal, alcanza 23.1~\% con la
+misma flexión, y los tres nodos siguientes (198, 180 y 200) se sitúan entre
+16.9~\% y 18.1~\%. Las tablas completas de esfuerzos por nodo de los tres
+casos se presentan en el \ref{appendix:esfuerzos}.
+
+\input{assets/tab_top5_ratio.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Cargas en Restricciones}
+\label{ssec:restricciones}
+
+La Tabla~\ref{tab:soportes} lista las restricciones del modelo. Las
+Tablas~\ref{tab:restricciones-c8} y~\ref{tab:restricciones-c9} presentan las
+cargas de las envolventes de operación, casos 8 (máximo algebraico) y 9
+(mínimo algebraico) de los casos 2 y 3; las cargas del caso 1 (HYD) se
+presentan en el \ref{appendix:restricciones}. Las guías con holgura
+(GUI w/gap) y los apoyos unidireccionales (+Y) hacen que el análisis sea no
+lineal: una guía transmite carga solo cuando el desplazamiento lateral cierra
+su holgura de 3.0~\si{mm}.
+
+\input{assets/tab_soportes.tex}
+
+\input{assets/tab_restricciones_c8.tex}
+
+\input{assets/tab_restricciones_c9.tex}
+
+Las mayores cargas verticales corresponden a los apoyos de los nodos 210
+($F_Y = \num{-10036}$~\si{N}, caso 9), 135 ($F_Y = \num{-9306}$~\si{N},
+caso 9), 95 ($F_Y = \num{-8873}$~\si{N}, caso 9) y 220
+($F_Y = \num{-8352}$~\si{N}, caso 9); en el caso 1 (HYD) la mayor carga
+vertical se registra en el apoyo del nodo 210, con
+$F_Y = \num{-10181}$~\si{N}. El anclaje del nodo 260 recibe en el caso 8
+$F_X = \num{2423}$~\si{N}, $F_Y = \num{5392}$~\si{N} y
+$M_Y = \num{4547}$~\si{N.m}, y en el caso 9 $F_Z = \num{-8968}$~\si{N} y
+$M_X = \num{-2546}$~\si{N.m}. El valor positivo de $F_Y$ en el anclaje indica
+que, en operación, la tubería ejerce sobre él una fuerza vertical ascendente,
+de sentido contrario a la del caso 1 (HYD), en el que
+$F_Y = \num{-1017}$~\si{N}. La guía del nodo 95, cuya holgura se cierra,
+transmite $F_X = \num{-335}$~\si{N} (caso 9), y los apoyos transmiten en
+dirección $Z$ fuerzas de fricción de hasta \num{2683}~\si{N} (nodo 220,
+caso 8).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Figuras del Modelo}
+\label{ssec:figuras}
+
+La Figura~\ref{fig:modelo3d} presenta el trazado de la línea en el modelo de
+diseño, del que se obtuvo la geometría del análisis: el múltiple se destaca
+sobre el entorno, con las válvulas de vástago vertical sobre el cabezal, la
+salida por el codo de radio largo y las dos bombas centrífugas contiguas; los
+círculos señalan las zonas de soportación.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_1.png}
+    \caption{Vista tridimensional del trazado de la línea PCF 211 en el modelo de diseño, con la localización de las zonas de soportación.}
+    \label{fig:modelo3d}
+\end{figure}
+
+La Figura~\ref{fig:modelo-analisis} muestra el modelo de análisis con la
+numeración de nodos y los símbolos de restricción. Se distinguen el cabezal en
+NPS 20 entre el par de bridas del nodo 110 y la válvula de los nodos 140--150,
+los dos ramales en NPS 16 con sus válvulas, las derivaciones verticales de los
+nodos 270 a 340, los apoyos de los nodos 95, 135, 210 y 220 y el anclaje del
+nodo 260 en el extremo del segundo ramal.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_3.png}
+    \caption{Modelo de análisis de la línea PCF 211 con numeración de nodos y ubicación de restricciones.}
+    \label{fig:modelo-analisis}
+\end{figure}
+
+La Figura~\ref{fig:vista-general} presenta el mismo modelo desde otro ángulo,
+en representación alámbrica, con la numeración de nodos, las válvulas y las
+restricciones; el bloque del nodo 260 es el símbolo del anclaje. Esta vista se
+incluye como referencia geométrica; la verificación de esfuerzos se sustenta
+en las Tablas~\ref{tab:cumplimiento} y~\ref{tab:top5-ratio}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth,trim=184bp 0 0 0,clip]{assets/img_2.png}
+    \caption{Vista general alámbrica del modelo de análisis con numeración de nodos, válvulas y restricciones.}
+    \label{fig:vista-general}
+\end{figure}

@@ -1,0 +1,52 @@
+% Separador decimal: punto (convencion del paquete). babel-spanish convierte el punto
+% decimal en coma dentro del modo matematico (y por tanto en num de siunitx);
+% el comando decimalpoint de babel lo anula.
+\decimalpoint
+
+\pagestyle{corporativo}
+
+\begin{frontmatter}
+
+	\title{\projecttitle}
+
+	\author[inst1]{D. Gómez}
+
+	\author[inst1]{F. Navia}
+
+	\author[inst1]{H. Rosero}
+
+	\address[inst1]{DML Ingenieros Consultores S.A.S., Cali, Colombia, 760025}
+
+	\begin{abstract}
+		\thispagestyle{corporativo}
+		Se presenta el análisis de flexibilidad de la línea PCF 206 del
+		proyecto P2603 SW-K60 para Smurfit Westrock, ejecutado conforme a
+		ASME B31.3-2022 con el software CAESAR II v15. La línea, de acero
+		inoxidable ASTM A312 TP304L en NPS 4, 8 y 6, parte del anclaje que
+		representa la descarga de una bomba centrífuga, recorre un tramo
+		horizontal de unos 10~\si{m} y dos cambios de nivel y termina en un
+		segundo anclaje; opera con agua a 6~\si{bar} y 85~\si{\celsius} y se
+		prueba hidrostáticamente a 9~\si{bar}. Se evaluaron nueve casos de
+		carga, de los cuales tres tienen verificación de código: prueba
+		hidrostática (HYD), sostenido (SUS) y rango de expansión (EXP). Los
+		tres casos cumplen el criterio de esfuerzo. El caso gobernante es el 7
+		(EXP) L7=L2-L5, con un rango de esfuerzo de \num{117.7}~\si{MPa} frente
+		a un admisible de \num{282.7}~\si{MPa} en el \textit{weldolet} del
+		nodo 50, próximo al anclaje de la bomba, lo que corresponde a una
+		relación de utilización de 41.6~\%. El caso SUS alcanza 32.3~\% y el
+		caso HYD 17.6~\%, ambos en el codo del nodo 398. La línea es aceptable
+		según ASME B31.3-2022; el anclaje de la bomba recibe en operación un
+		momento $M_X$ de \num{2327}~\si{N.m}, que debe verificarse contra las
+		cargas admisibles de la boquilla.
+	\end{abstract}
+
+	\begin{keyword}
+		flexibilidad de tuberías \sep CAESAR II \sep ASME B31.3 \sep
+		esfuerzo sostenido \sep rango de esfuerzo por desplazamiento \sep
+		cargas en boquilla
+	\end{keyword}
+
+\end{frontmatter}
+
+\pagestyle{corporativo}
+\thispagestyle{corporativo}

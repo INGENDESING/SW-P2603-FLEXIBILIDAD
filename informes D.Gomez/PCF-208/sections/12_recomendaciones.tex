@@ -1,0 +1,22 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 208.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Verificar las cargas del anclaje del nodo 6000 en operación ($F_X = \num{-7160}$~\si{N}; $F_Y = \num{-24967}$~\si{N}; $M_Z = \num{-32671}$~\si{N.m}, caso 9) contra los admisibles de la boquilla o brida NPS 20 del equipo al que se conecta y contra la capacidad de la estructura que la recibe. Si se dispone de la rigidez de la conexión, incorporarla al modelo. \\
+        & Ingeniería & Evaluar la soportación de las dos subidas, cuyos apoyos rígidos de los nodos 1500, 115 y 177 se descargan en operación. Una alternativa a estudiar es sustituirlos por soportes elásticos de carga variable o reubicarlos, con el fin de que el peso de las subidas no se transfiera al anclaje del nodo 6000 ni al apoyo del nodo 165; cualquier cambio debe verificarse con una nueva corrida del modelo. \\
+        & Ingeniería & Verificar la estructura que recibe el apoyo del nodo 165 con $F_Y = \num{-24302}$~\si{N} (caso 9), y las de las restricciones con holgura que se cierran en operación: nodo 1500 ($F_X = \num{9155}$~\si{N}), nodo 157 ($F_Z = \num{-7157}$~\si{N}) y nodo 177 ($F_Z = \num{1233}$~\si{N}) (Tablas~\ref{tab:restricciones-c8}, \ref{tab:restricciones-c9} y~\ref{tab:restricciones-c1}). \\
+        & Ingeniería & Confirmar la condición real de los extremos de los nodos 200 (descarga del cuello de cisne) y 220 (extremo de la derivación en NPS 3), modelados como libres. Si alguno se conecta a un equipo o a otra línea, incorporar esa condición al modelo y verificar las cargas resultantes. \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías de los nodos 115, 157 y 165 y de las restricciones direccionales de los nodos 1500 ($X$) y 177 ($Z$), y confirmar que el apoyo del nodo 155, modelado sin fricción, corresponde a un apoyo deslizante de bajo rozamiento, porque la distribución de cargas calculada depende de esas condiciones. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

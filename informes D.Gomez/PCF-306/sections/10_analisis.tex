@@ -1,0 +1,118 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 330}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+84.0~\% en el nodo 330 (\num{96.8}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 16~\% respecto al admisible $S_h$. El nodo 330 es el
+extremo NPS 4 del reductor concéntrico NPS 4$\times$6 comprendido entre los
+nodos 330 y 340, contiguo a la válvula bridada NPS 4 de \num{442}~\si{N} del
+tren de los nodos 260 a 410 (elemento 310--320). En ese punto el esfuerzo de
+código está dominado por la flexión (\num{90.03}~\si{MPa} de
+\num{96.78}~\si{MPa}), amplificada por el SIF del reductor (1.762); el aporte
+de la presión es menor ($S_{LP} = 7.92$~\si{MPa}). Se trata, por tanto, de un
+esfuerzo primario producido por el peso concentrado de las válvulas del
+múltiple, no por la presión ni por la expansión térmica.
+
+La magnitud del pico se explica por el espesor del reductor. En el nodo 330
+el esfuerzo de flexión sin intensificar del lado de la tubería NPS 4 Sch 40S
+(elemento 320--330) es de 22.55~\si{MPa}, mientras que del lado del reductor
+es $90.03/1.762 = 51.10$~\si{MPa}: el momento es el mismo y el cociente
+de 2.27 entre ambos esfuerzos coincide con el cociente entre los módulos
+resistentes de las dos secciones calculados con el espesor corroído
+(Ecuación~\ref{eq:z}):
+\begin{equation}
+    Z = \frac{\pi \left( D_o^4 - d^4 \right)}{32\, D_o},
+    \qquad d = D_o - 2\,(t_n - c),
+    \label{eq:z}
+\end{equation}
+donde $D_o = 114.3$~\si{mm} es el diámetro exterior, $t_n$ el espesor
+nominal, $c = 1.0$~\si{mm} el sobreespesor de corrosión y $d$ el diámetro
+interior corroído. Con $t_n = 6.020$~\si{mm} (Sch 40S) resulta
+$Z \approx \num{45.1e3}$~\si{mm^3} y con $t_n = 3.048$~\si{mm} (Sch 10S)
+$Z \approx \num{19.9e3}$~\si{mm^3}, de modo que el espesor remanente de
+2.048~\si{mm} del reductor reduce el módulo resistente a menos de la mitad.
+El mismo espesor corroído reproduce los esfuerzos longitudinales por presión
+del reporte a ambos lados del nodo (2.97 y 7.92~\si{MPa}), lo que confirma la
+base de cálculo. El reductor homólogo del tren paralelo de los nodos 420 a 600 (nodos 470 a
+480),
+de igual configuración pero modelado con espesor Sch 40S, presenta en su
+extremo NPS 4 (nodo 470) una relación de utilización de 25.5~\% en el mismo
+caso. En consecuencia, el resultado del nodo 330 depende directamente del
+espesor asignado al reductor 330--340, que debe confirmarse contra la
+especificación de la línea (sección~\ref{sec:recomendaciones}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 330 (40.3~\%), con un
+esfuerzo de código de \num{69.5}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su menor relación de utilización
+no proviene de un esfuerzo menor en términos relativos, sino de un admisible
+mayor (\num{172.4}~\si{MPa}, igual al esfuerzo de fluencia del material
+asignado en el modelo) frente al admisible sostenido de \num{115.1}~\si{MPa}.
+La prueba hidrostática, por tanto, no condiciona el diseño.
+
+El caso 7 (EXP) alcanza 51.1~\% en el codo del nodo 80 (\num{138.5}~\si{MPa}
+frente a \num{270.9}~\si{MPa}), seguido de los nodos 79 y 78 del mismo codo
+(Tabla~\ref{tab:top5-exp}). El codo del nodo 80 une el bajante con el tramo
+recto de 13.6~\si{m} entre los nodos 80 y 160, cuya dilatación térmica
+absorbe por flexión; el SIF en el plano del codo (3.611) concentra el rango de
+esfuerzo en ese punto. El admisible del caso EXP varía de nodo a nodo porque
+el modelo aplica la forma liberal de $S_A$ (Ecuación~\ref{eq:sa_lib}), que
+añade al rango admisible la diferencia entre $S_h$ y el esfuerzo sostenido
+$S_L$ de cada nodo. En el múltiple, el nodo 330 tiene en el caso EXP una
+relación de utilización de solo 18.3~\%, lo que confirma que su criticidad es
+de origen sostenido.
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+La Tabla~\ref{tab:top5-hyd} confirma que los nodos de mayor relación en el
+caso HYD (330, 300, 340, 480 y 60) son, salvo el orden, los mismos del caso
+SUS, como corresponde a dos casos de peso y presión que difieren en la
+presión aplicada, en el contenido de agua y en el admisible.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+El desplazamiento máximo, \num{15.126}~\si{mm} en el nodo 38, se produce en el
+bajante superior, que solo está restringido verticalmente y en dirección $Z$
+con holgura en el nodo 30, y termina en el extremo libre del nodo 10. Este
+movimiento corresponde a un giro del bajante alrededor del eje vertical
+(rotación $RY$ de 0.6\textdegree{} en los nodos 10 a 70, caso 2). Si el nodo 10 se conecta en campo a
+un equipo o a otra línea, el desplazamiento de \num{8.2}~\si{mm} en $-X$ que
+el modelo le asigna en operación no podría desarrollarse libremente y
+generaría cargas no evaluadas en este análisis (sección~\ref{sec:alcance}).
+
+En operación, las guías de los nodos 70, 90, 160, 210 y 250 cierran su holgura
+de 3.0~\si{mm} y pasan a restringir la dilatación lateral, lo que explica las
+cargas horizontales de hasta \num{5259}~\si{N} en la guía del nodo 250 y
+\num{4396}~\si{N} en la del nodo 210 (caso 9). El anclaje del nodo 760 recibe
+la mayor fuerza del sistema, $F_X = \num{6218}$~\si{N} (caso 8), y el mayor
+momento, $M_Z = \num{-1651}$~\si{N.m} (caso 9), por ser el único punto fijo
+del modelo y estar contiguo al múltiple. En el caso 1 (HYD) el anclaje recibe
+$F_X = \num{860}$~\si{N} y $F_Y = \num{-1435}$~\si{N}, valores muy inferiores
+a los de operación, lo que indica que las cargas de operación en el anclaje
+son de origen térmico. Como la solución depende del estado de contacto de las
+guías, las holguras reales de montaje influyen directamente en la
+distribución de estas cargas.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 306 cumple ASME B31.3-2022 en los tres casos verificados. El
+diseño está gobernado por el esfuerzo sostenido en el nodo 330 (84.0~\%), un
+punto singular del múltiple donde coinciden el peso de las válvulas, un SIF
+de 1.762 y un componente de pared delgada; fuera de ese punto, la relación de
+utilización sostenida no supera 38.7~\%. El rango de expansión (51.1~\%) y la
+prueba hidrostática (40.3~\%) tienen margen amplio. Los puntos que requieren
+atención son el espesor real del reductor 330--340, la soportación local de
+las válvulas del múltiple, las cargas sobre el anclaje del nodo 760 y la
+condición de frontera real del nodo 10.

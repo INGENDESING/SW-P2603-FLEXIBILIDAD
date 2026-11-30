@@ -1,0 +1,23 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 220.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Definir en el modelo las uniones de ramal de los nodos 175 y 260 con el tipo de te o conexión real y sus factores de intensificación, repetir el análisis y confirmar el cumplimiento, en particular en el nodo 260. \\
+        & Ingeniería & Emitir la verificación de esfuerzos y de cargas en restricciones del caso 1 (HYD) WW+HP, definido en el modelo, para completar la evaluación de la prueba hidrostática. \\
+        & Ingeniería & Verificar la estructura que recibe el anclaje del nodo 10 con las cargas de operación ($F_X = \num{9629}$~\si{N}; $M_Y = \num{-19916}$~\si{N.m}; $M_Z = \num{-9820}$~\si{N.m}) y, si el nodo corresponde a una boquilla de equipo, comparar esas cargas con los admisibles del fabricante (Tablas~\ref{tab:restricciones-c8}, \ref{tab:restricciones-c9} y~\ref{tab:restricciones-c2}). \\
+        & Ingeniería & Verificar el apoyo del nodo 570 y su estructura para la carga de operación ($F_Y = \num{-45823}$~\si{N}), superior en \num{16.7}~\si{kN} a la del caso sostenido. \\
+        & Ingeniería & Confirmar la condición real de los extremos de los nodos 320, 390, 530 y 600, modelados como libres. Si alguno se conecta a una boquilla de equipo o a otra línea, incorporar esa condición al modelo y verificar las cargas resultantes. \\
+        & Construcción & Prever en los apoyos de los nodos 110 y 140 una superficie de deslizamiento compatible con el desplazamiento de \num{16.9}~\si{mm} en $X$ del tramo largo del cabezal, verificar que ese movimiento no interfiera con estructuras ni líneas vecinas y respetar la holgura de 3.0~\si{mm} de las restricciones en $Z$ de los nodos 180 y 380. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

@@ -1,0 +1,114 @@
+% ===================== RESULTADOS =====================
+\section{Resultados}
+\label{sec:resultados}
+
+Los resultados se extrajeron programáticamente del reporte de salida de
+CAESAR II v15 de la línea PCF 220 (fecha de análisis: 05/11/2026). El
+reporte incluye los esfuerzos de los casos 5 (SUS) y 7 (EXP), los
+desplazamientos de los casos 2 (OPE) y 5 (SUS) y las cargas en restricciones
+de los casos 2 (OPE), 5 (SUS), 8 y 9 (OPE). Los esfuerzos se expresan en
+\si{MPa}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos}
+\label{ssec:desplazamientos}
+
+La Tabla~\ref{tab:desplaz-max} resume los desplazamientos máximos, con signo y
+nodo, de los casos 2 (OPE) W+T1+P1 y 5 (SUS) W+P1, y la
+Figura~\ref{fig:desplazamientos} presenta el perfil nodal de $DX$, $DY$ y $DZ$
+del caso 2. El desplazamiento máximo es de \num{16.929}~\si{mm} en la
+dirección $-X$ en el nodo 119, en el codo que cierra el tramo recto de
+19.0~\si{m} del cabezal. Ese tramo se dilata hacia el codo a partir de una
+zona casi inmóvil en el entorno del nodo 100 ($DX = \num{0.403}$~\si{mm}),
+mientras que el tramo inicial, entre el anclaje y el nodo 90, se desplaza
+hasta \num{6.0}~\si{mm} en $+X$; como el cabezal no tiene guías, el
+desplazamiento del codo del nodo 120 se desarrolla libremente, limitado solo
+por la fricción de los apoyos. En el caso 5 (SUS) los desplazamientos son
+pequeños: el máximo es de \num{1.31}~\si{mm} en $-Y$ en el extremo libre del
+nodo 600. En el caso 2, el codo segmentado del nodo 170 se eleva
+\num{3.0}~\si{mm} (nodo 169) y los extremos libres se desplazan hasta
+\num{8.39}~\si{mm} en $-Z$ (nodo 320) y \num{8.09}~\si{mm} en $+X$
+(nodo 600). Todos los apoyos verticales permanecen en contacto en operación.
+Las restricciones en $Z$ de los nodos 180 y 380 no cierran su holgura de
+3.0~\si{mm} en ninguno de los casos reportados y no transmiten carga.
+
+\input{assets/tab_desplazamientos_max.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_desplazamientos.png}
+    \caption{Perfil de desplazamientos nodales $DX$, $DY$ y $DZ$, caso 2 (OPE) W+T1+P1. Nodos en el orden del modelo.}
+    \label{fig:desplazamientos}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Esfuerzos}
+\label{ssec:esfuerzos}
+
+La Tabla~\ref{tab:cumplimiento} presenta el resultado de la verificación de
+esfuerzos de los dos casos con admisible de código incluidos en el reporte.
+Ambos cumplen: el caso 5 (SUS) W+P1 alcanza 29.7~\% en el nodo 570
+(\num{34.2}~\si{MPa} frente a \num{115.1}~\si{MPa}) y el caso 7 (EXP)
+L7=L2-L5, 22.3~\% en el nodo 300 (\num{57.3}~\si{MPa} frente a
+\num{256.5}~\si{MPa}). El caso gobernante es el 5 (SUS).
+
+\input{assets/tab_cumplimiento.tex}
+
+La Figura~\ref{fig:esfuerzos} muestra la relación de utilización nodo a nodo
+de los dos casos. El caso sostenido no presenta un pico dominante: varios
+puntos se sitúan entre 25~\% y 30~\%, en el tramo largo del cabezal (nodos 110
+y 120), en el ramal sin refuerzo del nodo 190, en la unión del nodo 260, en
+los ramales sin refuerzo de los nodos 300 y 440 y en el reductor de los nodos
+560--570. El caso de expansión tiene sus máximos en el ramal sin refuerzo del
+nodo 300, en el del nodo 190 y en el primer codo del cabezal, junto al anclaje
+(nodos 18 a 20).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_esfuerzos.png}
+    \caption{Relación entre el esfuerzo de código y el admisible por nodo para los casos 5 (SUS) y 7 (EXP). La línea discontinua indica el límite de 100~\%.}
+    \label{fig:esfuerzos}
+\end{figure}
+
+La Tabla~\ref{tab:top5-ratio} lista los cinco nodos de mayor relación de
+utilización del caso gobernante. En el nodo 570 el esfuerzo de flexión
+(\num{22.97}~\si{MPa}) aporta la mayor parte del esfuerzo de código
+(\num{34.20}~\si{MPa}), con un índice de 1.637. Los cuatro nodos siguientes
+(120, 110, 300 y 440) se sitúan entre 26.9~\% y 28.8~\%. Las tablas completas
+de esfuerzos por nodo de los dos casos se presentan en el
+\ref{appendix:esfuerzos}.
+
+\input{assets/tab_top5_ratio.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Cargas en Restricciones}
+\label{ssec:restricciones}
+
+La Tabla~\ref{tab:soportes} lista las restricciones del modelo. Las
+Tablas~\ref{tab:restricciones-c8} y~\ref{tab:restricciones-c9} presentan las
+cargas de las envolventes de operación, casos 8 (máximo algebraico) y 9
+(mínimo algebraico) de los casos 2 y 3; las cargas de los casos 2 (OPE) y
+5 (SUS) se presentan en el \ref{appendix:restricciones}. Las restricciones
+con holgura (Z w/gap) y los apoyos unidireccionales (+Y) hacen que el análisis
+sea no lineal.
+
+\input{assets/tab_soportes.tex}
+
+\input{assets/tab_restricciones_c8.tex}
+
+\input{assets/tab_restricciones_c9.tex}
+
+La mayor carga del sistema corresponde al apoyo del nodo 570, con
+$F_Y = \num{-45823}$~\si{N} en operación (casos 2 y 9), frente a
+\num{-29141}~\si{N} en el caso 5 (SUS). Le siguen los apoyos de los nodos 110
+($F_Y = \num{-20992}$~\si{N}, caso 9) y 140 ($F_Y = \num{-17073}$~\si{N},
+caso 9). En operación se descargan los apoyos de los nodos 160 (de
+\num{-9567}~\si{N} en SUS a \num{-1418}~\si{N} en OPE), 310 (de
+\num{-4726}~\si{N} a \num{-1169}~\si{N}) y 590 (de \num{-6996}~\si{N} a
+\num{-959}~\si{N}). Los apoyos del tramo largo transmiten fuerzas horizontales
+de fricción de hasta \num{6022}~\si{N} en $X$ (nodo 110, caso 9). El anclaje
+del nodo 10 recibe en operación (caso 2) $F_X = \num{9629}$~\si{N},
+$F_Y = \num{-9071}$~\si{N}, $F_Z = \num{4707}$~\si{N},
+$M_X = \num{-4280}$~\si{N.m}, $M_Y = \num{-19916}$~\si{N.m} y
+$M_Z = \num{-9820}$~\si{N.m}, muy superiores a los del caso 5 (SUS), en el
+que $M_Y$ es de solo \num{218}~\si{N.m}.

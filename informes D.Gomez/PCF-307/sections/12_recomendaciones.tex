@@ -1,0 +1,23 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 307.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Diseñar el apoyo vertical del nodo 70 para la carga de operación del caso 2 ($F_Y = \num{-5420}$~\si{N}), que resulta de la separación de los apoyos de los nodos 50 y 90, y no solo para las cargas de peso o de la envolvente máxima (Tabla~\ref{tab:restricciones-c8}). \\
+        & Ingeniería & Verificar los esfuerzos del caso 4 (Alt-SUS), que evalúa el estado sostenido con los apoyos de los nodos 50 y 90 fuera de contacto, e incorporar su resultado a la verificación del codo del nodo 98, de modo que el caso gobernante quede confirmado con ambas configuraciones de soportación. \\
+        & Ingeniería & Confirmar la condición real del apoyo vertical del nodo 150, modelado con una holgura de 3.0~\si{mm} que no se cierra en ninguno de los casos reportados; si el apoyo es de contacto directo, actualizar el modelo, ya que su activación modificaría la distribución de momentos en la te del nodo 140 y en el codo del nodo 98. \\
+        & Ingeniería & Verificar la estructura que recibe el anclaje del nodo 10 con las cargas de operación ($M_X = \num{-822}$~\si{N.m} en el caso 2; $F_Y = \num{-1202}$~\si{N} en el caso 8) y de la prueba hidrostática (Tabla~\ref{tab:restricciones-c1}); si el nodo 10 corresponde a una boquilla de equipo, contrastar estas cargas con las admisibles del fabricante. \\
+        & Ingeniería & Confirmar la condición real de los extremos de los nodos 170 y 230, modelados como libres. Si alguno se conecta a una boquilla de equipo o a otra línea, incorporar esa condición al modelo y verificar las cargas resultantes. \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías de los nodos 70, 150 y 225 y de la restricción $X$ del nodo 90, porque la distribución de cargas calculada depende del estado de contacto de esas restricciones. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

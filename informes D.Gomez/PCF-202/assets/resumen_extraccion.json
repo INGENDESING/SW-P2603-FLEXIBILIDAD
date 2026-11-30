@@ -1,0 +1,492 @@
+{
+  "id": "PCF-202",
+  "carpeta": "PCF 202",
+  "out": "22 ANALISIS FLEXIBILIDAD IN GENIERO DAVID GOMEZ\\PCF 202\\PCF 202\\PCF-202-REPARADO REV 2.OUT",
+  "job": "PCF-202-REPARADO REV 2",
+  "version_caesar": "v.15 Ver.15.00.00.0405",
+  "fecha_corrida": "OCT 22, 2026",
+  "codigo": "B31.3-2022 (January 31, 2023)",
+  "casos": [
+    {
+      "n": 1,
+      "tipo": "HYD",
+      "comb": "WW+HP"
+    },
+    {
+      "n": 2,
+      "tipo": "OPE",
+      "comb": "W+T1+P1"
+    },
+    {
+      "n": 3,
+      "tipo": "OPE",
+      "comb": "W"
+    },
+    {
+      "n": 4,
+      "tipo": "Alt-SUS",
+      "comb": "W+P1"
+    },
+    {
+      "n": 5,
+      "tipo": "SUS",
+      "comb": "W+P1"
+    },
+    {
+      "n": 6,
+      "tipo": "OPE",
+      "comb": "L6=L2-L3"
+    },
+    {
+      "n": 7,
+      "tipo": "EXP",
+      "comb": "L7=L2-L5"
+    },
+    {
+      "n": 8,
+      "tipo": "OPE",
+      "comb": "L8=L2,L3"
+    },
+    {
+      "n": 9,
+      "tipo": "OPE",
+      "comb": "L9=L2,L3"
+    }
+  ],
+  "evaluados": [
+    {
+      "n": 1,
+      "tipo": "HYD",
+      "comb": "WW+HP",
+      "passed": true,
+      "ratio": 17.3,
+      "node": 128,
+      "code": 29.9,
+      "allow": 172.4,
+      "n_sin_admisible": 0,
+      "n_filas": 286
+    },
+    {
+      "n": 5,
+      "tipo": "SUS",
+      "comb": "W+P1",
+      "passed": true,
+      "ratio": 30.1,
+      "node": 738,
+      "code": 34.7,
+      "allow": 115.1,
+      "n_sin_admisible": 0,
+      "n_filas": 286
+    },
+    {
+      "n": 7,
+      "tipo": "EXP",
+      "comb": "L7=L2-L5",
+      "passed": true,
+      "ratio": 28.7,
+      "node": 370,
+      "code": 77.8,
+      "allow": 271.2,
+      "n_sin_admisible": 0,
+      "n_filas": 286
+    }
+  ],
+  "gobernante": {
+    "n": 5,
+    "tipo": "SUS",
+    "comb": "W+P1",
+    "ratio": 30.1,
+    "node": 738,
+    "code": 34.7,
+    "allow": 115.1
+  },
+  "passed_global": true,
+  "casos_desplazamiento": [
+    2,
+    6
+  ],
+  "caso_fig_desplazamiento": 2,
+  "casos_restricciones": [
+    1,
+    8,
+    9
+  ],
+  "desplazamiento_max_abs_mm": {
+    "2": 12.109,
+    "6": 12.008
+  },
+  "carga_max_restriccion": {
+    "1": {
+      "node": 600,
+      "fx": -709.0,
+      "fy": -5011.0,
+      "fz": 11.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    },
+    "8": {
+      "node": 600,
+      "fx": 205.0,
+      "fy": -4929.0,
+      "fz": 11.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    },
+    "9": {
+      "node": 600,
+      "fx": -697.0,
+      "fy": -9874.0,
+      "fz": -511.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    }
+  },
+  "input": {
+    "longitud_m": 96.75,
+    "n_elementos": 83,
+    "dimensiones": [
+      {
+        "od_mm": 355.6,
+        "pared_mm": 9.525,
+        "nps": "14",
+        "n_bloques": 1
+      },
+      {
+        "od_mm": 355.6,
+        "pared_mm": 6.35,
+        "nps": "14",
+        "n_bloques": 2
+      },
+      {
+        "od_mm": 219.075,
+        "pared_mm": 3.759,
+        "nps": "8",
+        "n_bloques": 1
+      },
+      {
+        "od_mm": 88.9,
+        "pared_mm": 5.486,
+        "nps": "3",
+        "n_bloques": 1
+      }
+    ],
+    "T1_C": [
+      85.0,
+      90.0
+    ],
+    "P1_bar": [
+      6.0
+    ],
+    "PHyd_bar": [
+      9.0
+    ],
+    "materiales": [
+      "(157) A312 TP304L"
+    ],
+    "densidad_fluido_kgm3": [
+      969.0
+    ],
+    "corrosion_mm": [
+      1.0
+    ],
+    "Sc_MPa": 115.0,
+    "Sh_MPa": 115.0,
+    "Sy_MPa": 172.0,
+    "T_ambiente_C": 21.1142,
+    "codos": 34,
+    "reductores": 2,
+    "rigidos": [
+      {
+        "peso_N": 501.0,
+        "tipo": "Flange"
+      },
+      {
+        "peso_N": 14.23,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 687.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 687.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 687.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 14.23,
+        "tipo": "Unspecified"
+      },
+      {
+        "peso_N": 2001.0,
+        "tipo": "Flange Valve"
+      }
+    ],
+    "sif_tees": [
+      {
+        "node": 140,
+        "tipo": "Unreinforced"
+      },
+      {
+        "node": 170,
+        "tipo": "Unreinforced"
+      },
+      {
+        "node": 370,
+        "tipo": "Unreinforced"
+      }
+    ],
+    "restricciones_input": [
+      {
+        "node": 10,
+        "tipo": "ANC",
+        "gap_mm": null,
+        "mu": null
+      },
+      {
+        "node": 70,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 110,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 110,
+        "tipo": "Guide",
+        "gap_mm": 1.0,
+        "mu": 0.3
+      },
+      {
+        "node": 120,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": null
+      },
+      {
+        "node": 220,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 220,
+        "tipo": "Guide",
+        "gap_mm": 1.0,
+        "mu": 0.3
+      },
+      {
+        "node": 250,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 260,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 260,
+        "tipo": "Guide",
+        "gap_mm": 1.0,
+        "mu": 0.3
+      },
+      {
+        "node": 280,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 310,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 310,
+        "tipo": "Guide",
+        "gap_mm": 1.0,
+        "mu": 0.3
+      },
+      {
+        "node": 320,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 330,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 340,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 340,
+        "tipo": "Guide",
+        "gap_mm": 1.0,
+        "mu": 0.3
+      },
+      {
+        "node": 410,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 410,
+        "tipo": "Guide",
+        "gap_mm": 1.0,
+        "mu": 0.3
+      },
+      {
+        "node": 440,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 450,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 450,
+        "tipo": "Guide",
+        "gap_mm": 1.0,
+        "mu": 0.3
+      },
+      {
+        "node": 460,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 495,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 495,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 515,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 515,
+        "tipo": "Z",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 550,
+        "tipo": "ANC",
+        "gap_mm": null,
+        "mu": null
+      },
+      {
+        "node": 600,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 630,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 630,
+        "tipo": "Guide",
+        "gap_mm": 1.0,
+        "mu": 0.3
+      },
+      {
+        "node": 640,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 680,
+        "tipo": "Z",
+        "gap_mm": 1.0,
+        "mu": 0.3
+      },
+      {
+        "node": 700,
+        "tipo": "ANC",
+        "gap_mm": null,
+        "mu": null
+      },
+      {
+        "node": 750,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 750,
+        "tipo": "Guide",
+        "gap_mm": 1.0,
+        "mu": 0.3
+      },
+      {
+        "node": 770,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 780,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": null
+      },
+      {
+        "node": 810,
+        "tipo": "ANC",
+        "gap_mm": null,
+        "mu": null
+      }
+    ]
+  },
+  "imagenes": [
+    "img_1.png",
+    "img_2.png",
+    "img_3.png",
+    "img_4.png",
+    "img_5.png"
+  ]
+}

@@ -1,0 +1,23 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 209.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Confirmar la condición real de la brida NPS 6 del nodo 290, al pie del bajante, modelada como extremo libre. Si se une a la boquilla de un equipo, modelar la conexión como anclaje (o con la rigidez y los desplazamientos de la boquilla), ejecutar de nuevo el análisis y verificar las cargas resultantes contra los admisibles del fabricante del equipo o de la norma aplicable a ese equipo. \\
+        & Ingeniería & Verificar las cargas del anclaje del nodo 200 ($M_Z = \num{-6734}$~\si{N.m}, $F_Z = \num{-3427}$~\si{N} y $M_X = \num{-1877}$~\si{N.m}, caso 9; $M_Y = \num{5817}$~\si{N.m}, caso 8) contra los admisibles de la boquilla NPS 14 del equipo al que se une y contra la estructura que lo recibe. \\
+        & Ingeniería & Confirmar la temperatura de diseño de la línea por tramo: el modelo asigna 90~\si{\celsius} solo a los elementos entre los nodos 115 y 180 y 85~\si{\celsius} al resto. Si la temperatura de diseño es única, uniformizarla en el modelo; con el margen actual del caso EXP no se espera un cambio de veredicto. \\
+        & Ingeniería & Asignar a la derivación en NPS 3 de los nodos 10 a 20 las condiciones de operación del tramo NPS 14 al que se une (temperatura, presión y fluido) en la próxima revisión del modelo, por coherencia con el resto de la línea. \\
+        & Ingeniería & Verificar la estructura que recibe el apoyo del nodo 230 con $F_Y = \num{-10387}$~\si{N} (caso 9) y las de los apoyos de los nodos 70, 80 y 115 (Tablas~\ref{tab:restricciones-c8}, \ref{tab:restricciones-c9} y~\ref{tab:restricciones-c1}). \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías de los nodos 70 y 115 y de la restricción $X$ del nodo 230, porque la distribución de cargas calculada depende del cierre de esas holguras. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

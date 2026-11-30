@@ -1,0 +1,105 @@
+% ===================== BASES DE DISENO =====================
+\section{Bases de Diseño}
+\label{sec:bases}
+
+Las bases de diseño de este informe son exclusivamente las definidas en el
+modelo de análisis de la línea y reportadas en el eco de datos de entrada del
+archivo de salida de CAESAR II. No se introducen condiciones adicionales a las
+del modelo.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Condiciones de Operación y Propiedades del Material}
+\label{ssec:condiciones}
+
+La Tabla~\ref{tab:condiciones} resume las condiciones de diseño y las
+propiedades asignadas a los elementos del modelo. El rango térmico entre la
+temperatura ambiente de instalación y la de operación es
+$\Delta T = 68.9$~\si{\celsius}. La presión de prueba hidrostática
+(9~\si{bar}) equivale a 1.5 veces la presión de operación $P_1$. Todos los
+elementos, salvo uno, son de A312 TP304L; los esfuerzos admisibles básicos
+$S_c$ y $S_h$ y el esfuerzo de fluencia $S_y$ corresponden a los asignados por
+CAESAR II a ese material desde su base de datos de materiales para ASME
+B31.3-2022~\cite{asme_b313_2022,caesar2_v15_ug}. El modelo emplea para este
+material un módulo de elasticidad de \num{195129}~\si{MPa} a temperatura
+ambiente y de \num{189868}~\si{MPa} a $T_1$, un coeficiente de Poisson de
+0.292 y una densidad de \num{8027.2}~\si{kg/m^3}. La excepción es el ramal
+NPS 2 de los nodos 10 a 20, primer elemento del modelo, que tiene asignado el
+material genérico de acero de bajo carbono de la base de datos
+($E = \num{203403}$~\si{MPa}; densidad de \num{7833.4}~\si{kg/m^3}) sin
+esfuerzos admisibles, temperatura, presión, contenido ni sobreespesor de
+corrosión; por ello sus dos filas del reporte de esfuerzos no tienen
+admisible y quedan fuera de la verificación de código. La línea no tiene
+aislamiento térmico modelado.
+
+\input{assets/tab_condiciones.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Geometría y Componentes}
+\label{ssec:geometria}
+
+La Tabla~\ref{tab:geometria} lista los diámetros y espesores de pared
+modelados. Los espesores coinciden con los de ASME B36.19M~\cite{asme_b3619}
+para la cédula 10S (NPS 20: 6.350~\si{mm}; NPS 10: 4.191~\si{mm}) y la
+cédula 40S (NPS 3: 5.486~\si{mm}; NPS 2: 3.912~\si{mm}). El espesor de
+6.350~\si{mm} del recorrido principal en NPS 16 no corresponde a una cédula de
+ASME B36.19M y coincide con la cédula 10 de ASME B36.10M~\cite{asme_b3610}.
+El reductor de los nodos 30 a 40 pasa de NPS 20 a NPS 16 y el de los nodos 320
+a 330, de NPS 16 a NPS 10. El espesor corroído empleado en el cálculo de los
+esfuerzos sostenidos descuenta el sobreespesor de corrosión de 1.0~\si{mm}.
+
+\input{assets/tab_geometria.tex}
+
+La Tabla~\ref{tab:componentes} resume los componentes del modelo. Los codos
+son de radio largo según ASME B16.9~\cite{asme_b169}, con radio de
+609.6~\si{mm} en NPS 16; el del nodo 190 tiene un ángulo de 46.8\textdegree{}.
+Las válvulas y las bridas se modelan como elementos rígidos con el peso
+indicado: válvulas de \num{2770}~\si{N} (nodos 240 a 250) y \num{4192}~\si{N}
+(nodos 270 a 280) en NPS 16 y de \num{1610}~\si{N} (nodos 340 a 350) en
+NPS 10; bridas de \num{264}~\si{N} en el extremo NPS 10 (nodos 370 a 380) y de
+\num{993}~\si{N} en el extremo NPS 20 (nodos 390 a 400). El elemento rígido
+sin tipo del ramal NPS 3 (nodos 410 a 420) tiene \num{6.45}~\si{N}. En el
+nodo 20 el modelo define a la vez un \textit{weldolet}, en el elemento del
+ramal NPS 2, y una te sin refuerzo, en el elemento de los nodos 20 a 30.
+
+\input{assets/tab_componentes.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Normativas y Estándares Aplicables}
+\label{ssec:normas}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Marco normativo aplicable al análisis de flexibilidad.}
+    \label{tab:normas}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NXXl@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Norma / Estándar} & \textbf{Alcance} & \textbf{Edición} \\
+        \midrule
+        & ASME B31.3~\cite{asme_b313_2022} & Código de tuberías de proceso: esfuerzos sostenidos, rango de esfuerzo por desplazamiento, prueba de fugas y admisibles & 2022 \\
+        & ASME B36.19M~\cite{asme_b3619} & Dimensiones de tubería de acero inoxidable & 2018 \\
+        & ASME B36.10M~\cite{asme_b3610} & Dimensiones de tubería de acero forjado soldada y sin costura & 2018 \\
+        & ASME B16.9~\cite{asme_b169} & Accesorios forjados para soldadura a tope & 2018 \\
+        & ASME B16.5~\cite{asme_b165} & Bridas y accesorios bridados & 2020 \\
+        & ASTM A312/A312M~\cite{astm_a312} & Tubería de acero inoxidable austenítico & 2022 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Casos de Carga}
+\label{ssec:casos}
+
+La Tabla~\ref{tab:casos} lista los nueve casos de carga del análisis. El caso 1
+(HYD) combina el peso con la tubería llena de agua de prueba ($WW$) y la
+presión de prueba ($HP$). El caso 2 (OPE) representa la operación con peso,
+temperatura $T_1$ y presión $P_1$; el caso 3 (OPE) contiene solo el peso. Los
+casos 4 (Alt-SUS) y 5 (SUS) combinan peso y presión de operación; el caso 5 es
+el sostenido con verificación de código. El caso 6 (OPE) aísla el efecto
+térmico como diferencia algebraica entre los casos 2 y 3, y el caso 7 (EXP)
+define el rango de expansión como diferencia entre los casos 2 y 5. Los
+casos 8 y 9 (OPE) son las envolventes de los casos 2 y 3: el caso 8 retiene,
+componente a componente, el máximo algebraico y el caso 9 el mínimo
+algebraico. Los casos con verificación de código son el 1, el 5 y el 7.
+
+\input{assets/tab_casos.tex}

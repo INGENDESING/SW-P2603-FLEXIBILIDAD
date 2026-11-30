@@ -1,0 +1,118 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 50}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+37.2~\% en el nodo 50 (\num{42.9}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 62.8~\% respecto al admisible $S_h$ en la condición
+modelada. El nodo 50 es el extremo del codo de 90\textdegree{} NPS 16 de los
+nodos 40 a 50, al pie del montante del lado del tanque y a 0.98~\si{m} por
+debajo del apoyo del nodo 60. Desde ese codo, el reductor NPS 16$\times$20,
+la te del nodo 20 con sus dos ramales cortos y el tramo NPS 20 que termina en
+la brida de \num{993}~\si{N} del nodo 400 forman un voladizo de unos
+1.8~\si{m} sin apoyos, cuyo extremo es libre. Del lado del tramo recto
+(elemento 50--60) el esfuerzo de flexión sin intensificar es de
+8.13~\si{MPa}; del lado del codo, el mismo momento multiplicado por el SIF en
+el plano (3.823) da $8.13 \times 3.823 = 31.08$~\si{MPa}, igual, salvo el
+redondeo, al valor del reporte (\num{31.10}~\si{MPa}). Se trata de un
+esfuerzo primario producido por el peso del voladizo del lado del tanque.
+
+El esfuerzo longitudinal de presión del reporte es consistente con el
+espesor corroído de la tubería NPS 16. Con $D_o = 406.4$~\si{mm},
+$t_n = 6.350$~\si{mm}, $c = 1.0$~\si{mm} y $P_1 = 0.6$~\si{MPa}:
+\begin{equation}
+    S_{LP} = \frac{P_1\, d^2}{D_o^2 - d^2},
+    \qquad d = D_o - 2\,(t_n - c),
+    \label{eq:slp}
+\end{equation}
+donde $d = 395.7$~\si{mm} es el diámetro interior corroído, se obtiene
+$S_{LP} = 10.95$~\si{MPa}, el mismo valor del reporte.
+
+El resultado del nodo 50 depende de la condición del extremo del nodo 400. Si
+la brida se une a la boquilla del tanque, una parte del peso del voladizo la
+tomaría la boquilla y el esfuerzo sostenido en el codo sería previsiblemente
+menor; en contrapartida, la boquilla recibiría cargas de peso y térmicas que
+el modelo actual no calcula.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 50 (23.9~\%), con un
+esfuerzo de código de \num{41.3}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su
+menor relación de utilización no proviene de un esfuerzo menor en términos
+relativos, sino de un admisible mayor (\num{172.4}~\si{MPa}, igual al
+esfuerzo de fluencia del material asignado en el modelo) frente al admisible
+sostenido de \num{115.1}~\si{MPa}. La prueba hidrostática, por tanto, no
+condiciona el diseño.
+
+El caso 7 (EXP) alcanza 29.8~\% en el nodo 288 (\num{82.4}~\si{MPa} frente a
+\num{276.5}~\si{MPa}), en el codo del nodo 290, inmediatamente debajo de la
+válvula de \num{4192}~\si{N}, seguido del reductor NPS 16$\times$10 del nodo
+330 (26.7~\%) y de los nodos 289 y 310 (Tabla~\ref{tab:top5-exp}). Todos se
+ubican en la pierna del lado de la bomba, donde la dilatación vertical de
+unos 7.1~\si{m} de tubería entre los apoyos de los nodos 260 y 360 se
+absorbe por flexión en los codos del desvío de los nodos 290 a 310. Este
+resultado se obtiene con la brida del nodo 380 libre; con la boquilla de la
+bomba restringida, la dilatación de la pierna dejaría de liberarse en ese
+extremo y el rango de esfuerzo en los codos y en el reductor, así como en la
+propia conexión, sería mayor. El rango de expansión reportado debe
+considerarse, por tanto, un valor que puede estar subestimado. El admisible
+del caso EXP varía de nodo a nodo porque el modelo aplica la forma liberal de
+$S_A$ (Ecuación~\ref{eq:sa_lib}).
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+La Tabla~\ref{tab:top5-hyd} confirma que los nodos de mayor relación en el
+caso HYD (50, 49, 40, 98 y 110) son los mismos del caso SUS, como
+corresponde a dos casos de peso y presión que difieren en la presión
+aplicada, en el contenido de agua y en el admisible.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+En operación, la dilatación vertical de la pierna del lado de la bomba
+descarga parcialmente el apoyo del nodo 260 (de \num{-12173}~\si{N} en el caso
+1 a \num{-2530}~\si{N} en el caso 8), separa la tubería de los apoyos de los
+nodos 220 y 300 y transfiere el peso de la pierna, con sus tres válvulas, al
+apoyo del nodo 360, que alcanza $F_Y = \num{-28623}$~\si{N} en el caso 9,
+más de cuatro veces su carga en el caso 1 (\num{-6658}~\si{N}). Con la
+boquilla de la bomba modelada, esta redistribución se repartiría entre el
+apoyo y la boquilla, y la carga resultante sobre la bomba podría ser
+significativa; su valor solo puede establecerse con un modelo que incluya la
+boquilla. Del lado del tanque, la brida del nodo 400 desciende
+\num{9.696}~\si{mm} y se desplaza \num{8.331}~\si{mm} en $-Z$ en operación;
+si está unida a la boquilla del tanque, esos movimientos quedarían impedidos
+y generarían cargas no evaluadas en este análisis.
+
+Sin anclajes, el equilibrio horizontal del modelo se sostiene con la fricción
+de los apoyos y con las guías y topes que cierran su holgura (guías de los
+nodos 170 y 220 y tope $Z$ del nodo 260); por ello las mayores fuerzas
+horizontales en apoyos son de fricción (\num{-2907}~\si{N} en el nodo 90 y
+\num{2399}~\si{N} en el nodo 170). Este equilibrio depende de los
+coeficientes de fricción y de las holguras supuestos, y cambiaría con las
+boquillas restringidas.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 204 cumple ASME B31.3-2022 en los tres casos verificados para la
+condición de frontera modelada, sin anclajes y con las bridas de bomba y
+tanque libres. El caso gobernante es el sostenido en el codo del nodo 50
+(37.2~\%), cargado por el voladizo libre del lado del tanque; el rango de
+expansión (29.8~\%) se concentra en la pierna del lado de la bomba y la
+prueba hidrostática (23.9~\%) no condiciona el diseño. La condición de
+frontera es la principal limitación del análisis: no se calculan cargas en
+las boquillas de la bomba ni del tanque, el rango de expansión puede estar
+subestimado y la carga del apoyo del nodo 360 (\num{-28623}~\si{N}) refleja
+una redistribución que cambiaría con la boquilla de la bomba restringida. El
+modelo presenta además dos datos de entrada por revisar: el material y las
+condiciones del ramal NPS 2 de los nodos 10 a 20 y la doble definición de
+componente en el nodo 20.

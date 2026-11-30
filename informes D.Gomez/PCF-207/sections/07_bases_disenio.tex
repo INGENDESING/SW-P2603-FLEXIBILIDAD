@@ -1,0 +1,108 @@
+% ===================== BASES DE DISENO =====================
+\section{Bases de Diseño}
+\label{sec:bases}
+
+Las bases de diseño de este informe son exclusivamente las definidas en el
+modelo de análisis de la línea y reportadas en el eco de datos de entrada del
+archivo de salida de CAESAR II. No se introducen condiciones adicionales a las
+del modelo.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Condiciones de Operación y Propiedades del Material}
+\label{ssec:condiciones}
+
+La Tabla~\ref{tab:condiciones} resume las condiciones de diseño y las
+propiedades asignadas a todos los elementos del modelo. El rango térmico entre
+la temperatura ambiente de instalación y la de operación es
+$\Delta T = 68.9$~\si{\celsius}. La presión de prueba hidrostática (9~\si{bar})
+equivale a 1.5 veces la presión de operación $P_1$. Los esfuerzos admisibles
+básicos $S_c$ y $S_h$ y el esfuerzo de fluencia $S_y$ corresponden a los
+asignados por CAESAR II al material A312 TP304L desde su base de datos de
+materiales para ASME B31.3-2022~\cite{asme_b313_2022,caesar2_v15_ug}. El
+modelo emplea además un módulo de elasticidad de \num{195129}~\si{MPa} a
+temperatura ambiente y de \num{189868}~\si{MPa} a $T_1$, un coeficiente de
+Poisson de 0.292 y una densidad del material de \num{8027.2}~\si{kg/m^3}. La
+línea no tiene aislamiento térmico modelado.
+
+\input{assets/tab_condiciones.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Geometría y Componentes}
+\label{ssec:geometria}
+
+La Tabla~\ref{tab:geometria} lista los diámetros y espesores de pared
+modelados. Los espesores de NPS 10 (4.191~\si{mm}) y NPS 8 (3.759~\si{mm})
+coinciden con la cédula 10S de ASME B36.19M~\cite{asme_b3619}, y el de NPS 12
+en el tramo de los nodos 20 a 70 (6.350~\si{mm}) con la cédula 20 de ASME
+B36.10M~\cite{asme_b3610}. En el tramo de NPS 12 comprendido entre el reductor
+de los nodos 3 a 4 y el nodo 20, que incluye la te del nodo 10, el modelo
+asigna un espesor de 3.759~\si{mm}, que no corresponde a ninguna cédula de
+NPS 12 de ASME B36.19M (5S: 3.96~\si{mm}; 10S: 4.57~\si{mm}) y coincide, en
+cambio, con el espesor de la cédula 10S de NPS 8. La línea principal desde
+la te del nodo 10 hasta el reductor NPS 10$\times$8 de los nodos 380 a 390 es
+NPS 10 Sch 10S; el tramo final hasta el anclaje del nodo 420 y el extremo del
+nodo 1 son NPS 8 Sch 10S. El reductor NPS 12$\times$8 de los nodos 3 a 4 se
+modela con un desplazamiento vertical de 52~\si{mm} entre sus extremos. El
+espesor corroído empleado en el cálculo de los esfuerzos sostenidos descuenta
+el sobreespesor de corrosión de 1.0~\si{mm}.
+
+\input{assets/tab_geometria.tex}
+
+La Tabla~\ref{tab:componentes} resume los componentes del modelo. Los codos
+de NPS 10 tienen un radio definido en el modelo de 381.0~\si{mm} (90\textdegree{})
+o 383.3~\si{mm} (45\textdegree{}), equivalente a radio largo, y el codo de
+NPS 8 del nodo 400 es de radio largo según ASME B16.9~\cite{asme_b169}. Los
+cambios de dirección de los nodos 180 (90\textdegree{}), 190, 200 y 210
+(45\textdegree{} cada uno), en el desvío que sigue al apoyo del nodo 175, no
+tienen elemento de codo en el modelo: se representan como intersecciones de
+tramos rectos, con un SIF de 1.000. Las válvulas y bridas se modelan como
+elementos rígidos con el peso indicado: válvula de \num{4501}~\si{N} en NPS 12
+(nodos 30 a 40), de \num{873}~\si{N} en NPS 10 (nodos 130 a 140) y dos de
+\num{1510}~\si{N} en NPS 10 (nodos 320 a 330 y 340 a 350); bridas de
+\num{359}~\si{N} junto al anclaje del nodo 70, de \num{265}~\si{N} junto al
+anclaje del nodo 420 y de \num{172}~\si{N} en el extremo del nodo 1. El
+elemento rígido sin tipo de los nodos 140 a 150 tiene peso nulo y no afecta
+los resultados. La derivación del nodo 10 es una te sin refuerzo.
+
+\input{assets/tab_componentes.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Normativas y Estándares Aplicables}
+\label{ssec:normas}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Marco normativo aplicable al análisis de flexibilidad.}
+    \label{tab:normas}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NXXl@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Norma / Estándar} & \textbf{Alcance} & \textbf{Edición} \\
+        \midrule
+        & ASME B31.3~\cite{asme_b313_2022} & Código de tuberías de proceso: esfuerzos sostenidos, rango de esfuerzo por desplazamiento, prueba de fugas y admisibles & 2022 \\
+        & ASME B36.19M~\cite{asme_b3619} & Dimensiones de tubería de acero inoxidable & 2018 \\
+        & ASME B36.10M~\cite{asme_b3610} & Dimensiones de tubería de acero forjado (cédula 20 de NPS 12) & 2018 \\
+        & ASME B16.9~\cite{asme_b169} & Accesorios forjados para soldadura a tope & 2018 \\
+        & ASME B16.5~\cite{asme_b165} & Bridas y accesorios bridados & 2020 \\
+        & ASTM A312/A312M~\cite{astm_a312} & Tubería de acero inoxidable austenítico & 2022 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Casos de Carga}
+\label{ssec:casos}
+
+La Tabla~\ref{tab:casos} lista los nueve casos de carga del análisis. El caso 1
+(HYD) combina el peso con la tubería llena de agua de prueba ($WW$) y la
+presión de prueba ($HP$). El caso 2 (OPE) representa la operación con peso,
+temperatura $T_1$ y presión $P_1$; el caso 3 (OPE) contiene solo el peso. Los
+casos 4 (Alt-SUS) y 5 (SUS) combinan peso y presión de operación; el caso 5 es
+el sostenido con verificación de código. El caso 6 (OPE) aísla el efecto
+térmico como diferencia algebraica entre los casos 2 y 3, y el caso 7 (EXP)
+define el rango de expansión como diferencia entre los casos 2 y 5. Los
+casos 8 y 9 (OPE) son las envolventes de los casos 2 y 3: el caso 8 retiene,
+componente a componente, el máximo algebraico y el caso 9 el mínimo
+algebraico. Los casos con verificación de código son el 1, el 5 y el 7.
+
+\input{assets/tab_casos.tex}

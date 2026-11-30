@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transmittal de documentos - P2603 SW-K60 | Smurfit Westrock</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="header-logos">
+                <img src="assets/logo.png" alt="Smurfit Westrock" class="logo-cliente">
+                <img src="assets/logo-dml.png" alt="DML Ingenieros Consultores" class="logo-consultora">
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="tecnico.html" class="nav-link">Técnico</a>
+                <a href="transmittal.html" class="nav-link active">Transmittal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <h1 class="hero-title">Transmittal de documentos</h1>
+            <p class="hero-subtitle">Informes de análisis de flexibilidad de tuberías | P2603 SW-K60 | Smurfit Westrock</p>
+        </section>
+
+        <section class="stats" id="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-total">--</div>
+                <div class="stat-label">Informes emitidos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-g1">--</div>
+                <div class="stat-label" id="stat-g1-label">TR-001</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-g2">--</div>
+                <div class="stat-label" id="stat-g2-label">TR-002</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-pag">--</div>
+                <div class="stat-label">Páginas totales</div>
+            </div>
+        </section>
+
+        <div class="tr-filtro" role="tablist" aria-label="Filtrar por elaborador" id="filtro"></div>
+
+        <div id="grupos">
+            <section class="card"><p class="text-center">Cargando transmittal...</p></section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="footer-text">P2603 SW-K60 - Smurfit Westrock | DML Ingenieros Consultores</p>
+            <p class="footer-meta">Relación generada: <span id="last-update">--</span></p>
+        </div>
+    </footer>
+
+    <script>
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+        function firma(nombre, fecha) {
+            const f = fecha ? `<span class="tr-fecha mono">${esc(fecha)}</span>`
+                            : `<span class="tr-pend">Pendiente</span>`;
+            return `<div class="tr-firma"><span>${esc(nombre || '--')}</span>${f}</div>`;
+        }
+
+        function resultado(r) {
+            if (!r || typeof r.cumple !== 'boolean') return '<span class="linea-status no-data">? SIN DATOS</span>';
+            return `<span class="linea-status ${r.cumple ? 'passed' : 'failed'}">${r.cumple ? '✓ CUMPLE' : '✗ NO CUMPLE'}</span>
+                    <div class="tr-sub mono">${r.ratio_pct.toFixed(1)}% · ${esc(r.caso)} · nodo ${esc(r.nodo)}</div>`;
+        }
+
+        function renderGrupo(g) {
+            const filas = g.documentos.map((d, i) => `
+                <tr>
+                    <td class="mono text-center">${i + 1}</td>
+                    <td class="mono tr-codigo">${esc(d.codigo)}</td>
+                    <td><div class="tr-titulo">${esc(d.titulo)}</div><div class="tr-sub">${esc(d.linea)}${d.resultado && d.resultado.codigo_norma ? ' · ASME ' + esc(d.resultado.codigo_norma) : ''}</div></td>
+                    <td class="mono text-center">${esc(d.revision)}</td>
+                    <td>${firma(d.elaboro, d.fecha_elaboro)}</td>
+                    <td>${firma(d.reviso, d.fecha_reviso)}</td>
+                    <td>${firma(d.aprobo, d.fecha_aprobo)}</td>
+                    <td class="mono text-center">${d.paginas ?? '--'}</td>
+                    <td>${resultado(d.resultado)}</td>
+                    <td class="text-center"><a class="tr-pdf" href="${esc(d.pdf)}" target="_blank" rel="noopener" download>PDF<span class="tr-sub">${d.tamano_mb} MB</span></a></td>
+                </tr>`).join('');
+            const pendientes = g.documentos.filter(d => !d.fecha_reviso || !d.fecha_aprobo).length;
+            return `
+                <section class="card mb-lg tr-grupo" data-elaboro="${esc(g.elaboro)}" id="${esc(g.transmittal)}">
+                    <div class="tr-head">
+                        <div>
+                            <div class="tr-num mono">${esc(g.transmittal)}</div>
+                            <h2>Elaborados por ${esc(g.elaboro)}</h2>
+                            <p class="tr-desc">${esc(g.descripcion)} · ${esc(g.rango)}</p>
+                        </div>
+                        <div class="tr-meta">
+                            <div><strong>${g.total}</strong> informes</div>
+                            <div><strong>${g.paginas_total}</strong> páginas</div>
+                            <div class="${pendientes ? 'tr-pend' : 'tr-ok'}">${pendientes ? pendientes + ' con revisión/aprobación pendiente' : 'Revisión y aprobación completas'}</div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Ítem</th>
+                                    <th>Código</th>
+                                    <th>Título / línea</th>
+                                    <th class="text-center">Rev.</th>
+                                    <th>Elaboró</th>
+                                    <th>Revisó</th>
+                                    <th>Aprobó</th>
+                                    <th class="text-center">Pág.</th>
+                                    <th>Resultado</th>
+                                    <th class="text-center">Descarga</th>
+                                </tr>
+                            </thead>
+                            <tbody>${filas}</tbody>
+                        </table>
+                    </div>
+                </section>`;
+        }
+
+        function filtrar(valor) {
+            document.querySelectorAll('.tr-grupo').forEach(s => {
+                s.style.display = (valor === 'TODOS' || s.dataset.elaboro === valor) ? '' : 'none';
+            });
+            document.querySelectorAll('.tr-filtro button').forEach(b => {
+                b.setAttribute('aria-selected', b.dataset.valor === valor ? 'true' : 'false');
+            });
+        }
+
+        async function loadData() {
+            try {
+                const data = await (await fetch('_data/transmittal.json')).json();
+                const g = data.grupos;
+                document.getElementById('stat-total').textContent = g.reduce((a, x) => a + x.total, 0);
+                document.getElementById('stat-pag').textContent = g.reduce((a, x) => a + x.paginas_total, 0);
+                [['stat-g1', g[0]], ['stat-g2', g[1]]].forEach(([id, x]) => {
+                    if (!x) return;
+                    document.getElementById(id).textContent = x.total;
+                    document.getElementById(id + '-label').textContent = `${x.transmittal} · ${x.elaboro}`;
+                });
+                document.getElementById('last-update').textContent = data.generado;
+                document.getElementById('grupos').innerHTML = g.map(renderGrupo).join('');
+                const opciones = [['TODOS', 'Todos']].concat(g.map(x => [x.elaboro, `${x.transmittal} · ${x.elaboro}`]));
+                const filtro = document.getElementById('filtro');
+                filtro.innerHTML = opciones.map(([v, t]) =>
+                    `<button type="button" role="tab" data-valor="${esc(v)}" aria-selected="${v === 'TODOS'}">${esc(t)}</button>`).join('');
+                filtro.addEventListener('click', e => { const b = e.target.closest('button'); if (b) filtrar(b.dataset.valor); });
+                const hash = decodeURIComponent(location.hash.slice(1));
+                const porHash = g.find(x => x.transmittal === hash);
+                if (porHash) filtrar(porHash.elaboro);
+            } catch (err) {
+                console.error('Error cargando transmittal:', err);
+                document.getElementById('grupos').innerHTML = '<section class="card"><p class="text-center">Error al cargar la relación de documentos</p></section>';
+            }
+        }
+        document.addEventListener('DOMContentLoaded', loadData);
+    </script>
+
+    <style>
+        .tr-filtro { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); }
+        .tr-filtro button {
+            font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+            padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border); background: var(--bg-secondary); color: var(--text-secondary);
+            transition: var(--transition-fast);
+        }
+        .tr-filtro button[aria-selected="true"] { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+        .tr-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-md); margin-bottom: var(--spacing-md); }
+        .tr-head h2 { margin: 0.15rem 0; }
+        .tr-num { font-size: 0.8rem; font-weight: 600; color: var(--accent-blue); letter-spacing: 0.04em; }
+        .tr-desc { color: var(--text-secondary); font-size: 0.875rem; margin: 0; }
+        .tr-meta { font-size: 0.875rem; color: var(--text-secondary); text-align: right; display: grid; gap: 0.15rem; align-content: start; }
+        .tr-codigo { white-space: nowrap; font-size: 0.8rem; }
+        .tr-titulo { font-weight: 500; }
+        .tr-sub { display: block; font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.15rem; }
+        .tr-firma { display: grid; gap: 0.1rem; white-space: nowrap; font-size: 0.8rem; }
+        .tr-fecha { font-size: 0.75rem; color: var(--text-secondary); }
+        .tr-pend { font-size: 0.75rem; color: #b45309; font-weight: 500; }
+        .tr-ok { font-size: 0.75rem; color: #047857; font-weight: 500; }
+        .tr-pdf {
+            display: inline-block; padding: 0.35rem 0.7rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.8rem;
+            color: var(--accent-blue); border: 1px solid rgba(37, 99, 235, 0.35); text-decoration: none; white-space: nowrap;
+        }
+        .tr-pdf:hover { background: rgba(37, 99, 235, 0.08); }
+        .tr-pdf .tr-sub { font-weight: 400; }
+        @media (max-width: 640px) { .tr-meta { text-align: left; } }
+    </style>
+</body>
+</html>

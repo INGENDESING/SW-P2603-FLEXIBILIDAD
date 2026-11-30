@@ -1,0 +1,51 @@
+% Separador decimal: punto (convencion del paquete). babel-spanish convierte el punto
+% decimal en coma dentro del modo matematico (y por tanto en num de siunitx);
+% el comando decimalpoint de babel lo anula.
+\decimalpoint
+
+\pagestyle{corporativo}
+
+\begin{frontmatter}
+
+	\title{\projecttitle}
+
+	\author[inst1]{D. Gómez}
+
+	\author[inst1]{F. Navia}
+
+	\author[inst1]{H. Rosero}
+
+	\address[inst1]{DML Ingenieros Consultores S.A.S., Cali, Colombia, 760025}
+
+	\begin{abstract}
+		\thispagestyle{corporativo}
+		Se presenta el análisis de flexibilidad de la línea PCF 203 del
+		proyecto P2603 SW-K60 para Smurfit Westrock, ejecutado conforme a
+		ASME B31.3-2022 con el software CAESAR II v15. La línea, de acero
+		inoxidable ASTM A312 TP304L, comprende un recorrido en NPS 10 y un
+		conjunto terminal en NPS 24 con válvulas y derivaciones, opera con agua
+		a 6~\si{bar} y 65~\si{\celsius} (90~\si{\celsius} en el arranque) y se
+		prueba hidrostáticamente a 9~\si{bar}. Se evaluaron nueve casos de
+		carga, de los cuales tres tienen verificación de código: prueba
+		hidrostática (HYD), sostenido (SUS) y rango de expansión (EXP). Los tres
+		casos cumplen el criterio de esfuerzo. El caso gobernante es el 5 (SUS)
+		W+P1, con un esfuerzo de código de \num{59.3}~\si{MPa} frente a un
+		admisible de \num{115.1}~\si{MPa} en el nodo 428, codo sobre el tramo
+		descendente que contiene tres válvulas bridadas, lo que corresponde a
+		una relación de utilización de 51.5~\%. El caso HYD alcanza 29.1~\% en
+		el mismo nodo y el caso EXP 16.9~\% en el codo del nodo 198. La línea es
+		aceptable según ASME B31.3-2022 para la configuración modelada, en la
+		que el recorrido NPS 10 termina libre en el nodo 520 y no está unido al
+		conjunto NPS 24; esa continuidad debe confirmarse.
+	\end{abstract}
+
+	\begin{keyword}
+		flexibilidad de tuberías \sep CAESAR II \sep ASME B31.3 \sep
+		esfuerzo sostenido \sep rango de esfuerzo por desplazamiento \sep
+		prueba hidrostática
+	\end{keyword}
+
+\end{frontmatter}
+
+\pagestyle{corporativo}
+\thispagestyle{corporativo}

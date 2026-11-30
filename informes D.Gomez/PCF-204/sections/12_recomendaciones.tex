@@ -1,0 +1,22 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 204.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Modelar las boquillas de la bomba (nodo 380) y del tanque (nodo 400) como anclajes o con la rigidez y los desplazamientos de los equipos, ejecutar de nuevo el análisis y verificar los esfuerzos de los tres casos, en particular el rango de expansión de la pierna del lado de la bomba. \\
+        & Ingeniería & Con el modelo corregido, comparar las cargas en las boquillas de la bomba y del tanque con las admisibles de los fabricantes y, si se exceden, modificar la soportación o la flexibilidad del trazado. \\
+        & Ingeniería & Verificar el apoyo del nodo 360 y su estructura con las cargas del modelo corregido; en la condición actual alcanza $F_Y = \num{-28623}$~\si{N} y $F_X = \num{-3797}$~\si{N} (caso 9). Verificar igualmente el apoyo del nodo 60 ($F_Y = \num{-18394}$~\si{N}, caso 9). \\
+        & Ingeniería & Asignar al ramal NPS 2 de los nodos 10 a 20 el material, la temperatura, la presión, el contenido y el sobreespesor de corrosión de la línea, y revisar la definición del componente del nodo 20, donde coinciden un \textit{weldolet} y una te sin refuerzo. Confirmar la condición real de los extremos de los ramales cortos (nodos 10 y 410). \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías y de los topes de los nodos 60, 260 y 360, porque la distribución de cargas calculada depende del cierre de esas holguras y del levantamiento de los apoyos verticales. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores, condiciones de frontera u operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

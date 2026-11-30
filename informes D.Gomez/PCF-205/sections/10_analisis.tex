@@ -1,0 +1,114 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 270}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+24.0~\% en el nodo 270 (\num{27.6}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 76~\% respecto al admisible $S_h$. El nodo 270 es un
+punto de tubería recta NPS 6 Sch 10S de la derivación, situado entre la
+válvula bridada de los nodos 250 a 260 y la de los nodos 280 a 290, donde se
+ubica un apoyo vertical (+Y). En ese punto el esfuerzo de código combina la
+flexión (\num{17.64}~\si{MPa}) y el esfuerzo longitudinal de presión
+($S_{LP} = 10.05$~\si{MPa}), sin intensificación (SIF de 1.000). Se trata de
+un esfuerzo primario producido por el peso de la derivación y de las cargas
+que esta recibe, no por la expansión térmica.
+
+El apoyo del nodo 270 actúa como fulcro de la derivación: a un lado,
+0.578~\si{m} hasta la te del nodo 90, recibe la carga que llega desde la
+pierna de ascenso del lazo, y al otro lado, 0.335~\si{m} hasta el anclaje del
+nodo 290, el anclaje equilibra el momento resultante sujetando la tubería
+hacia abajo. Por esa razón el anclaje registra una fuerza vertical positiva
+(ascendente sobre la restricción) en todos los casos reportados, y el apoyo
+del nodo 270 soporta en el caso 1 (HYD) $F_Y = \num{-5037}$~\si{N}: la carga
+neta de la derivación sobre el apoyo y el anclaje,
+$\num{5037} - \num{1895} = \num{3142}$~\si{N}, supera ampliamente el peso de
+las dos válvulas de la derivación (\num{884}~\si{N}) y de la tubería de
+NPS 6 de la derivación, cuya longitud total es de 0.91~\si{m}. El máximo del caso sostenido se ubica así
+en la sección donde el momento flector de la derivación cambia de signo sobre
+el apoyo, y la te del nodo 90, con 20.7~\% en el ramal, es el segundo punto
+más solicitado.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 270 (13.5~\%), con un
+esfuerzo de código de \num{23.2}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su menor
+relación de utilización no proviene de un esfuerzo menor en términos
+relativos, sino de un admisible mayor (\num{172.4}~\si{MPa}, igual al
+esfuerzo de fluencia del material asignado en el modelo) frente al admisible
+sostenido de \num{115.1}~\si{MPa}. La prueba hidrostática, por tanto, no
+condiciona el diseño.
+
+El caso 7 (EXP) alcanza 9.9~\% en el nodo 90 (\num{26.0}~\si{MPa} frente a
+\num{264.1}~\si{MPa}), en el ramal de la te soldada que da origen a la
+derivación, donde el SIF fuera del plano es de 3.516; le siguen los nodos 28,
+29 y 30 del codo de entrada al lazo y el nodo 270
+(Tabla~\ref{tab:top5-exp}). El admisible del caso EXP varía de nodo a nodo
+porque el modelo aplica la forma liberal de $S_A$
+(Ecuación~\ref{eq:sa_lib}), que añade al rango admisible la diferencia entre
+$S_h$ y el esfuerzo sostenido $S_L$ de cada nodo. El bajo valor del rango de
+expansión es coherente con la longitud moderada de la línea, con el
+$\Delta T$ de 68.9~\si{\celsius} y con la flexibilidad del lazo; debe tenerse
+presente, no obstante, que los extremos de los nodos 10 y 240 se dilatan sin
+restricción en el modelo, de modo que el rango calculado no incluye el efecto
+de una eventual continuidad de la línea más allá de esos nodos.
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+La Tabla~\ref{tab:top5-hyd} confirma que los tres nodos de mayor relación en
+el caso HYD (270, 90 y 280) son los mismos del caso SUS, como corresponde a dos
+casos de peso y presión que difieren en la presión aplicada, en el contenido
+de agua y en el admisible.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+El desplazamiento máximo, \num{3.116}~\si{mm} en el nodo 10, se produce en el
+extremo libre del tramo de entrada y corresponde a la dilatación axial del
+tramo de NPS 8 comprendido entre ese extremo y el lazo; el extremo libre del
+nodo 240 se desplaza \num{2.751}~\si{mm} en sentido opuesto. Si los nodos 10
+y 240 se conectan en campo a tubería existente o a equipos, estos
+desplazamientos no podrían desarrollarse libremente y generarían cargas y
+esfuerzos no evaluados en este análisis (sección~\ref{sec:alcance}).
+
+En operación, la dilatación vertical de la pierna de ascenso por encima de la
+te del nodo 90 eleva el tramo superior del lazo y separa la tubería del apoyo
+del nodo 150 ($DY = 2.338$~\si{mm}; $F_Y = 0$ en el caso 8). La carga que ese
+apoyo tomaba en frío se transfiere a la derivación a través de la te del
+nodo 90, que desciende 0.314~\si{mm}, y la palanca descrita en la
+sección~\ref{ssec:gobernante} la amplifica: la carga del apoyo del nodo 270
+pasa de \num{-4981}~\si{N} a \num{-8796}~\si{N} y la fuerza ascendente sobre
+el anclaje del nodo 290, de \num{1870}~\si{N} a \num{4800}~\si{N}. Este
+levantamiento en el anclaje es la carga más relevante del sistema, porque se
+transmite al componente o a la estructura que materializa el punto fijo en el
+extremo de la derivación, junto con $M_X = \num{323}$~\si{N.m} y
+$F_Z = \num{-3132}$~\si{N}. La fuerza de fricción de \num{2667}~\si{N} en el
+apoyo del nodo 270 es consecuencia directa de su carga vertical en operación.
+
+Las guías de los nodos 20 y 230 y la restricción $Z$ del nodo 170 no cierran
+su holgura de 3.0~\si{mm} y no transmiten carga; la fricción del apoyo del
+nodo 170 mantiene ese punto prácticamente fijo en el plano horizontal. Como
+la solución depende del contacto de los apoyos unidireccionales y de la
+fricción, la elevación real del apoyo del nodo 150 y las holguras de montaje
+influyen en la distribución de cargas entre el apoyo del nodo 270 y el
+anclaje del nodo 290.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 205 cumple ASME B31.3-2022 en los tres casos verificados con
+márgenes amplios. El diseño está gobernado por el esfuerzo sostenido en el
+nodo 270 (24.0~\%), sobre el apoyo de la derivación; el rango de expansión
+(9.9~\%) y la prueba hidrostática (13.5~\%) no condicionan el diseño. Los
+puntos que requieren atención no son de esfuerzo sino de cargas y condiciones
+de frontera: la fuerza ascendente de hasta \num{4800}~\si{N} sobre el anclaje
+del nodo 290, el despegue del apoyo del nodo 150 en operación y la condición
+real de los extremos de los nodos 10 y 240, modelados como libres.

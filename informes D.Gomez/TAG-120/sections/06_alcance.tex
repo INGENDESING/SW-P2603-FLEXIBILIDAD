@@ -1,0 +1,68 @@
+% ===================== ALCANCE =====================
+\section{Alcance y Limitaciones}
+\label{sec:alcance}
+
+\subsection{Alcance del Estudio}
+
+El análisis comprende la línea TAG 120 (PMTUB6-120-6), de 84.6~\si{m} de
+longitud modelada, compuesta por un recorrido principal en NPS 6, un tramo de
+entrada con reducción desde NPS 4, un cabezal en NPS 6 con cuatro
+derivaciones en NPS 3 y un ramal corto en NPS 1/2
+(Tabla~\ref{tab:alcance_incluido}). El modelo de análisis se extiende entre
+el anclaje del nodo 610, en la entrada, y los extremos del cabezal: el
+anclaje del nodo 630, al final de la derivación de la te del nodo 520, los
+extremos de las otras tres derivaciones (nodos 650, 670 y 680) y el par de
+bridas del extremo del cabezal (nodo 590).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos incluidos en el alcance del análisis.}
+    \label{tab:alcance_incluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Modelo de elementos finitos de la línea TAG 120 con 68 elementos, 24 codos (19 de 90\textdegree{} y 5 de 45\textdegree{}), 1 reducción concéntrica, 1 válvula bridada, 6 pares de bridas y 4 tes soldadas (Tabla~\ref{tab:componentes}). \\
+        & Evaluación de esfuerzos según ASME B31.3-2022 en los tres casos con verificación de código: 1 (HYD) WW+HP, 5 (SUS) W+P1 y 7 (EXP) L7=L2-L5. \\
+        & Desplazamientos nodales del caso de operación 2 (OPE) W+T1+P1 y del caso térmico 6 (OPE) L6=L2-L3. \\
+        & Cargas en restricciones del caso 1 (HYD) y de las envolventes de operación 8 y 9 (OPE). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Condiciones de Frontera del Modelo}
+
+Los puntos fijos del modelo son los anclajes de los nodos 610, en el par de
+bridas NPS 4 de la entrada, y 630, en el par de bridas de la derivación NPS 3
+de la te del nodo 520. Los extremos de las derivaciones de las tes de los
+nodos 540, 550 y 570 (nodos 650, 670 y 680) y el extremo del ramal NPS 1/2
+(nodo 10) no tienen restricción asignada en el modelo: se comportan como
+extremos libres y, en consecuencia, el análisis no calcula cargas en esas
+conexiones. El par de bridas del extremo del cabezal (nodo 590) solo tiene
+restricciones en $X$ y $Z$ con holgura de 3.0~\si{mm}, sin restricción
+vertical. La soportación intermedia consiste en 26 apoyos verticales (+Y),
+guías laterales con holgura de 3.0~\si{mm} en los nodos 80, 120, 180, 250,
+290, 300, 350, 390, 420, 440 y 480 y una restricción en dirección $Z$ con
+holgura de 3.0~\si{mm} en el nodo 40, todas con coeficiente de fricción
+$\mu = 0.30$ (Tabla~\ref{tab:soportes}).
+
+\subsection{Limitaciones del Estudio}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos excluidos del alcance del análisis.}
+    \label{tab:alcance_excluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Cargas ocasionales de viento y sismo: no están definidas en el modelo ni en los casos de carga; su evaluación, de requerirse, corresponde a un análisis posterior. \\
+        & Conexiones en los extremos libres (nodos 10, 650, 670 y 680) y en el extremo del cabezal (nodo 590): al no estar restringidos, o estarlo solo lateralmente, el análisis no reporta cargas en ellos. Si alguna de las derivaciones de los nodos 650, 670 y 680 se conecta a una boquilla de equipo, como la derivación anclada del nodo 630, sus cargas y la compatibilidad de desplazamientos deben verificarse con esa condición incorporada al modelo. \\
+        & Tramo inicial modelado con material genérico: el ramal NPS 1/2 (elemento 10--20) y la válvula de entrada (elemento 20--30) tienen asignado un material de acero al carbono sin esfuerzos admisibles, por lo que el ramal no tiene verificación de código en el reporte (sección~\ref{ssec:condiciones}). \\
+        & Verificación estructural de los soportes y de los anclajes: el informe reporta las cargas que la tubería transmite, no la capacidad de las estructuras o equipos que las reciben. \\
+        & Fatiga detallada: el rango de expansión se verifica con el criterio de B31.3; no se ejecuta un análisis de fatiga específico por ciclos de operación. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

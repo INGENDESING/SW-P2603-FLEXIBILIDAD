@@ -1,0 +1,59 @@
+% ===================== METODOLOGIA =====================
+% Texto comun del paquete (flujo Plant 3D -> PCF -> CAESAR II v15 -> reporte).
+\section{Metodología}
+\label{sec:metodologia}
+
+\subsection{Flujo de Trabajo}
+
+El análisis sigue las etapas de la Tabla~\ref{tab:plan_trabajo}. La geometría
+proviene del modelo tridimensional de diseño y se transfiere al programa de
+análisis mediante el formato de intercambio PCF, lo que evita la
+redigitalización manual de coordenadas, diámetros y componentes. Los
+resultados numéricos del informe se toman del reporte de salida del análisis
+sin transcripción manual.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Etapas del análisis de flexibilidad.}
+    \label{tab:plan_trabajo}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Etapa}} & \textbf{Actividad} & \textbf{Descripción} \\
+        \midrule
+        & Modelo 3D & El trazado de la línea, sus componentes y sus soportes se definen en el modelo de diseño de AutoCAD Plant 3D, del que se exporta el archivo de intercambio PCF. \\
+        & Modelo de análisis & El archivo PCF se importa en CAESAR II v15; se asignan material, espesores, sobreespesor de corrosión, densidad del fluido, condiciones de operación y de prueba, pesos de válvulas y bridas y restricciones (sección~\ref{sec:bases}). \\
+        & Casos de carga & Se definen los casos de prueba hidrostática, operación, sostenidos, expansión y envolventes de la Tabla~\ref{tab:casos}. \\
+        & Solución & CAESAR II resuelve el sistema estático, incluida la no linealidad de las restricciones con holgura, fricción y apoyos unidireccionales, y calcula desplazamientos, cargas en restricciones y esfuerzos de código. \\
+        & Reporte de salida & Se emite el reporte de esfuerzos de los casos con verificación de código, de desplazamientos y de cargas en restricciones, junto con el eco de los datos de entrada. \\
+        & Extracción y verificación & Las tablas y curvas del informe se generan de forma programática desde el reporte de salida; el veredicto se establece caso por caso a partir del cociente entre el esfuerzo de código y el admisible de cada nodo. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Herramientas de Análisis}
+
+El modelo se resolvió con CAESAR II v15 (versión 15.00.00.0405,
+Hexagon)~\cite{caesar2_v15_ug,caesar2_v15_trm}, programa de análisis de
+esfuerzos en tuberías basado en el método de rigidez con elementos viga
+tridimensionales de seis grados de libertad por nodo
+(sección~\ref{ssec:marco}). El código seleccionado en el modelo es ASME
+B31.3-2024~\cite{asme_b313_2024} y el sistema de unidades es SI con presiones
+en bar; en consecuencia, los esfuerzos se reportan en \si{MPa}
+(\si{N/mm^2}), las fuerzas en \si{N}, los momentos en \si{N.m} y los
+desplazamientos en \si{mm}. El eje $Y$ del modelo es vertical.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Criterio de Verificación}
+
+Para cada caso con verificación de código, CAESAR II calcula en cada nodo el
+esfuerzo de código y el admisible aplicable; el cociente entre ambos,
+expresado en porcentaje, es la relación de utilización (\textit{ratio}). Un
+caso cumple cuando ningún nodo supera el 100~\%. El caso gobernante de la
+línea es el de mayor relación de utilización entre los casos con
+verificación. Los casos de operación (OPE) no tienen admisible de código en
+ASME B31.3 y se emplean para obtener desplazamientos y cargas en
+restricciones; el caso de expansión no representa un estado físico de carga,
+sino el rango de esfuerzo entre el estado de operación y el estado
+sostenido~\cite{caesar2_v15_ug}.

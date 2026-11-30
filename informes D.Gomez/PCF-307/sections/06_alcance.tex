@@ -1,0 +1,64 @@
+% ===================== ALCANCE =====================
+\section{Alcance y Limitaciones}
+\label{sec:alcance}
+
+\subsection{Alcance del Estudio}
+
+El análisis comprende la línea PCF 307, de 23.9~\si{m} de longitud modelada,
+compuesta en su totalidad por tubería NPS 6 Sch 10S, con tres válvulas
+bridadas y una te soldada que divide la línea en dos ramales
+(Tabla~\ref{tab:alcance_incluido}). El modelo de análisis se extiende desde
+el anclaje del nodo 10 hasta los extremos de los dos ramales que nacen en la
+te del nodo 140: el nodo 170, al final del ramal horizontal, y el nodo 230,
+al final del ramal que asciende a través de la tercera válvula.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos incluidos en el alcance del análisis.}
+    \label{tab:alcance_incluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Modelo de elementos finitos de la línea PCF 307 con 23 elementos, 7 codos, 3 válvulas bridadas y 1 te soldada (Tabla~\ref{tab:componentes}). \\
+        & Evaluación de esfuerzos según ASME B31.3-2022 en los tres casos con verificación de código: 1 (HYD) WW+HP, 5 (SUS) W+P1 y 7 (EXP) L7=L2-L5. \\
+        & Desplazamientos nodales del caso de operación 2 (OPE) W+T1+P1, del caso térmico 6 (OPE) L6=L2-L3 y de la envolvente mínima 9 (OPE). \\
+        & Cargas en restricciones del caso 1 (HYD) y de la envolvente máxima de operación 8 (OPE). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Condiciones de Frontera del Modelo}
+
+El único punto fijo del modelo es el anclaje del nodo 10, en el arranque de
+la línea. Los nodos 170 y 230, extremos de los dos ramales de la te del nodo
+140, no tienen restricción asignada en el modelo: se comportan como extremos
+libres y, en consecuencia, el análisis no calcula cargas en esas conexiones y
+sus desplazamientos son los de un extremo sin restricción. La soportación
+intermedia consiste en apoyos verticales (+Y) en los nodos 50, 70, 90, 160 y
+225; guías laterales con holgura de 3.0~\si{mm} en los nodos 70, 150 y 225;
+una restricción en dirección $X$ con holgura de 3.0~\si{mm} en el nodo 90; y
+un apoyo vertical con holgura de 3.0~\si{mm} en el nodo 150. Todas las
+restricciones intermedias tienen coeficiente de fricción $\mu = 0.30$
+(Tabla~\ref{tab:soportes}).
+
+\subsection{Limitaciones del Estudio}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos excluidos del alcance del análisis.}
+    \label{tab:alcance_excluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Cargas ocasionales de viento y sismo: no están definidas en el modelo ni en los casos de carga; su evaluación, de requerirse, corresponde a un análisis posterior. \\
+        & Conexiones en los extremos libres (nodos 170 y 230): al no estar restringidas, el análisis no reporta cargas en ellas. Si alguno de estos extremos corresponde a una boquilla de equipo o a otra línea, sus cargas y la compatibilidad de desplazamientos deben verificarse por separado. \\
+        & Cargas de la envolvente mínima de operación (caso 9) y del caso 4 (Alt-SUS): el reporte de salida no incluye las cargas en restricciones del caso 9 ni los esfuerzos del caso 4; las cargas de operación se documentan con la envolvente máxima (caso 8) y con el reporte de cargas del caso 2 (sección~\ref{ssec:restricciones}). \\
+        & Verificación estructural de los soportes y del anclaje: el informe reporta las cargas que la tubería transmite, no la capacidad de las estructuras que las reciben. \\
+        & Fatiga detallada: el rango de expansión se verifica con el criterio de B31.3; no se ejecuta un análisis de fatiga específico por ciclos de operación. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

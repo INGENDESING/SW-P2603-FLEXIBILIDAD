@@ -1,0 +1,22 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 211.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Confirmar la condición real de los extremos de los nodos 10, 110 y 150, modelados como libres, y la del nodo 260, modelado como anclaje rígido. Si alguno corresponde a una boquilla de bomba, incorporar la boquilla al modelo con su rigidez y su desplazamiento térmico, reevaluar los esfuerzos y verificar las cargas resultantes contra los admisibles del fabricante del equipo. \\
+        & Ingeniería & Verificar la estructura que recibe el anclaje del nodo 260 para la inversión de la carga vertical entre la prueba hidrostática ($F_Y = \num{-1017}$~\si{N}) y la operación ($F_Y = \num{5392}$~\si{N}), junto con $F_Z = \num{-8968}$~\si{N}, $M_Y = \num{4547}$~\si{N.m} y $M_X = \num{-2546}$~\si{N.m} (Tablas~\ref{tab:restricciones-c8}, \ref{tab:restricciones-c9} y~\ref{tab:restricciones-c1}). \\
+        & Ingeniería & Verificar los apoyos de los nodos 210 ($F_Y = \num{-10181}$~\si{N} en prueba hidrostática) y 220 ($F_Y = \num{-8352}$~\si{N} en operación, frente a \num{-765}~\si{N} en prueba hidrostática), cuya carga vertical depende de la redistribución térmica descrita en la sección~\ref{ssec:analisis-restricciones}. \\
+        & Ingeniería & Confirmar la temperatura de operación de la brida de los nodos 10--20, definida en 90~\si{\celsius} mientras que el resto de la línea está a 85~\si{\celsius}, y unificarla en el modelo si no corresponde a una condición real. \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías de los nodos 95 y 210 y el coeficiente de fricción de los apoyos, porque la distribución de cargas calculada depende del cierre de la holgura de la guía del nodo 95 y de la fricción en los apoyos. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

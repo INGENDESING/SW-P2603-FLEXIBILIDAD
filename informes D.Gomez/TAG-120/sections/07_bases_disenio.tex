@@ -1,0 +1,115 @@
+% ===================== BASES DE DISENO =====================
+\section{Bases de Diseño}
+\label{sec:bases}
+
+Las bases de diseño de este informe son exclusivamente las definidas en el
+modelo de análisis de la línea y reportadas en el eco de datos de entrada del
+archivo de salida de CAESAR II. No se introducen condiciones adicionales a las
+del modelo.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Condiciones de Operación y Propiedades del Material}
+\label{ssec:condiciones}
+
+La Tabla~\ref{tab:condiciones} resume las condiciones de diseño y las
+propiedades del modelo. El rango térmico entre la temperatura ambiente de
+instalación y la de operación es $\Delta T = 68.9$~\si{\celsius}. La presión
+de prueba hidrostática (9~\si{bar}) equivale a 1.5 veces la presión de
+operación $P_1$. Los esfuerzos admisibles básicos $S_c$ y $S_h$ y el esfuerzo
+de fluencia $S_y$ corresponden a los asignados por CAESAR II al material A312
+TP304L desde su base de datos de materiales para ASME
+B31.3-2022~\cite{asme_b313_2022,caesar2_v15_ug}. Para este material el modelo
+emplea además un módulo de elasticidad de \num{195129}~\si{MPa} a temperatura
+ambiente y de \num{189868}~\si{MPa} a $T_1$, un coeficiente de Poisson de
+0.292 y una densidad de \num{8027.2}~\si{kg/m^3}. La línea no tiene
+aislamiento térmico modelado.
+
+La Tabla~\ref{tab:condiciones} muestra dos materiales porque el tramo inicial
+del modelo, formado por el ramal NPS 1/2 (elemento 10--20) y la válvula de
+entrada (elemento 20--30), tiene asignado el material genérico de acero al
+carbono de la base de datos del programa (LOW CARBON STEEL,
+$E = \num{203403}$~\si{MPa}, densidad de \num{7833.4}~\si{kg/m^3}), que no
+tiene esfuerzos admisibles. Todos los demás elementos son de A312 TP304L,
+conforme a la especificación SSS3 de la línea. En consecuencia, las dos
+filas del ramal NPS 1/2 (nodos 10 y 20) aparecen en el reporte de cada caso
+sin admisible ni relación de utilización y no se computan en la
+verificación; la válvula, por ser un elemento rígido, no tiene esfuerzos de
+código. El esfuerzo sostenido calculado en ese ramal es de 1.10~\si{MPa},
+muy inferior a cualquier admisible del acero inoxidable de la línea, pero el
+tramo no está verificado conforme al código y debe recalcularse con el
+material de la especificación (sección~\ref{sec:recomendaciones}).
+
+\input{assets/tab_condiciones.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Geometría y Componentes}
+\label{ssec:geometria}
+
+La Tabla~\ref{tab:geometria} lista los diámetros y espesores de pared
+modelados. Los espesores coinciden con los de ASME B36.19M~\cite{asme_b3619}
+para las cédulas 10S (NPS 6: 3.404~\si{mm}; NPS 3: 3.048~\si{mm}) y 40S
+(NPS 6: 7.112~\si{mm}; NPS 4: 6.020~\si{mm}; NPS 1/2: 2.769~\si{mm}). El
+recorrido principal y el cabezal en NPS 6 son Sch 10S, al igual que las
+cuatro derivaciones en NPS 3; el ramal NPS 1/2 es Sch 40S. Los espesores de
+la cédula 40S en NPS 6 y NPS 4 corresponden a los elementos rígidos de la
+válvula de entrada (20--30) y del par de bridas del anclaje (600--610); el
+extremo NPS 4 de la reducción 20--600 adopta en el modelo el espesor de
+6.020~\si{mm} de este último elemento (sección~\ref{ssec:comparacion}). El
+espesor corroído empleado en el cálculo de los esfuerzos sostenidos descuenta
+el sobreespesor de corrosión de 1.0~\si{mm}.
+
+\input{assets/tab_geometria.tex}
+
+La Tabla~\ref{tab:componentes} resume los componentes del modelo. Los codos
+son de radio largo según ASME B16.9~\cite{asme_b169} (radio de
+228.6~\si{mm}). La válvula bridada de entrada (\num{638}~\si{N}) y los pares
+de bridas se modelan como elementos rígidos con el peso indicado:
+\num{226}~\si{N} en el anclaje de entrada (600--610) y en el extremo del
+cabezal (580--590), y \num{100}~\si{N} en cada una de las cuatro
+derivaciones NPS 3. Las tes de los nodos 520, 540, 550 y 570 se modelan como
+tes soldadas con los factores de intensificación que asigna el programa.
+
+\input{assets/tab_componentes.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Normativas y Estándares Aplicables}
+\label{ssec:normas}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Marco normativo aplicable al análisis de flexibilidad.}
+    \label{tab:normas}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NXXl@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Norma / Estándar} & \textbf{Alcance} & \textbf{Edición} \\
+        \midrule
+        & ASME B31.3~\cite{asme_b313_2022} & Código de tuberías de proceso: esfuerzos sostenidos, rango de esfuerzo por desplazamiento, prueba de fugas y admisibles & 2022 \\
+        & ASME B36.19M~\cite{asme_b3619} & Dimensiones de tubería de acero inoxidable & 2018 \\
+        & ASME B16.9~\cite{asme_b169} & Accesorios forjados para soldadura a tope & 2018 \\
+        & ASME B16.5~\cite{asme_b165} & Bridas y accesorios bridados & 2020 \\
+        & ASTM A312/A312M~\cite{astm_a312} & Tubería de acero inoxidable austenítico & 2022 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Casos de Carga}
+\label{ssec:casos}
+
+La Tabla~\ref{tab:casos} lista los nueve casos de carga del análisis. El caso 1
+(HYD) combina el peso con la tubería llena de agua de prueba ($WW$) y la
+presión de prueba ($HP$). El caso 2 (OPE) representa la operación con peso,
+temperatura $T_1$ y presión $P_1$; el caso 3 (OPE) contiene solo el peso. Los
+casos 4 (Alt-SUS) y 5 (SUS) combinan peso y presión de operación; el caso 5 es
+el sostenido con verificación de código. El caso 6 (OPE) aísla el efecto
+térmico como diferencia algebraica entre los casos 2 y 3, y el caso 7 (EXP)
+define el rango de expansión como diferencia entre los casos 2 y 5. Los
+casos 8 y 9 (OPE) son las envolventes de los casos 2 y 3: el caso 8 retiene,
+componente a componente, el máximo algebraico y el caso 9 el mínimo
+algebraico. Los casos con verificación de código son el 1, el 5 y el 7. El
+reporte de salida incluye los esfuerzos de estos tres casos, los
+desplazamientos de los casos 2 y 6 y las cargas en restricciones de los
+casos 1, 8 y 9.
+
+\input{assets/tab_casos.tex}

@@ -1,0 +1,99 @@
+% ===================== BASES DE DISENO =====================
+\section{Bases de Diseño}
+\label{sec:bases}
+
+Las bases de diseño de este informe son exclusivamente las definidas en el
+modelo de análisis de la línea y reportadas en el eco de datos de entrada del
+archivo de salida de CAESAR II. No se introducen condiciones adicionales a las
+del modelo.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Condiciones de Operación y Propiedades del Material}
+\label{ssec:condiciones}
+
+La Tabla~\ref{tab:condiciones} resume las condiciones de diseño y las
+propiedades asignadas a todos los elementos del modelo. El rango térmico entre
+la temperatura ambiente de instalación y la de operación es
+$\Delta T = 68.9$~\si{\celsius}. La presión de prueba hidrostática (9~\si{bar})
+equivale a 1.5 veces la presión de operación $P_1$. Los esfuerzos admisibles
+básicos $S_c$ y $S_h$ y el esfuerzo de fluencia $S_y$ corresponden a los
+asignados por CAESAR II al material A312 TP304L desde su base de datos de
+materiales para ASME B31.3-2022~\cite{asme_b313_2022,caesar2_v15_ug}. El
+modelo emplea además un módulo de elasticidad de \num{195129}~\si{MPa} a
+temperatura ambiente y de \num{189868}~\si{MPa} a $T_1$, un coeficiente de
+Poisson de 0.292 y una densidad del material de \num{8027.2}~\si{kg/m^3}. La
+línea no tiene aislamiento térmico modelado.
+
+\input{assets/tab_condiciones.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Geometría y Componentes}
+\label{ssec:geometria}
+
+La Tabla~\ref{tab:geometria} lista los diámetros y espesores de pared
+modelados. Los espesores coinciden con los de ASME B36.19M~\cite{asme_b3619}
+para las cédulas 10S (NPS 12: 4.572~\si{mm}; NPS 10: 4.191~\si{mm}; NPS 8:
+3.759~\si{mm}) y 40S (NPS 10: 9.271~\si{mm}; NPS 6: 7.112~\si{mm}; NPS 1/2:
+2.769~\si{mm}). El recorrido principal en NPS 12, el tramo inicial en NPS 10
+(nodos 10 a 40) y los ramales en NPS 8 son Sch 10S; el ramal ascendente en
+NPS 10 (nodos 390 a 460) y las derivaciones en NPS 6 y NPS 1/2 son Sch 40S. El
+espesor corroído empleado en el cálculo de los esfuerzos sostenidos descuenta
+el sobreespesor de corrosión de 1.0~\si{mm}.
+
+\input{assets/tab_geometria.tex}
+
+La Tabla~\ref{tab:componentes} resume los componentes del modelo. Los codos de
+90\textdegree{} tienen radio de 1.5 diámetros nominales (381.0~\si{mm} en
+NPS 10 y 457.2~\si{mm} en NPS 12), conforme a los codos de radio largo de ASME
+B16.9~\cite{asme_b169}; los codos de 45\textdegree{} de los nodos 200, 430 y
+440 se definen con radios de 459.9 y 383.3~\si{mm}. Las válvulas y las bridas
+se modelan como elementos rígidos con el peso indicado; el elemento rígido sin
+tipo del extremo de la derivación en NPS 1/2 (nodos 510--520) tiene peso nulo
+asignado en el modelo. Las uniones de los nodos 260, 270 y 360 se modelan como
+tes soldadas. En el nodo 470 confluyen cuatro elementos (360--470, 470--480 y
+las derivaciones 470--500 y 470--530) y el modelo asigna dos definiciones de
+te en el mismo nodo: te soldada en el elemento 360--470 y ramal sin refuerzo
+en el elemento 470--480; el reporte de salida aplica en ese nodo un factor de
+intensificación de 1.000 en los cuatro elementos (sección~\ref{ssec:obs-modelo}).
+
+\input{assets/tab_componentes.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Normativas y Estándares Aplicables}
+\label{ssec:normas}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Marco normativo aplicable al análisis de flexibilidad.}
+    \label{tab:normas}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NXXl@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Norma / Estándar} & \textbf{Alcance} & \textbf{Edición} \\
+        \midrule
+        & ASME B31.3~\cite{asme_b313_2022} & Código de tuberías de proceso: esfuerzos sostenidos, rango de esfuerzo por desplazamiento, prueba de fugas y admisibles & 2022 \\
+        & ASME B36.19M~\cite{asme_b3619} & Dimensiones de tubería de acero inoxidable & 2018 \\
+        & ASME B16.9~\cite{asme_b169} & Accesorios forjados para soldadura a tope & 2018 \\
+        & ASME B16.5~\cite{asme_b165} & Bridas y accesorios bridados & 2020 \\
+        & ASTM A312/A312M~\cite{astm_a312} & Tubería de acero inoxidable austenítico & 2022 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Casos de Carga}
+\label{ssec:casos}
+
+La Tabla~\ref{tab:casos} lista los nueve casos de carga del análisis. El caso 1
+(HYD) combina el peso con la tubería llena de agua de prueba ($WW$) y la
+presión de prueba ($HP$). El caso 2 (OPE) representa la operación con peso,
+temperatura $T_1$ y presión $P_1$; el caso 3 (OPE) contiene solo el peso. Los
+casos 4 (Alt-SUS) y 5 (SUS) combinan peso y presión de operación; el caso 5 es
+el sostenido con verificación de código. El caso 6 (OPE) aísla el efecto
+térmico como diferencia algebraica entre los casos 2 y 3, y el caso 7 (EXP)
+define el rango de expansión como diferencia entre los casos 2 y 5. Los
+casos 8 y 9 (OPE) son las envolventes de los casos 2 y 3: el caso 8 retiene,
+componente a componente, el máximo algebraico y el caso 9 el mínimo
+algebraico. Los casos con verificación de código son el 1, el 5 y el 7.
+
+\input{assets/tab_casos.tex}

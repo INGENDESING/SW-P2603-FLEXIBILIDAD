@@ -1,0 +1,72 @@
+% ===================== NOMENCLATURA =====================
+% Seccion comun a todos los informes del paquete (ASME B31.3, CAESAR II v15).
+\section*{Nomenclatura y Abreviaturas}
+\addcontentsline{toc}{section}{Nomenclatura y Abreviaturas}
+
+\subsection*{Símbolos}
+
+\noindent\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+	\toprule
+	\textbf{Símbolo} & \textbf{Descripción} \\
+	\midrule
+	$S_L$ & Esfuerzo longitudinal por cargas sostenidas (\si{MPa}) \\
+	$S_E$ & Rango de esfuerzo calculado por desplazamiento (expansión térmica) (\si{MPa}) \\
+	$S_A$ & Rango de esfuerzo admisible por desplazamiento (\si{MPa}) \\
+	$S_{LP}$ & Esfuerzo longitudinal debido a la presión (columna SLP del reporte) (\si{MPa}) \\
+	$S_a$ & Esfuerzo axial por fuerza axial distinta de la presión (columna F/A) (\si{MPa}) \\
+	$S_b$ & Esfuerzo de flexión resultante, intensificado (\si{MPa}) \\
+	$S_t$ & Esfuerzo de torsión, intensificado (\si{MPa}) \\
+	$S_c$ & Esfuerzo admisible básico del material a la temperatura mínima del ciclo (\si{MPa}) \\
+	$S_h$ & Esfuerzo admisible básico del material a la temperatura máxima del ciclo (\si{MPa}) \\
+	$S_y$ & Esfuerzo de fluencia del material (\si{MPa}) \\
+	$i_i$, $i_o$, $i_t$, $i_a$ & Factores de intensificación de esfuerzo en el plano, fuera del plano, a torsión y axial (adimensionales) \\
+	$M_i$, $M_o$, $M_t$ & Momentos flector en el plano, flector fuera del plano y torsor (\si{N.m}) \\
+	$F_a$ & Fuerza axial (\si{N}) \\
+	$A_p$ & Área de la sección transversal de la tubería (\si{mm^2}) \\
+	$Z$ & Módulo resistente de la sección (\si{mm^3}) \\
+	$D_o$, $d$ & Diámetro exterior e interior de la tubería (\si{mm}) \\
+	$f$ & Factor de reducción del rango de esfuerzo por número de ciclos (adimensional) \\
+	$\alpha$ & Coeficiente de expansión térmica lineal (\si{1/\celsius}) \\
+	$E$ & Módulo de elasticidad del material (\si{MPa}) \\
+	$\Delta T$ & Diferencia entre la temperatura de operación y la de instalación (\si{\celsius}) \\
+	$W$, $WW$ & Carga de peso en operación y peso con la tubería llena de agua de prueba (\si{N}) \\
+	$T_1$ & Temperatura de operación definida en el modelo (\si{\celsius}) \\
+	$P_1$ & Presión de operación definida en el modelo (\si{bar}) \\
+	$P_{hid}$, $HP$ & Presión de prueba hidrostática (\si{bar}) \\
+	$DX$, $DY$, $DZ$ & Desplazamientos lineales del nodo (\si{mm}) \\
+	$RX$, $RY$, $RZ$ & Rotaciones del nodo (grados) \\
+	$F_X$, $F_Y$, $F_Z$ & Fuerzas sobre la restricción (\si{N}) \\
+	$M_X$, $M_Y$, $M_Z$ & Momentos sobre la restricción (\si{N.m}) \\
+	$\mu$ & Coeficiente de fricción en la restricción (adimensional) \\
+	$L_n$ & Resultado del caso de carga $n$ en una combinación algebraica \\
+	\bottomrule
+\end{tabularx}
+
+\vspace{1cm}
+
+\subsection*{Abreviaturas}
+
+\noindent\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+	\toprule
+	\textbf{Abreviatura} & \textbf{Significado} \\
+	\midrule
+	ASME & American Society of Mechanical Engineers \\
+	B31.3 & Código ASME para tuberías de proceso (\textit{Process Piping}) \\
+	CAESAR II & Software de análisis de esfuerzos en tuberías (Hexagon) \\
+	HYD & Caso de carga de prueba hidrostática (\textit{Hydrotest}) \\
+	OPE & Caso de carga de operación (\textit{Operating}) \\
+	SUS & Caso de carga sostenida (\textit{Sustained}) \\
+	Alt-SUS & Caso sostenido alterno, evaluado con la configuración de restricciones del estado de operación \\
+	EXP & Caso de rango de expansión térmica (\textit{Expansion}) \\
+	ANC & Anclaje (restricción de los seis grados de libertad) \\
+	GUI & Guía lateral \\
+	w/gap & Restricción con holgura (\textit{with gap}) \\
+	SIF & Factor de intensificación de esfuerzo (\textit{Stress Intensification Factor}) \\
+	PCF & Archivo de intercambio de componentes de tubería (\textit{Piping Component File}) \\
+	NPS & Diámetro nominal de tubería (\textit{Nominal Pipe Size}, pulgadas) \\
+	Sch & Cédula de espesor de tubería (\textit{Schedule}) \\
+	TP304L & Grado de acero inoxidable austenítico de bajo carbono (ASTM A312) \\
+	\bottomrule
+\end{tabularx}
+
+\newpage

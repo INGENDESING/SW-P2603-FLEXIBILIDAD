@@ -1,0 +1,119 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 570}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+29.7~\% en el nodo 570 (\num{34.2}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 70.3~\% respecto al admisible $S_h$. El nodo 570 es
+el extremo NPS 16 del reductor NPS 12$\times$16 de los nodos 560--570, situado
+sobre el apoyo vertical más cargado del sistema y a continuación de la válvula
+bridada de \num{1503}~\si{N} de los nodos 540--550. En ese punto el esfuerzo
+de código está dominado por la flexión (\num{22.97}~\si{MPa}), con un índice
+de 1.637; la componente longitudinal de presión es de 10.95~\si{MPa} y la
+torsión, de 1.49~\si{MPa}. Su combinación reproduce el esfuerzo de código del
+reporte: $\sqrt{(10.95 + 0.15 + 22.97)^2 + (2 \times 1.49)^2} = 34.20$~\si{MPa}.
+Del lado del tramo recto en NPS 16 (elemento 570--260), sin intensificación,
+la flexión es de 14.26~\si{MPa}; el cociente entre ambos valores (1.61) es
+próximo al índice del reductor, lo que indica que el momento es prácticamente
+el mismo a ambos lados del nodo. Se trata de un esfuerzo primario de peso: el
+apoyo del nodo 570 recibe \num{29141}~\si{N} en el caso SUS y el trazado en
+NPS 16 flexiona sobre él.
+
+La distribución del caso sostenido es uniforme: además del nodo 570, otros
+siete puntos se sitúan entre 25~\% y 29~\%, entre ellos los nodos 110 y 120
+del tramo largo del cabezal en NPS 18, cuyo vano entre los apoyos de los nodos
+110 y 140 supera los 9~\si{m}, y los ramales sin refuerzo de los nodos 190,
+300 y 440.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Rango de Expansión}
+\label{ssec:comparacion}
+
+El caso 7 (EXP) alcanza 22.3~\% en el nodo 300 (\num{57.3}~\si{MPa} frente a
+\num{256.5}~\si{MPa}), ramal sin refuerzo en NPS 12 de la derivación del nodo
+175, seguido del ramal sin refuerzo del nodo 190 (19.1~\%) y del primer codo
+del cabezal, junto al anclaje (nodos 20, 19 y 18, entre 14.8~\% y 17.1~\%)
+(Tabla~\ref{tab:top5-exp}). En el nodo 300 el rango está dominado por la
+flexión (\num{54.07}~\si{MPa}), con factores de intensificación de 4.349 en
+el plano y 3.672 fuera del plano; en el nodo 190 destaca la torsión
+(18.69~\si{MPa}, con factor a torsión de 6.198), asociada a la
+compatibilidad de desplazamientos de los dos trazados que parten de ese
+ramal y se cierran en anillo en la estación. El codo del nodo 20 recibe directamente la dilatación
+del cabezal contra el anclaje del nodo 10.
+
+En el nodo 300 los índices aplicados en el caso SUS (2.098 en el plano y
+1.928 fuera del plano) son inferiores a los factores de intensificación del
+caso EXP, conforme a la distinción entre índices de esfuerzo sostenido y
+factores de intensificación de la edición 2024~\cite{becht_b313_2024}. El
+admisible del caso EXP varía de nodo a nodo porque el modelo aplica la forma
+liberal de $S_A$ (Ecuación~\ref{eq:sa_lib}).
+
+\input{assets/tab_top5_exp.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+El desplazamiento máximo, \num{16.929}~\si{mm} en $-X$ en el nodo 119, es la
+dilatación libre del tramo recto de 19.0~\si{m} del cabezal, que no tiene
+guías laterales; el movimiento se desarrolla sobre los apoyos de los nodos
+110 y 140, que deben tener superficie de deslizamiento suficiente, y debe ser
+compatible con las holguras respecto a estructuras y líneas vecinas.
+
+En operación se redistribuye la carga vertical: los apoyos de los nodos 160,
+310 y 590 liberan en conjunto unos \num{17.7}~\si{kN} respecto al caso SUS,
+por la deformación térmica del descenso y de la estación (el codo segmentado
+del nodo 170 se eleva \num{3.0}~\si{mm}), y el
+apoyo del nodo 570 aumenta su carga en \num{16.7}~\si{kN}, hasta
+\num{45823}~\si{N}. El anclaje del nodo 10 pasa de cargas moderadas en el
+caso SUS ($M_X = \num{-2350}$~\si{N.m}; $M_Y = \num{218}$~\si{N.m}) a
+$M_Y = \num{-19916}$~\si{N.m}, $M_Z = \num{-9820}$~\si{N.m} y
+$F_X = \num{9629}$~\si{N} en operación, lo que indica que sus cargas de
+operación son de origen térmico: el anclaje es el único punto fijo y recibe
+la reacción de la dilatación de todo el cabezal. Como la solución depende del
+estado de contacto y de la fricción de los apoyos, las condiciones reales de
+montaje influyen directamente en la distribución de estas cargas.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Observaciones sobre el Modelo}
+\label{ssec:obs-modelo}
+
+En el nodo 260 el trazado en NPS 12 de los nodos 210 a 250 se une al trazado
+en NPS 16 de los nodos 570 a 600, y en el nodo 175 nace la derivación en
+NPS 18 hacia el nodo 270; en ambos nodos concurren tres elementos, pero el
+modelo no define una te: el nodo 260 no tiene componente asignado (factor
+1.000) y el nodo 175 tiene una soldadura circunferencial a tope (factor
+1.152). En el nodo 175 la relación de utilización es baja (17.3~\% en SUS y
+4.3~\% en EXP). En el nodo 260, en cambio, el lado en NPS 12 alcanza 25.8~\%
+en el caso SUS sin intensificación, con una flexión de \num{23.48}~\si{MPa}
+de \num{29.66}~\si{MPa}. Como orden de magnitud, si a esa flexión se
+aplicara el índice sostenido de los ramales sin refuerzo en NPS 12 del modelo
+(2.098, nodo 300), el esfuerzo sostenido sería de unos 55~\si{MPa} (48~\%
+del admisible) y el nodo 260 pasaría a gobernar la línea; con el factor de
+intensificación del caso EXP del mismo componente (4.349), el rango en el
+nodo 260 sería del orden de 35~\% de su admisible. Ambos valores son
+inferiores al 100~\%, pero el índice real depende de la geometría de la
+conexión (relación de diámetros y tipo de accesorio), por lo que la unión
+debe definirse en el modelo y el análisis debe repetirse.
+
+El modelo define también el caso 1 (HYD) WW+HP, cuyos resultados no figuran
+en el reporte de salida emitido. La verificación de la prueba hidrostática
+queda, por tanto, pendiente.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 220 cumple ASME B31.3-2024 en los dos casos verificados, con
+márgenes amplios. El diseño está gobernado por el esfuerzo sostenido en el
+nodo 570 (29.7~\%), sobre el apoyo más cargado del sistema; el rango de
+expansión alcanza 22.3~\% en el ramal sin refuerzo del nodo 300. Los puntos
+que requieren atención son la definición de las uniones de los nodos 175 y
+260, que puede modificar el nodo gobernante; la verificación pendiente de la
+prueba hidrostática; el desplazamiento lateral de 16.9~\si{mm} del cabezal
+sin guías; la carga de operación del apoyo del nodo 570; los momentos de
+operación del anclaje del nodo 10; y la condición real de los cuatro extremos
+libres.

@@ -1,0 +1,37 @@
+% ===================== CONCLUSIONES =====================
+\section{Conclusiones}
+\label{sec:conclusiones}
+
+\begin{enumerate}
+    \item La línea TAG 120 (PMTUB6-120-6) cumple los criterios de esfuerzo de
+    ASME B31.3-2022 en los tres casos con verificación de código: 1 (HYD)
+    WW+HP, 5 (SUS) W+P1 y 7 (EXP) L7=L2-L5. Ningún nodo con admisible supera
+    el valor correspondiente.
+
+    \item El caso gobernante es el 7 (EXP) L7=L2-L5, con un rango de esfuerzo
+    de \num{111.8}~\si{MPa} frente a un admisible de \num{275.9}~\si{MPa} en
+    el nodo 520, lo que corresponde a una relación de utilización de 40.5~\%
+    y a un margen de 59.5~\%.
+
+    \item El rango de esfuerzo del nodo 520 combina flexión y torsión en el
+    lado de la derivación NPS 3 anclada en el nodo 630, único elemento del
+    cabezal que se opone a los momentos que el recorrido principal le
+    transmite; su valor depende de la condición de frontera de las otras tres
+    derivaciones, modeladas como extremos libres.
+
+    \item El caso sostenido alcanza 37.5~\% y la prueba hidrostática 20.2~\%,
+    ambos en el nodo 448, junto al vano de 7.38~\si{m} entre los apoyos de los
+    nodos 430 y 440; ninguno de los dos condiciona el diseño.
+
+    \item El desplazamiento máximo en operación es de \num{16.661}~\si{mm} en
+    dirección $-Z$ en el nodo 489, de origen térmico; las cargas en
+    restricciones son moderadas, con un máximo vertical de \num{-2697}~\si{N}
+    en el apoyo del nodo 260 y momentos en los anclajes de hasta
+    \num{908}~\si{N.m}.
+
+    \item El tramo inicial del modelo (ramal NPS 1/2 y válvula de entrada)
+    tiene asignado un material genérico de acero al carbono sin admisibles,
+    por lo que el ramal NPS 1/2 no tiene verificación de código; el extremo
+    menor de la reducción 20--600 adopta el espesor de la cédula 40S. Ninguna
+    de las dos condiciones modifica el veredicto del resto de la línea.
+\end{enumerate}

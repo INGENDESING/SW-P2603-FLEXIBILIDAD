@@ -1,0 +1,522 @@
+{
+  "id": "TAG-120",
+  "carpeta": "TAG 120",
+  "out": "22 ANALISIS FLEXIBILIDAD IN GENIERO DAVID GOMEZ\\TAG 120\\TAG 120\\PMTUB6-120-6.OUT",
+  "job": "PMTUB6-120-6",
+  "version_caesar": "v.15 Ver.15.00.00.0405",
+  "fecha_corrida": "OCT 27, 2026",
+  "codigo": "B31.3-2022 (January 31, 2023)",
+  "casos": [
+    {
+      "n": 1,
+      "tipo": "HYD",
+      "comb": "WW+HP"
+    },
+    {
+      "n": 2,
+      "tipo": "OPE",
+      "comb": "W+T1+P1"
+    },
+    {
+      "n": 3,
+      "tipo": "OPE",
+      "comb": "W"
+    },
+    {
+      "n": 4,
+      "tipo": "Alt-SUS",
+      "comb": "W+P1"
+    },
+    {
+      "n": 5,
+      "tipo": "SUS",
+      "comb": "W+P1"
+    },
+    {
+      "n": 6,
+      "tipo": "OPE",
+      "comb": "L6=L2-L3"
+    },
+    {
+      "n": 7,
+      "tipo": "EXP",
+      "comb": "L7=L2-L5"
+    },
+    {
+      "n": 8,
+      "tipo": "OPE",
+      "comb": "L8=L2,L3"
+    },
+    {
+      "n": 9,
+      "tipo": "OPE",
+      "comb": "L9=L2,L3"
+    }
+  ],
+  "evaluados": [
+    {
+      "n": 1,
+      "tipo": "HYD",
+      "comb": "WW+HP",
+      "passed": true,
+      "ratio": 20.2,
+      "node": 448,
+      "code": 34.7,
+      "allow": 172.4,
+      "n_sin_admisible": 2,
+      "n_filas": 224
+    },
+    {
+      "n": 5,
+      "tipo": "SUS",
+      "comb": "W+P1",
+      "passed": true,
+      "ratio": 37.5,
+      "node": 448,
+      "code": 43.2,
+      "allow": 115.1,
+      "n_sin_admisible": 2,
+      "n_filas": 224
+    },
+    {
+      "n": 7,
+      "tipo": "EXP",
+      "comb": "L7=L2-L5",
+      "passed": true,
+      "ratio": 40.5,
+      "node": 520,
+      "code": 111.8,
+      "allow": 275.9,
+      "n_sin_admisible": 2,
+      "n_filas": 224
+    }
+  ],
+  "gobernante": {
+    "n": 7,
+    "tipo": "EXP",
+    "comb": "L7=L2-L5",
+    "ratio": 40.5,
+    "node": 520,
+    "code": 111.8,
+    "allow": 275.9
+  },
+  "passed_global": true,
+  "casos_desplazamiento": [
+    2,
+    6
+  ],
+  "caso_fig_desplazamiento": 2,
+  "casos_restricciones": [
+    1,
+    8,
+    9
+  ],
+  "desplazamiento_max_abs_mm": {
+    "2": 16.661,
+    "6": 16.655
+  },
+  "carga_max_restriccion": {
+    "1": {
+      "node": 430,
+      "fx": 0.0,
+      "fy": -2499.0,
+      "fz": -2.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    },
+    "8": {
+      "node": 430,
+      "fx": 225.0,
+      "fy": -2453.0,
+      "fz": -2.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    },
+    "9": {
+      "node": 260,
+      "fx": 71.0,
+      "fy": -2697.0,
+      "fz": -500.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    }
+  },
+  "input": {
+    "longitud_m": 84.58,
+    "n_elementos": 68,
+    "dimensiones": [
+      {
+        "od_mm": 168.275,
+        "pared_mm": 7.112,
+        "nps": "6",
+        "n_bloques": 1
+      },
+      {
+        "od_mm": 168.275,
+        "pared_mm": 3.404,
+        "nps": "6",
+        "n_bloques": 2
+      },
+      {
+        "od_mm": 114.3,
+        "pared_mm": 6.02,
+        "nps": "4",
+        "n_bloques": 1
+      },
+      {
+        "od_mm": 88.9,
+        "pared_mm": 3.048,
+        "nps": "3",
+        "n_bloques": 2
+      },
+      {
+        "od_mm": 21.336,
+        "pared_mm": 2.769,
+        "nps": "1/2",
+        "n_bloques": 1
+      }
+    ],
+    "T1_C": [
+      90.0
+    ],
+    "P1_bar": [
+      6.0
+    ],
+    "PHyd_bar": [
+      9.0
+    ],
+    "materiales": [
+      "(1) LOW CARBON STEEL",
+      "(157) A312 TP304L"
+    ],
+    "densidad_fluido_kgm3": [
+      969.0
+    ],
+    "corrosion_mm": [
+      1.0
+    ],
+    "Sc_MPa": 115.0,
+    "Sh_MPa": 115.0,
+    "Sy_MPa": 172.0,
+    "T_ambiente_C": 21.1142,
+    "codos": 24,
+    "reductores": 1,
+    "rigidos": [
+      {
+        "peso_N": 638.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 226.0,
+        "tipo": "Flange Pair"
+      },
+      {
+        "peso_N": 226.0,
+        "tipo": "Flange Pair"
+      },
+      {
+        "peso_N": 100.0,
+        "tipo": "Flange Pair"
+      },
+      {
+        "peso_N": 100.0,
+        "tipo": "Flange Pair"
+      },
+      {
+        "peso_N": 100.0,
+        "tipo": "Flange Pair"
+      },
+      {
+        "peso_N": 100.0,
+        "tipo": "Flange Pair"
+      }
+    ],
+    "sif_tees": [
+      {
+        "node": 520,
+        "tipo": "Welding Tee"
+      },
+      {
+        "node": 540,
+        "tipo": "Welding Tee"
+      },
+      {
+        "node": 550,
+        "tipo": "Welding Tee"
+      },
+      {
+        "node": 570,
+        "tipo": "Welding Tee"
+      }
+    ],
+    "restricciones_input": [
+      {
+        "node": 40,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 40,
+        "tipo": "Z",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 60,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 80,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 80,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 110,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 120,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 120,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 150,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 180,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 180,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 190,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 230,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 250,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 250,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 260,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 290,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 290,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 300,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 300,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 320,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 350,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 350,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 360,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 370,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 380,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 390,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 390,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 420,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 420,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 430,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 440,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 440,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 470,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 480,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 480,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 530,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 560,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 590,
+        "tipo": "X",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 590,
+        "tipo": "Z",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 610,
+        "tipo": "ANC",
+        "gap_mm": null,
+        "mu": null
+      },
+      {
+        "node": 630,
+        "tipo": "ANC",
+        "gap_mm": null,
+        "mu": null
+      }
+    ]
+  },
+  "imagenes": [
+    "img_1.png",
+    "img_2.png",
+    "img_3.png",
+    "img_4.png",
+    "img_5.png",
+    "img_6.png",
+    "img_7.png"
+  ]
+}

@@ -1,0 +1,120 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 40}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+29.7~\% en el nodo 40 (\num{34.2}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 70.3~\% respecto al admisible $S_h$. El nodo 40 es el
+extremo NPS 10 del reductor NPS 14$\times$10 de los nodos 30 a 40, a unos
+0.84~\si{m} de la brida anclada del nodo 200. Entre el anclaje y el primer
+apoyo (nodo 70) el recorrido en NPS 10 tiene unos 7~\si{m} de desarrollo,
+con el codo del nodo 50, la subida de 1.06~\si{m} y el tramo horizontal de
+4.86~\si{m} hasta el nodo 70, de modo que trabaja como un vano empotrado en el
+anclaje y el momento por peso es máximo en la zona del reductor. El esfuerzo
+de flexión (\num{21.85}~\si{MPa}) aporta el 64~\% del esfuerzo de código,
+amplificado por el SIF del reductor (1.285); el resto corresponde a la
+presión ($S_{LP} = 12.39$~\si{MPa}).
+
+La consistencia del espesor modelado se comprueba a ambos lados del nodo 40:
+el esfuerzo de flexión sin intensificar del lado del reductor es
+$21.85/1.285 = 17.00$~\si{MPa} y el del lado de la tubería NPS 10 (elemento 40--48)
+es de 17.01~\si{MPa}, de modo que ambas secciones tienen el mismo módulo
+resistente y el pico no se debe a una diferencia de cédula. Con la
+Ecuación~\ref{eq:z},
+\begin{equation}
+    Z = \frac{\pi \left( D_o^4 - d^4 \right)}{32\, D_o},
+    \qquad d = D_o - 2\,(t_n - c),
+    \label{eq:z}
+\end{equation}
+donde $D_o = 273.05$~\si{mm} es el diámetro exterior, $t_n = 4.191$~\si{mm} el
+espesor nominal (Sch 10S), $c = 1.0$~\si{mm} el sobreespesor de corrosión y $d$
+el diámetro interior corroído, resulta $Z \approx \num{1.80e5}$~\si{mm^3}, y el
+esfuerzo de 17.00~\si{MPa} corresponde a un momento flector del orden de
+3.1~\si{kN.m}, coherente con el peso del vano de unos 7~\si{m} de tubería
+NPS 10 llena. El esfuerzo es, por tanto, primario por peso, de magnitud
+moderada, y no está influido por la expansión térmica.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 40 (18.0~\% en el reporte;
+la Tabla~\ref{tab:top5-hyd} muestra el valor nodal de 18.05~\% redondeado a
+18.1~\%), con un esfuerzo de código de \num{31.1}~\si{MPa}. Su menor relación
+de utilización no proviene de un esfuerzo menor, sino de un admisible mayor
+(\num{172.4}~\si{MPa}, igual al esfuerzo de fluencia del material asignado en
+el modelo) frente al admisible sostenido de \num{115.1}~\si{MPa}. La prueba
+hidrostática, por tanto, no condiciona el diseño.
+
+El caso 7 (EXP) alcanza 9.8~\% en el codo del nodo 130 (\num{26.4}~\si{MPa}
+frente a \num{271.1}~\si{MPa}), seguido de los nodos 129, 60, 118 y 128
+(Tabla~\ref{tab:top5-exp}). El codo del nodo 130 une el giro final del
+recorrido elevado con el bajante y, como el del nodo 120, absorbe por flexión
+la dilatación del tramo de 14.2~\si{m} en dirección $Z$; el codo del nodo 60
+cumple la misma función en el extremo del anclaje. El admisible del caso EXP
+varía de nodo a nodo porque el modelo aplica la forma liberal de $S_A$
+(Ecuación~\ref{eq:sa_lib}). Este bajo nivel del rango de expansión es válido
+para las condiciones de frontera modeladas, con el pie del bajante libre: si
+la brida del nodo 290 estuviera unida a la boquilla de un equipo, el giro y
+los desplazamientos que el modelo le permite (\num{3.665}~\si{mm} en $-Z$ y
+\num{1.103}~\si{mm} en $-Y$) quedarían restringidos y el rango de esfuerzo en
+el bajante y las cargas en la boquilla serían mayores que los aquí reportados.
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+La Tabla~\ref{tab:top5-hyd} confirma que los nodos de mayor relación en el
+caso HYD (40, 115, 48, 120 y 109) son los mismos del caso SUS, como
+corresponde a dos casos de peso y presión que difieren en la presión
+aplicada, en el contenido de agua y en el admisible.
+
+Las dos temperaturas del modelo (85~\si{\celsius} y 90~\si{\celsius}) no
+tienen efecto práctico sobre el veredicto: la diferencia de 5~\si{\celsius}
+representa menos del 8~\% del rango térmico y el caso EXP tiene un margen
+superior al 90~\%. No obstante, la asignación de 90~\si{\celsius} solo al
+tramo intermedio entre los nodos 115 y 180, con el resto de la línea a
+85~\si{\celsius}, debe confirmarse contra la temperatura de diseño de la línea
+(sección~\ref{sec:recomendaciones}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+El anclaje del nodo 200 es el único punto fijo del modelo y recibe tanto el
+peso del vano en voladizo hasta el apoyo del nodo 70 como el empuje de la
+dilatación del recorrido elevado. El momento $M_Z$ es similar en la prueba
+hidrostática (\num{-6249}~\si{N.m}) y en operación (\num{-6734}~\si{N.m},
+caso 9), lo que indica que es de origen gravitacional; en cambio, $M_Y$
+(\num{682}~\si{N.m} en HYD frente a \num{5817}~\si{N.m} en el caso 8) y $F_Z$
+(\num{-475}~\si{N} frente a \num{-3427}~\si{N} en el caso 9) crecen en
+operación y son de origen térmico, asociados a la dilatación del tramo en
+dirección $Z$. Estas cargas deben compararse con los admisibles de la
+boquilla del equipo al que se une la brida del nodo 200, dato que no forma
+parte del modelo.
+
+El apoyo del nodo 230 recibe la mayor fuerza vertical del sistema
+(\num{-10387}~\si{N}, caso 9), porque soporta el bajante con sus tres
+válvulas (\num{4965}~\si{N} de válvulas y \num{643}~\si{N} de bridas, además
+de la tubería y el fluido) por encima de un extremo libre. La fricción de ese
+apoyo retiene el movimiento horizontal del bajante en el nodo 230, alrededor
+del cual gira, y la guía del nodo 115 cierra su holgura en operación. Como la
+solución depende del estado de contacto de estas restricciones, las holguras y
+condiciones reales de apoyo influyen en la distribución de cargas.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 209 cumple ASME B31.3-2022 en los tres casos verificados con
+margen amplio: el esfuerzo sostenido gobierna con 29.7~\% en el reductor del
+nodo 40, la prueba hidrostática alcanza 18.0~\% y el rango de expansión
+9.8~\%. La principal limitación del resultado es la condición de frontera: la
+línea tiene un solo anclaje (nodo 200) y la brida NPS 6 del pie del bajante
+(nodo 290), junto a la cual el modelo de diseño muestra un equipo, se modela
+libre. Los puntos que requieren atención son la condición real de esa brida,
+las cargas sobre la conexión del nodo 200, la carga del apoyo del nodo 230 y
+la confirmación de la temperatura de diseño por tramo.

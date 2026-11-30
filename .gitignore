@@ -34,3 +34,7 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+
+# Paquete D. Gómez: material interno de QA (repo público) y compilación
+informes D.Gomez/_*
+informes D.Gomez/*/build/

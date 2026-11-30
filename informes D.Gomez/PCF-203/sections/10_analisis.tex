@@ -1,0 +1,128 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 428}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+51.5~\% en el nodo 428 (\num{59.3}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 48.5~\% respecto al admisible $S_h$. El nodo 428 es
+el extremo inicial del codo de 90\textdegree{} NPS 10 Sch 10S del nodo 430,
+a 0.54~\si{m} del apoyo del nodo 420, en la cabeza del tramo descendente que
+llega hasta el nodo 520. Ese tramo contiene tres válvulas bridadas
+(\num{1610}~\si{N} en los nodos 440 a 450 y \num{1067}~\si{N} en los nodos
+470 a 480 y 510 a 520), un desvío horizontal de 1.17~\si{m} entre los nodos
+460 y 490 y un único apoyo, el del nodo 500, con holgura vertical de
+3.0~\si{mm}; su extremo, el nodo 520, es libre. Del lado del tramo recto
+(elemento 420--428) el esfuerzo de flexión sin intensificar es de
+11.54~\si{MPa}; del lado del codo, el mismo momento multiplicado por el SIF
+en el plano (4.063) da $11.54 \times 4.063 = 46.89$~\si{MPa}, igual, salvo el
+redondeo, al valor del reporte (\num{46.87}~\si{MPa}). Se trata de un
+esfuerzo primario producido por el peso de las válvulas y del tramo
+descendente, que el codo transmite al apoyo del nodo 420.
+
+El esfuerzo longitudinal de presión del reporte es consistente con el
+espesor corroído de la tubería NPS 10 Sch 10S. Con
+$D_o = 273.05$~\si{mm}, $t_n = 4.191$~\si{mm}, $c = 1.0$~\si{mm} y
+$P_1 = 0.6$~\si{MPa}:
+\begin{equation}
+    S_{LP} = \frac{P_1\, d^2}{D_o^2 - d^2},
+    \qquad d = D_o - 2\,(t_n - c),
+    \label{eq:slp}
+\end{equation}
+donde $d = 266.668$~\si{mm} es el diámetro interior corroído, se obtiene
+$S_{LP} = 12.39$~\si{MPa}, el mismo valor del reporte.
+
+El resultado del nodo 428 depende de la condición del extremo del nodo 520.
+En el modelo, el tramo descendente termina libre y la válvula de los nodos
+510 a 520 queda en voladizo, mientras que el extremo del ramal NPS 10 del
+conjunto NPS 24 (nodo 770) se encuentra a unos 54~\si{mm}. Si ambos extremos
+son continuos en campo, una parte del peso del tramo descendente se
+transmitiría al conjunto NPS 24, lo que modificaría el esfuerzo sostenido del
+nodo 428, y la dilatación del recorrido NPS 10 se transmitiría al conjunto,
+lo que añadiría rango de expansión en la unión y cargas térmicas sobre el
+apoyo del nodo 590 y el anclaje del nodo 650, efectos que el modelo actual no
+representa (sección~\ref{sec:recomendaciones}).
+
+Los otros dos nodos que superan 40~\% en el caso SUS son también codos NPS 10
+contiguos a apoyos y a cambios de nivel: el nodo 278 (45.4~\%), en el codo
+del nodo 276, junto al apoyo y guía del nodo 275 y al pie de la subida de
+3.1~\si{m} hacia el tramo elevado, y el nodo 347 (40.8~\%), en el codo de
+cabeza de la bajada de 5.7~\si{m}, después del apoyo del nodo 345.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 428 (29.1~\%), con un
+esfuerzo de código de \num{50.1}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su
+menor relación de utilización no proviene de un esfuerzo menor en términos
+relativos, sino de un admisible mayor (\num{172.4}~\si{MPa}, igual al
+esfuerzo de fluencia del material asignado en el modelo) frente al admisible
+sostenido de \num{115.1}~\si{MPa}. La prueba hidrostática, por tanto, no
+condiciona el diseño.
+
+El caso 7 (EXP) alcanza 16.9~\% en el nodo 198 (\num{46.1}~\si{MPa} frente a
+\num{273.4}~\si{MPa}), en el codo del nodo 200, seguido del nodo 199 del
+mismo codo y de los codos de los nodos 220 y 158
+(Tabla~\ref{tab:top5-exp}). El codo del nodo 200 recibe la dilatación del
+tramo recto de 9.3~\si{m} entre los nodos 180 y 200, y la guía del nodo 190
+cierra su holgura en ese tramo. Los desvíos del recorrido NPS 10 aportan
+flexibilidad suficiente para que el rango de expansión sea bajo en toda la
+línea modelada. El admisible del caso EXP varía de nodo a nodo porque el
+modelo aplica la forma liberal de $S_A$ (Ecuación~\ref{eq:sa_lib}). El nodo
+428, gobernante en el caso SUS, no figura entre los cinco de mayor relación
+del caso EXP, lo que confirma que su criticidad es de origen sostenido.
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+La Tabla~\ref{tab:top5-hyd} confirma que los nodos de mayor relación en el
+caso HYD (428, 278, 347, 348 y 345) son los mismos del caso SUS, como
+corresponde a dos casos de peso y presión que difieren en la presión
+aplicada, en el contenido de agua y en el admisible.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+Los desplazamientos de operación no superan \num{5.719}~\si{mm}, salvo el
+movimiento térmico del extremo libre del nodo 520 (\num{-7.369}~\si{mm} en el
+caso 6), que en campo, si el extremo está unido al conjunto NPS 24, quedaría
+restringido y generaría cargas no evaluadas en este análisis. Los apoyos con
+holgura vertical de los nodos 260 y 500 solo cargan después de que la tubería
+desciende 3.0~\si{mm}, lo que explica el desplazamiento vertical de
+\num{-5.441}~\si{mm} del codo del nodo 240 en operación; estas holguras deben
+respetarse en el montaje porque condicionan la distribución de las cargas de
+peso.
+
+El anclaje del nodo 10 recibe en operación momentos de origen térmico
+($M_X = \num{5793}$~\si{N.m} en el caso 8, frente a \num{429}~\si{N.m} en el
+caso 1), generados por la dilatación del arranque, con su ramal NPS 14 y su
+guía del nodo 90, que cierra la holgura en operación. Como el anclaje se
+modela rígido, este valor es el que la tubería transmitiría a un punto fijo;
+si el nodo 10 es una boquilla de equipo, debe compararse con las cargas
+admisibles del fabricante. Las cargas del conjunto NPS 24 son de peso: el
+apoyo del nodo 590 soporta \num{20646}~\si{N}, la mayor carga del sistema,
+por su proximidad a la válvula de \num{6404}~\si{N} y al tramo de 609.6~\si{mm}
+de diámetro lleno de agua. Los apoyos de los nodos 330 y 340 prácticamente no
+cargan, lo que indica que el peso de esa zona lo toman los apoyos contiguos
+de los nodos 320 y 345; su función en el modelo debe confirmarse.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 203 cumple ASME B31.3-2022 en los tres casos verificados para la
+configuración modelada. El diseño está gobernado por el esfuerzo sostenido en
+el codo del nodo 428 (51.5~\%), en la cabeza del tramo descendente con tres
+válvulas que termina libre en el nodo 520; los codos de los nodos 278 y 347
+superan también 40~\%. El rango de expansión (16.9~\%) y la prueba
+hidrostática (29.1~\%) tienen margen amplio. Los puntos que requieren
+atención son la continuidad entre los nodos 520 y 770, que el modelo no
+representa y que puede modificar los esfuerzos del tramo descendente y las
+cargas del conjunto NPS 24; las cargas del apoyo del nodo 590 y del anclaje
+del nodo 10; la densidad del fluido asignada; y la condición real de los
+extremos libres.

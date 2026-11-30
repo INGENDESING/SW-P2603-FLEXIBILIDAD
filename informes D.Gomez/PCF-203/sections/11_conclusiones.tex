@@ -1,0 +1,41 @@
+% ===================== CONCLUSIONES =====================
+\section{Conclusiones}
+\label{sec:conclusiones}
+
+\begin{enumerate}
+    \item La línea PCF 203 cumple los criterios de esfuerzo de ASME
+    B31.3-2022 en los tres casos con verificación de código: 1 (HYD) WW+HP,
+    5 (SUS) W+P1 y 7 (EXP) L7=L2-L5, para la configuración de frontera del
+    modelo. Ningún nodo supera el admisible correspondiente.
+
+    \item El caso gobernante es el 5 (SUS) W+P1, con un esfuerzo de código de
+    \num{59.3}~\si{MPa} frente a un admisible de \num{115.1}~\si{MPa} en el
+    nodo 428, lo que corresponde a una relación de utilización de 51.5~\% y a
+    un margen de 48.5~\%.
+
+    \item El esfuerzo del nodo 428 es de flexión por el peso del tramo
+    descendente de los nodos 430 a 520, con tres válvulas bridadas,
+    intensificada por el SIF del codo (4.063). El tramo termina libre en el
+    nodo 520 y no está unido en el modelo al conjunto NPS 24, cuyo extremo
+    más próximo (nodo 770) se encuentra a unos 54~\si{mm}; el resultado del
+    nodo 428 y las cargas del conjunto dependen de esa condición.
+
+    \item El caso de prueba hidrostática alcanza 29.1~\% en el mismo nodo 428
+    y el rango de expansión alcanza 16.9~\% en el codo del nodo 198; ninguno
+    de los dos condiciona el diseño.
+
+    \item El desplazamiento máximo en operación es de \num{5.719}~\si{mm} en
+    dirección $-Z$ en el nodo 199; el extremo libre del nodo 520 se desplaza
+    \num{7.369}~\si{mm} por efecto térmico. Las guías de los nodos 90 y 190 y
+    los apoyos con holgura de los nodos 260 y 500 cierran su holgura en
+    operación.
+
+    \item Las mayores cargas en restricciones corresponden al apoyo del nodo
+    590 ($F_Y = \num{-20646}$~\si{N}), bajo el conjunto NPS 24, y al anclaje
+    del nodo 10 ($F_Y = \num{-9756}$~\si{N}; $M_X = \num{5793}$~\si{N.m}).
+
+    \item La densidad del fluido de 997~\si{kg/m^3} asignada a la zona a
+    65~\si{\celsius} es mayor que la del agua a esa temperatura; el efecto
+    sobre los resultados es conservador y del orden de 1.7~\% en el peso del
+    contenido.
+\end{enumerate}

@@ -1,0 +1,64 @@
+% ===================== ALCANCE =====================
+\section{Alcance y Limitaciones}
+\label{sec:alcance}
+
+\subsection{Alcance del Estudio}
+
+El análisis comprende la línea PCF 202, de 96.8~\si{m} de longitud modelada,
+compuesta por un tramo inicial en NPS 14, un recorrido principal en NPS 8
+dividido en tres derivaciones y un ramal corto en NPS 3
+(Tabla~\ref{tab:alcance_incluido}). El modelo de análisis se extiende entre
+el anclaje del nodo 10, en la brida NPS 14 de inicio, y los anclajes de los
+nodos 550, 700 y 810, en los extremos de las tres derivaciones.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos incluidos en el alcance del análisis.}
+    \label{tab:alcance_incluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Modelo de elementos finitos de la línea PCF 202 con 83 elementos, 34 codos, 2 reductores, 5 válvulas bridadas, 1 brida, 1 elemento rígido sin tipo y 3 tes sin refuerzo (Tabla~\ref{tab:componentes}). \\
+        & Evaluación de esfuerzos según ASME B31.3-2022 en los tres casos con verificación de código: 1 (HYD) WW+HP, 5 (SUS) W+P1 y 7 (EXP) L7=L2-L5. \\
+        & Desplazamientos nodales del caso de operación 2 (OPE) W+T1+P1 y del caso térmico 6 (OPE) L6=L2-L3. \\
+        & Cargas en restricciones del caso 1 (HYD) y de las envolventes de operación 8 y 9 (OPE). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Condiciones de Frontera del Modelo}
+
+El modelo tiene cuatro anclajes: el del nodo 10, en la brida NPS 14 de
+inicio de la línea, y los de los nodos 550, 700 y 810, en los extremos de las
+derivaciones; el del nodo 810 se ubica en el extremo NPS 10 del reductor de
+los nodos 800 a 810. Los anclajes se modelan como empotramientos rígidos, sin
+la flexibilidad propia de una boquilla de equipo. El nodo 820, extremo del
+ramal NPS 3 de 0.27~\si{m} que nace en la te del nodo 140, no tiene
+restricción asignada y se comporta como extremo libre. La soportación
+intermedia consiste en 23 apoyos verticales (+Y), con coeficiente de fricción
+$\mu = 0.30$ salvo en los nodos 120 y 780; 10 guías laterales, con holgura de
+1.0~\si{mm} en nueve de ellas y de 3.0~\si{mm} en la del nodo 495; y dos topes
+en dirección $Z$, con holgura de 3.0~\si{mm} en el nodo 515 y de 1.0~\si{mm}
+en el nodo 680 (Tabla~\ref{tab:soportes}).
+
+\subsection{Limitaciones del Estudio}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos excluidos del alcance del análisis.}
+    \label{tab:alcance_excluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Cargas ocasionales de viento y sismo: no están definidas en el modelo ni en los casos de carga; su evaluación, de requerirse, corresponde a un análisis posterior. \\
+        & Conexión en el extremo libre del nodo 820: al no estar restringida, el análisis no reporta cargas en ella. Si corresponde a una conexión con otra línea o con un instrumento, sus cargas y la compatibilidad de desplazamientos deben verificarse por separado. \\
+        & Boquillas de equipo: si alguno de los anclajes de los nodos 10, 550, 700 y 810 corresponde a una boquilla, el modelo no representa su flexibilidad y las cargas reportadas deben compararse con las admisibles del fabricante, verificación que no forma parte de este informe. \\
+        & Verificación estructural de los soportes y de los anclajes: el informe reporta las cargas que la tubería transmite, no la capacidad de las estructuras que las reciben. \\
+        & Fatiga detallada: el rango de expansión se verifica con el criterio de B31.3; no se ejecuta un análisis de fatiga específico por ciclos de operación. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

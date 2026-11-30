@@ -1,0 +1,112 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 158}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+54.0~\% en el nodo 158 (\num{62.2}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 46~\% respecto al admisible $S_h$. El nodo 158 es el
+extremo inicial del codo de 90\textdegree{} de NPS 10 Sch 10S del nodo 160,
+que une la subida vertical con el tramo elevado. En ese punto el esfuerzo de
+código está dominado por la flexión (\num{50.34}~\si{MPa} de
+\num{62.23}~\si{MPa}), amplificada por el SIF en el plano del codo (4.063);
+el aporte de la presión es menor ($S_{LP} = 12.39$~\si{MPa}). Se trata de un
+esfuerzo primario producido por el peso, no por la expansión térmica: el
+mismo nodo tiene en el caso EXP una relación de utilización de 12.0~\%
+(Figura~\ref{fig:esfuerzos}).
+
+Dos factores explican el valor. El primero es la longitud sin apoyo vertical
+en torno al codo: entre el apoyo del nodo 151, situado en la subida
+2.16~\si{m} por debajo del codo, y el apoyo del nodo 175, en el tramo
+elevado, la tubería recorre unos 6.3~\si{m} de longitud desarrollada con dos
+codos de 90\textdegree{} (nodos 160 y 170), de modo que el peso de ese tramo,
+con su contenido, se transmite por flexión a través de los codos. El segundo
+es la esbeltez de la pared: un codo de NPS 10 con 4.191~\si{mm} de espesor
+nominal tiene una característica de flexibilidad $h$ baja y, en
+consecuencia, un SIF elevado~\cite{asme_b313_2022}, que multiplica por 4.063
+la flexión de la sección. El mismo
+mecanismo, con menor intensidad, explica los valores del apoyo del nodo 220
+(42.5~\%), situado entre vanos de 4.22~\si{m} y 4.68~\si{m} y a continuación
+del desvío sin apoyo de los nodos 175 a 210, y del codo del nodo 280
+(40.4~\%), al pie del lazo vertical.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 158 (30.8~\%), con un
+esfuerzo de código de \num{53.1}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su
+menor relación de utilización no proviene de un esfuerzo menor en términos
+relativos, sino de un admisible mayor (\num{172.4}~\si{MPa}, igual al
+esfuerzo de fluencia del material asignado en el modelo) frente al admisible
+sostenido de \num{115.1}~\si{MPa}. Los cinco nodos de mayor relación del caso
+HYD (158, 159, 160, 220 y 280) son los mismos del caso SUS, como corresponde a
+dos casos de peso y presión. La prueba hidrostática no condiciona el diseño.
+
+El caso 7 (EXP) alcanza 43.2~\% en el nodo 10 (\num{114.2}~\si{MPa} frente a
+\num{264.5}~\si{MPa}), en el ramal de la te sin refuerzo donde la línea
+principal de NPS 10 nace del colector de NPS 12, a 1.89~\si{m} del anclaje
+del nodo 70 (Tabla~\ref{tab:top5-exp}). En ese punto la flexión es de
+\num{93.59}~\si{MPa} y el esfuerzo axial de \num{-20.53}~\si{MPa}, con SIF de
+6.823 en el plano y 17.561 fuera del plano. El rango de esfuerzo proviene de
+la dilatación del tramo elevado, que desplaza el extremo superior de la subida
+\num{8.725}~\si{mm} en $+Z$; la subida transmite ese movimiento por flexión
+hasta la te, que se encuentra en un colector rígidamente fijado por el anclaje
+del nodo 70 y el apoyo del nodo 20. Los SIF tan altos de la te se deben a que
+el colector se modela en ese tramo con 3.759~\si{mm} de espesor: el factor de
+intensificación de una te sin refuerzo crece al disminuir la relación entre
+el espesor y el radio del cabezal~\cite{asme_b313_2022}, de modo que el
+resultado del nodo 10 depende directamente de ese espesor
+(sección~\ref{ssec:geometria}). Fuera de la te, el caso EXP no supera
+21.4~\% (nodo 410, junto al anclaje del nodo 420). El admisible del caso EXP
+varía de nodo a nodo porque el modelo aplica la forma liberal de $S_A$
+(Ecuación~\ref{eq:sa_lib}).
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+El anclaje del nodo 420 recibe el mayor momento del sistema,
+$M_Z = \num{-8084}$~\si{N.m} en el caso 9, frente a solo
+\num{-241}~\si{N.m} en el caso 1 (HYD), por lo que su origen es térmico: la
+dilatación de la pierna descendente del lazo, de 7.9~\si{m}, desplaza el codo
+del nodo 400 \num{2.166}~\si{mm} hacia abajo, y el tramo horizontal de
+1.84~\si{m} que lo une al anclaje absorbe ese movimiento por flexión en el
+plano vertical, lo que explica también el 21.4~\% del caso EXP en el nodo 410.
+En el anclaje del nodo 70 las cargas son menores ($M_Z = \num{-2032}$~\si{N.m};
+$F_Y = \num{-5189}$~\si{N}, caso 9).
+
+En operación, la dilatación vertical de la subida separa la tubería del apoyo
+del nodo 151, y la del descenso del lazo, del apoyo del nodo 360; las cargas
+que estos apoyos soportan en frío se transfieren a los apoyos vecinos: la del
+nodo 20 pasa de \num{-5043}~\si{N} a \num{-9475}~\si{N} y la del nodo 370, de
+\num{-3322}~\si{N} a \num{-6405}~\si{N}. Las restricciones $Z$ de los nodos
+151 y 290 cierran su holgura y transmiten hasta \num{2284}~\si{N} y
+\num{-818}~\si{N}, respectivamente. La flecha por peso de unos 6.2~\si{mm} en
+el nodo 210 indica que el vano de 6.8~\si{m} entre los apoyos de los nodos 175
+y 220, que incluye el desvío sin elementos de codo, es el más flexible del
+tramo elevado. El extremo libre del nodo 1 se desplaza \num{2.765}~\si{mm} en
+$X$ en operación; si en campo está conectado a un equipo o a otra línea, ese
+movimiento generaría cargas no evaluadas en este análisis
+(sección~\ref{sec:alcance}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 207 cumple ASME B31.3-2022 en los tres casos verificados. El
+diseño está gobernado por el esfuerzo sostenido en el codo del nodo 160
+(54.0~\% en el nodo 158), asociado a la longitud sin apoyo vertical en torno
+a ese codo y a la pared delgada de la tubería de NPS 10; el rango de
+expansión (43.2~\%, en la te del nodo 10) y la prueba hidrostática
+(30.8~\%) tienen margen amplio. Los puntos que requieren atención son el
+momento de \num{-8084}~\si{N.m} sobre el anclaje del nodo 420, el espesor de
+3.759~\si{mm} asignado al tramo de NPS 12 de la te del nodo 10, los cambios de
+dirección de los nodos 180 a 210 modelados sin codos y la condición real del
+extremo libre del nodo 1.

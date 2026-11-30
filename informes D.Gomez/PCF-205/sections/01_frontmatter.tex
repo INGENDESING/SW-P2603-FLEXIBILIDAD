@@ -1,0 +1,52 @@
+% Separador decimal: punto (convencion del paquete). babel-spanish convierte el punto
+% decimal en coma dentro del modo matematico (y por tanto en num de siunitx);
+% el comando decimalpoint de babel lo anula.
+\decimalpoint
+
+\pagestyle{corporativo}
+
+\begin{frontmatter}
+
+	\title{\projecttitle}
+
+	\author[inst1]{D. Gómez}
+
+	\author[inst1]{F. Navia}
+
+	\author[inst1]{H. Rosero}
+
+	\address[inst1]{DML Ingenieros Consultores S.A.S., Cali, Colombia, 760025}
+
+	\begin{abstract}
+		\thispagestyle{corporativo}
+		Se presenta el análisis de flexibilidad de la línea PCF 205 del
+		proyecto P2603 SW-K60 para Smurfit Westrock, ejecutado conforme a
+		ASME B31.3-2022 con el software CAESAR II v15. La línea, de acero
+		inoxidable ASTM A312 TP304L en NPS 8 y NPS 6, describe un lazo en
+		forma de U invertida con una derivación en NPS 6
+		que termina en un anclaje; opera con agua a 6~\si{bar} y
+		90~\si{\celsius} y se prueba hidrostáticamente a 9~\si{bar}. Se
+		evaluaron nueve casos de carga, de los cuales tres tienen verificación
+		de código: prueba hidrostática (HYD), sostenido (SUS) y rango de
+		expansión (EXP). Los tres casos cumplen el criterio de esfuerzo. El
+		caso gobernante es el 5 (SUS) W+P1, con un esfuerzo de código de
+		\num{27.6}~\si{MPa} frente a un admisible de \num{115.1}~\si{MPa} en
+		el nodo 270, apoyo de la derivación entre dos válvulas bridadas, lo
+		que corresponde a una relación de utilización de 24.0~\%. El caso HYD
+		alcanza 13.5~\% en el mismo nodo y el caso EXP 9.9~\% en la te del
+		nodo 90. La línea es aceptable según ASME B31.3-2022. El anclaje del
+		nodo 290 recibe una fuerza vertical ascendente de hasta
+		\num{4800}~\si{N} en operación, y los extremos de los tramos NPS 8
+		están modelados sin restricción.
+	\end{abstract}
+
+	\begin{keyword}
+		flexibilidad de tuberías \sep CAESAR II \sep ASME B31.3 \sep
+		esfuerzo sostenido \sep rango de esfuerzo por desplazamiento \sep
+		prueba hidrostática
+	\end{keyword}
+
+\end{frontmatter}
+
+\pagestyle{corporativo}
+\thispagestyle{corporativo}

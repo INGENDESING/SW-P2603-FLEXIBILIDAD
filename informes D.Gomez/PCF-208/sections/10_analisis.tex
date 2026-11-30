@@ -1,0 +1,119 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 178}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+20.3~\% en el nodo 178 (\num{23.4}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 79.7~\% respecto al admisible $S_h$. El nodo 178 es
+el extremo inicial del codo NPS 14 de los nodos 177 a 180, situado
+inmediatamente encima del apoyo del nodo 177, en la parte alta de la segunda
+subida. Por encima de ese apoyo, el codo y el cuello de cisne de los nodos 180
+a 200 trabajan en voladizo hasta el extremo libre del nodo 200, de modo que el
+momento flector en el nodo 178 proviene del peso de ese tramo lleno de fluido.
+El esfuerzo de flexión (\num{14.41}~\si{MPa}) aporta el 62~\% del esfuerzo de
+código, con el SIF en el plano del codo (3.595); el resto corresponde a la
+presión ($S_{LP} = 9.52$~\si{MPa}).
+
+Como verificación de orden de magnitud, el módulo resistente de la sección
+NPS 14 con el espesor corroído se obtiene de la Ecuación~\ref{eq:z}:
+\begin{equation}
+    Z = \frac{\pi \left( D_o^4 - d^4 \right)}{32\, D_o},
+    \qquad d = D_o - 2\,(t_n - c),
+    \label{eq:z}
+\end{equation}
+donde $D_o = 355.6$~\si{mm} es el diámetro exterior, $t_n = 6.35$~\si{mm} el
+espesor nominal, $c = 1.0$~\si{mm} el sobreespesor de corrosión y $d$ el
+diámetro interior corroído. Resulta $Z \approx \num{5.08e5}$~\si{mm^3}; si la
+flexión es predominantemente en el plano del codo, el esfuerzo de
+\num{14.41}~\si{MPa} con un SIF de 3.595 corresponde a un momento del orden de
+2.0~\si{kN.m}, coherente con el peso en voladizo de un tramo NPS 14 lleno de
+unos 2~\si{m} de desarrollo. Se trata, por tanto, de un esfuerzo primario por
+peso, de magnitud baja, y no de un efecto de la expansión térmica.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 178 (13.9~\%), con un
+esfuerzo de código de \num{24.0}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su menor
+relación de utilización no proviene de un esfuerzo menor, sino de un
+admisible mayor (\num{172.4}~\si{MPa}, igual al esfuerzo de fluencia del
+material asignado en el modelo) frente al admisible sostenido de
+\num{115.1}~\si{MPa}. La prueba hidrostática, por tanto, no condiciona el
+diseño.
+
+El caso 7 (EXP) alcanza 16.6~\% en el codo del nodo 2000 (\num{46.2}~\si{MPa}
+frente a \num{277.6}~\si{MPa}), seguido de los codos de los nodos 160, 100,
+109 y 170 (Tabla~\ref{tab:top5-exp}). El codo del nodo 2000 se ubica al pie de
+la primera subida, entre la dilatación vertical de su tramo de 7.1~\si{m} y el
+brazo horizontal que llega al anclaje del nodo 6000; el SIF en el plano del
+codo (3.595) concentra allí el rango de esfuerzo. El admisible del caso EXP
+varía de nodo a nodo porque el modelo aplica la forma liberal de $S_A$
+(Ecuación~\ref{eq:sa_lib}), que añade al rango admisible la diferencia entre
+$S_h$ y el esfuerzo sostenido $S_L$ de cada nodo. El bajo nivel del rango de
+expansión indica que el trazado, con sus dos subidas y sus cambios de
+dirección, tiene flexibilidad suficiente para absorber la dilatación.
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+La Tabla~\ref{tab:top5-hyd} confirma que los nodos de mayor relación en el
+caso HYD (178, 179, 150, 155 y 158) son los mismos del caso SUS, como
+corresponde a dos casos de peso y presión que difieren en la presión
+aplicada, en el contenido de agua y en el admisible.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+El hallazgo principal de las cargas en restricciones es la redistribución del
+peso en operación. La primera subida (nodos 2000 a 110) se dilata hacia arriba
+y separa la tubería de los apoyos verticales de los nodos 1500 y 115
+($DY$ de 0.443 y 2.615~\si{mm}, caso 2); el peso de ese tramo, de la válvula de
+\num{3080}~\si{N} y de parte del tramo horizontal pasa entonces al codo
+inferior y, a través del brazo horizontal en NPS 14 y NPS 20, al anclaje del
+nodo 6000. Por ello la fuerza vertical en el anclaje pasa de
+\num{-3337}~\si{N} (caso 8) a \num{-24967}~\si{N} (caso 9) y el momento $M_Z$
+de \num{-1153}~\si{N.m} a \num{-32671}~\si{N.m}. El incremento de $F_Y$, de
+unos 21.6~\si{kN}, multiplicado por el brazo horizontal de 1.64~\si{m} entre el
+eje de la subida y el anclaje da unos 35~\si{kN.m}, del mismo orden que el
+incremento de $M_Z$ (31.5~\si{kN.m}), lo que confirma el mecanismo. En la
+prueba hidrostática, con los apoyos en contacto, el anclaje recibe solo
+$F_Y = \num{-3390}$~\si{N} y $M_Z = \num{-1176}$~\si{N.m}.
+
+El mismo efecto se presenta en la segunda subida (nodos 170 a 180): su
+dilatación separa la tubería del apoyo del nodo 177 ($DY = 3.615$~\si{mm}), y
+el apoyo del nodo 165, al pie de la subida, pasa a recibir
+$F_Y = \num{-24302}$~\si{N} (caso 9), frente a \num{-6351}~\si{N} en el caso
+HYD. Ambas cargas, la del anclaje y la del apoyo 165, son las que gobiernan
+el diseño de las estructuras de soporte y de la conexión del nodo 6000, que
+el modelo representa como empotramiento rígido sin verificar sus admisibles
+(sección~\ref{sec:alcance}).
+
+Las restricciones con holgura que se cierran en operación son la restricción
+$X$ del nodo 1500 ($F_X = \num{9155}$~\si{N}, caso 8), la guía del nodo 157
+($F_Z = \num{-7157}$~\si{N}, caso 9) y la restricción $Z$ del nodo 177
+($F_Z = \num{1233}$~\si{N}, caso 8). Como la solución depende del estado de
+contacto de estas restricciones y de los apoyos que se descargan, las
+holguras reales de montaje y la condición de apoyo de las subidas influyen
+directamente en la distribución de cargas. El desplazamiento máximo, de
+\num{11.398}~\si{mm} en el nodo 159, es moderado y se absorbe en el giro de
+los nodos 157 a 160 y en el tramo en dirección $Z$ hasta el nodo 170.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 208 cumple ASME B31.3-2022 en los tres casos verificados con
+margen amplio: el esfuerzo sostenido gobierna con 20.3~\% en el codo del nodo
+178, el rango de expansión alcanza 16.6~\% y la prueba hidrostática 13.9~\%.
+El punto que requiere atención no es el esfuerzo en la tubería, sino la carga
+en el anclaje de la brida NPS 20 del nodo 6000 ($F_Y = \num{-24967}$~\si{N};
+$M_Z = \num{-32671}$~\si{N.m}), originada por la separación de los apoyos de
+la primera subida en operación, y la del apoyo del nodo 165
+($F_Y = \num{-24302}$~\si{N}), originada por el mismo efecto en la segunda
+subida.

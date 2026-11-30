@@ -1,0 +1,22 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 306.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Confirmar contra la especificación de la línea el espesor del reductor NPS 4$\times$6 de los nodos 330 a 340, modelado en Sch 10S mientras que su homólogo del tren paralelo es Sch 40S. Si el componente real es Sch 40S, actualizar el modelo; si es Sch 10S, mantener el resultado de 84.0~\% y tenerlo presente ante cualquier modificación que añada peso al múltiple. \\
+        & Ingeniería & Verificar la soportación local de las válvulas del múltiple, en particular la del tren de los nodos 260 a 410, donde el peso de las válvulas genera la flexión que gobierna el caso sostenido. \\
+        & Ingeniería & Verificar la estructura que recibe el anclaje del nodo 760 con las cargas de las envolventes de operación ($F_X = \num{6218}$~\si{N}; $M_Z = \num{-1651}$~\si{N.m}) y de la prueba hidrostática (Tablas~\ref{tab:restricciones-c8}, \ref{tab:restricciones-c9} y~\ref{tab:restricciones-c1}). \\
+        & Ingeniería & Confirmar la condición real de los extremos de los nodos 10, 730, 740 y 750, modelados como libres. Si alguno se conecta a una boquilla de equipo o a otra línea, incorporar esa condición al modelo y verificar las cargas resultantes. \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías de los nodos 70, 90, 160, 210, 250 y 580 y la de la restricción $Z$ del nodo 30, porque la distribución de cargas calculada depende del cierre de esas holguras. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

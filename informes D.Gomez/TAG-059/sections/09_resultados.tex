@@ -1,0 +1,187 @@
+% ===================== RESULTADOS =====================
+\section{Resultados}
+\label{sec:resultados}
+
+Los resultados se extrajeron programáticamente del reporte de salida de
+CAESAR II v15 de la línea TAG 059 (PMTUB1-059; fecha de análisis:
+27/10/2026). El reporte incluye los esfuerzos de los casos 1 (HYD), 5 (SUS) y
+7 (EXP), los desplazamientos de los casos 2 y 6 (OPE) y las cargas en
+restricciones de los casos 1 (HYD), 8 y 9 (OPE). Los esfuerzos se expresan en
+\si{MPa}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos}
+\label{ssec:desplazamientos}
+
+La Tabla~\ref{tab:desplaz-max} resume los desplazamientos máximos, con signo y
+nodo, de los casos 2 (OPE) W+T1+P1 y 6 (OPE) L6=L2-L3, y la
+Figura~\ref{fig:desplazamientos} presenta el perfil nodal de $DX$, $DY$ y $DZ$
+del caso 2. El desplazamiento máximo es de \num{12.435}~\si{mm} en la
+dirección $-Y$ en el nodo 100, extremo inferior del desvío a 45\textdegree{},
+y de \num{12.466}~\si{mm} en el mismo nodo para el efecto térmico aislado del
+caso 6; la coincidencia de ambos valores indica que el movimiento es
+esencialmente térmico. Los dos tramos horizontales se dilatan hacia el
+desvío: el nodo 90 se desplaza \num{3.65}~\si{mm} en $-X$ y el nodo 100
+\num{4.03}~\si{mm} en $+X$, y el acercamiento horizontal de sus extremos hace
+girar el desvío, cuyo extremo inferior desciende. El segundo tramo
+horizontal, de 14.6~\si{m}, se dilata en $-X$ hacia el tramo vertical: el
+codo de 45\textdegree{} en planta alcanza \num{11.53}~\si{mm} en $-X$ en el
+nodo 129. Las guías de los nodos 35, 60, 120, 150 y 230 alcanzan en el caso 2
+desplazamientos laterales de 3.0~\si{mm}, igual a su holgura, es decir,
+cierran la holgura y entran en contacto; la guía del nodo 80 no llega a
+cerrarla ($DZ = 1.16$~\si{mm}). El apoyo vertical del nodo 35 se separa de la
+tubería en operación ($DY = +0.63$~\si{mm}), y la brida del nodo 230, sin
+restricción vertical, desciende \num{1.68}~\si{mm}.
+
+La Figura~\ref{fig:deformada} muestra el modelo de análisis con la
+configuración deformada en operación superpuesta a la geometría sin
+deformar. Se aprecian el descenso del extremo inferior del desvío
+(nodos 98 a 100) y el desplazamiento del segundo tramo horizontal hacia el
+tramo vertical, coherentes con la Tabla~\ref{tab:desplaz-max}.
+
+\input{assets/tab_desplazamientos_max.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_desplazamientos.png}
+    \caption{Perfil de desplazamientos nodales $DX$, $DY$ y $DZ$, caso 2 (OPE) W+T1+P1. Nodos en el orden del modelo.}
+    \label{fig:desplazamientos}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_2.png}
+    \caption{Modelo de análisis de la línea TAG 059 con numeración de nodos y restricciones, y configuración deformada en operación (escala amplificada).}
+    \label{fig:deformada}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Esfuerzos}
+\label{ssec:esfuerzos}
+
+La Tabla~\ref{tab:cumplimiento} presenta el resultado de la verificación de
+esfuerzos de los tres casos con admisible de código. Los tres casos cumplen:
+el caso 1 (HYD) WW+HP alcanza 17.2~\% en el nodo 88 (\num{29.6}~\si{MPa}
+frente a \num{172.4}~\si{MPa}); el caso 5 (SUS) W+P1, 28.0~\% en el nodo 88
+(\num{32.3}~\si{MPa} frente a \num{115.1}~\si{MPa}); y el caso 7 (EXP)
+L7=L2-L5, 66.6~\% en el nodo 99 (\num{180.1}~\si{MPa} frente a
+\num{270.2}~\si{MPa}). El caso gobernante es el 7 (EXP).
+
+\input{assets/tab_cumplimiento.tex}
+
+La Figura~\ref{fig:esfuerzos} muestra la relación de utilización nodo a nodo
+de los tres casos. El caso de expansión presenta su máximo en el codo de
+45\textdegree{} del extremo inferior del desvío (nodos 98 a 100, entre 61.1 y
+66.7~\%), seguido del codo superior del mismo desvío (nodos 88 y 89, en torno
+a 46~\%), del codo del nodo 30 junto al anclaje (41.3~\%) y del codo de
+45\textdegree{} en planta (nodos 128 y 129, en torno a 39~\%). Los casos
+sostenido e hidrostático permanecen por debajo de 30~\% en toda la línea.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_esfuerzos.png}
+    \caption{Relación entre el esfuerzo de código y el admisible por nodo para los casos 1 (HYD), 5 (SUS) y 7 (EXP). La línea discontinua indica el límite de 100~\%.}
+    \label{fig:esfuerzos}
+\end{figure}
+
+La Tabla~\ref{tab:top5-ratio} lista los cinco nodos de mayor relación de
+utilización del caso gobernante. En el nodo 99 el esfuerzo de flexión
+intensificado (\num{175.21}~\si{MPa}) aporta casi todo el rango de esfuerzo
+(\num{180.10}~\si{MPa}), con SIF de 4.045 en el plano y 3.371 fuera del
+plano. La relación de 66.7~\% de la tabla es el valor nodal de 66.65~\%
+redondeado, que el resumen del reporte presenta como 66.6~\%. Los nodos
+siguientes son el 100 (65.0~\%) y el 98 (61.1~\%), del mismo codo, y los
+nodos 88 (46.3~\%) y 89 (45.8~\%), del codo superior del desvío. Las tablas
+completas de esfuerzos por nodo de los tres casos se presentan en el
+\ref{appendix:esfuerzos}.
+
+\input{assets/tab_top5_ratio.tex}
+
+La Figura~\ref{fig:mapa-sus} presenta sobre el modelo la distribución de la
+relación de utilización del caso 5 (SUS) W+P1. Los valores entre 20 y 40~\%
+se concentran en los vanos de los nodos 60 a 70 y 110 a 120 y en el codo del
+nodo 88, en concordancia con la Tabla~\ref{tab:top5-sus}; el resto de la
+línea queda por debajo de 20~\%. La distribución del caso gobernante (EXP)
+es la de la Figura~\ref{fig:esfuerzos} y la Tabla~\ref{tab:top5-ratio}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_3.png}
+    \caption{Mapa de relación de esfuerzo de código, caso 5 (SUS) W+P1: vista general de la línea.}
+    \label{fig:mapa-sus}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Cargas en Restricciones}
+\label{ssec:restricciones}
+
+La Tabla~\ref{tab:soportes} lista las restricciones del modelo. Las
+Tablas~\ref{tab:restricciones-c8} y~\ref{tab:restricciones-c9} presentan las
+cargas de las envolventes de operación, casos 8 (máximo algebraico) y 9
+(mínimo algebraico) de los casos 2 y 3; las cargas del caso 1 (HYD) se
+presentan en el \ref{appendix:restricciones}. Las restricciones con holgura
+(GUI w/gap) y los apoyos unidireccionales (+Y) hacen que el análisis sea no
+lineal: una guía transmite carga solo cuando el desplazamiento lateral cierra
+su holgura de 3.0~\si{mm}. Las guías de los nodos 150 y 230, situadas en el
+tramo vertical, actúan en las dos direcciones horizontales y por ello
+aparecen en dos filas.
+
+\input{assets/tab_soportes.tex}
+
+\input{assets/tab_restricciones_c8.tex}
+
+\input{assets/tab_restricciones_c9.tex}
+
+La mayor carga del sistema es la de la guía del nodo 150, en el tramo
+vertical, con $F_X = \num{-15958}$~\si{N} (caso 9), seguida de la del anclaje
+del nodo 10, con $F_X = \num{8422}$~\si{N} y $M_Y = \num{10790}$~\si{N.m}
+(caso 8) y, en el caso 9, $F_Z = \num{-4165}$~\si{N} y
+$M_X = \num{-1599}$~\si{N.m}. La guía de la brida del nodo 230 recibe
+$F_X = \num{6098}$~\si{N} (caso 8) y la del nodo 35, $F_X =
+\num{5068}$~\si{N} (caso 8). La mayor carga vertical en operación es la del
+apoyo del nodo 110 ($F_Y = \num{-11080}$~\si{N}, caso 9), seguida de la del
+apoyo del nodo 150 ($F_Y = \num{-5227}$~\si{N}, caso 9), que sostiene el tramo
+vertical; en el caso 1 (HYD) la mayor carga vertical se registra en el apoyo
+del nodo 80, con $F_Y = \num{-5670}$~\si{N}. La Figura~\ref{fig:cargas-ope}
+reproduce el reporte de cargas en restricciones del caso 2 (OPE) W+T1+P1
+emitido por CAESAR II; cada componente que muestra coincide con el valor del
+caso 8 o del caso 9, de los que el caso 2 forma parte.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{assets/img_1.png}
+    \caption{Cargas en restricciones para el caso 2 (OPE) W+T1+P1 (reporte de CAESAR II v15).}
+    \label{fig:cargas-ope}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Figuras del Modelo}
+\label{ssec:figuras}
+
+Las Figuras~\ref{fig:mapa-sus-vertical} y~\ref{fig:mapa-sus-anclaje} amplían
+dos zonas del mapa del caso 5 (SUS) de la Figura~\ref{fig:mapa-sus}. La
+Figura~\ref{fig:mapa-sus-vertical} muestra el tramo vertical, con la
+reducción, las dos válvulas, el ramal NPS 1/2 y las guías de los nodos 150 y
+230; en el caso sostenido este tramo queda por debajo de 20~\% y solo el vano
+próximo al nodo 120 alcanza el intervalo de 20 a 40~\%. La
+Figura~\ref{fig:mapa-sus-anclaje} muestra el arranque de la línea, con el
+anclaje del nodo 10, los codos de los nodos 30 y 40 y los apoyos y guías de
+los nodos 35 y 60; en el caso sostenido los codos y el tramo próximo al
+anclaje quedan por debajo de 20~\%, y solo el vano que sigue al nodo 60
+entra en el intervalo de 20 a 40~\%. Estas vistas se incluyen como referencia; la verificación de
+esfuerzos se sustenta en las Tablas~\ref{tab:cumplimiento}
+y~\ref{tab:top5-ratio}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_4.png}
+    \caption{Mapa de relación de esfuerzo de código, caso 5 (SUS) W+P1: detalle del tramo vertical con válvulas y guías.}
+    \label{fig:mapa-sus-vertical}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_5.png}
+    \caption{Mapa de relación de esfuerzo de código, caso 5 (SUS) W+P1: detalle del arranque de la línea en el anclaje.}
+    \label{fig:mapa-sus-anclaje}
+\end{figure}

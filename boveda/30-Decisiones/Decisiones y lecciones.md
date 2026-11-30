@@ -66,8 +66,31 @@ Registro de por qué se hizo cada cosa y errores ya resueltos. **Consultar antes
 - El .md de SIM-023 no trae `B31.3 STRESSES REPORT` ni `RESTRAINTS REPORT` planos: usa `STRESSES EXTENDED (LEGACY) REPORT` (13 columnas: Node, Axial, Bending, Torsion, Hoop, Max Intensity, SIFi, SIFo, Code, Allowable, Ratio, Piping Code, Element) y `RESTRAINTS EXTENDED REPORT` (Node, FX, FY, FZ, Resultante, MX, MY, MZ, Resultante, Type/Tag). Además los títulos llevan paréntesis → el regex de secciones `[A-Z0-9. ]+` no los capturaba (StopIteration al buscar el caso crítico).
 - `extraer_informe.py` adaptado con fallback: regex de títulos acepta `()`; esfuerzos prefieren `B31.3 STRESSES` y caen a EXTENDED con su mapa de columnas (bending=f[2], code=f[8], allow=f[9], ratio=f[10]); restricciones igual (fx..fz=f[1..3], mx..mz=f[5..7]). Compatible hacia atrás: verificado que los .md viejos no traen secciones EXTENDED.
 
+### Exportación multi-hoja de Plant 3D: PCF122 y 5000.pcf (2026-10-14, carpeta 21)
+- **Defecto de origen**: Al exportar líneas en múltiples hojas isométricas (-1..-N), Plant 3D genera spools de continuación duplicados en las fronteras de corte marcados con `CONTINUATION`, e inserta bloques `END-POSITION-NULL` y `END-CONNECTION-PIPELINE` con referencias vacías. Además, múltiples `PIPELINE-REFERENCE` en un mismo archivo confunden el traductor de CAESAR II 2019 arrojando `RERR "DATE-DMY" is an unknown keyword`.
+- **Desconexión de ramales por TAP-CONNECTION**: Plant 3D inserta `TAP-CONNECTION` y `CO-ORDS` dentro del bloque `PIPE` cabezal sin generar nodos de corte; CAESAR II no parte tubos por coordenadas de tap y deja los ramales desconectados (flotando).
+- **Desconexión de drenajes por stub weld**: En injertos directos a tubos grandes (10" a drenaje 4"), la válvula se ubica en el radio exterior del cabezal dejando un hueco de ~76.7 mm sin elemento que la una al eje del cabezal.
+- **Protocolo de solución**:
+  1. Consolidar todas las hojas en un solo `PIPELINE-REFERENCE` al inicio del archivo.
+  2. Eliminar `END-POSITION-NULL`, `END-CONNECTION-PIPELINE` y banderas `CONTINUATION`.
+  3. Deduplicar por clave `(tipo, coordenadas_ordenadas)`.
+  4. Partir explícitamente el tubo cabezal en los puntos de intersección de ramales y soportes con peso proporcional.
+  5. Insertar tramo de tubería niple/stub que conecte el eje del cabezal con el inicio de la válvula de drenaje.
+  6. Validar mediante grafo: `grupos_conexos == 1`, 0 duplicados, 0 solapes y extremos libres idénticos a los terminales físicos.
+  - Scripts de referencia: `scripts/fix_pcf122_dedupe.py` y `scripts/fix_5000_pcf.py`.
+
 ## Estilo de entregables (de `AGENTS.md`)
 
 - Prohibido viñetas en informes cliente; tablas Elsevier (`toprule/midrule/bottomrule`, sin bordes verticales, leyenda arriba).
 - Figuras con leyenda debajo, citadas antes de aparecer; ecuaciones numeradas con variables definidas después.
 - `siunitx` con espacio valor-unidad (`25 °C`); voz impersonal; trazabilidad de todo número al `.md`.
+
+
+## Paquete D. Gómez — CAESAR II v15 (2026-11-30)
+
+- **Adaptador separado** `scripts/extraer_informe_v15.py` (no se tocó `extraer_informe.py`): el .OUT v15 no trae CODE COMPLIANCE global, reporta por caso (HYD/SUS/EXP) en N/mm2 y SÍ trae input echo (T1/P1/PHyd/material/CA/soportes/rígidos). Caso gobernante = máximo ratio entre casos evaluados.
+- **Bases de diseño por línea desde el modelo**, no las congeladas DML (las de D. Gómez son 6 bar / 9 bar hidro / CA 1 mm / 969 kg/m³ / B31.3-2022).
+- **Imágenes de Word**: se extraen en orden de documento (`word/media` vía rels) y se contrastan contra el .OUT antes de usarlas. Mapas «Code Stress by Percent» sin caso o que no coinciden con el gobernante → vistas del modelo; imágenes de otra revisión → excluidas. Bloques rojos = símbolo de anclaje.
+- **Lección**: editar .tex con Write/Edit, nunca con python/heredoc desde la terminal: la terminal colapsa las barras invertidas (`\textdegree` quedó como TAB + "extdegree"). Verificar con `grep -nP "[\x00-\x08\x0B\x0C\x0E-\x1F]" sections/*.tex`.
+- **Lección**: babel-spanish pone coma decimal dentro de `\num` → `\decimalpoint` al inicio de `01_frontmatter.tex`.
+- Fecha de corrida posterior a la de emisión (PCF 307): se omite del texto; el usuario pidió incluir la línea con las fechas dadas.

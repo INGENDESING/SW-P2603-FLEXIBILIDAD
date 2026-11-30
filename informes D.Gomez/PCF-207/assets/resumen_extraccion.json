@@ -1,0 +1,355 @@
+{
+  "id": "PCF-207",
+  "carpeta": "PCF 207",
+  "out": "22 ANALISIS FLEXIBILIDAD IN GENIERO DAVID GOMEZ\\PCF 207\\PCF 207\\PCF-207.OUT",
+  "job": "PCF-207",
+  "version_caesar": "v.15 Ver.15.00.00.0405",
+  "fecha_corrida": "OCT 4, 2026",
+  "codigo": "B31.3-2022 (January 31, 2023)",
+  "casos": [
+    {
+      "n": 1,
+      "tipo": "HYD",
+      "comb": "WW+HP"
+    },
+    {
+      "n": 2,
+      "tipo": "OPE",
+      "comb": "W+T1+P1"
+    },
+    {
+      "n": 3,
+      "tipo": "OPE",
+      "comb": "W"
+    },
+    {
+      "n": 4,
+      "tipo": "Alt-SUS",
+      "comb": "W+P1"
+    },
+    {
+      "n": 5,
+      "tipo": "SUS",
+      "comb": "W+P1"
+    },
+    {
+      "n": 6,
+      "tipo": "OPE",
+      "comb": "L6=L2-L3"
+    },
+    {
+      "n": 7,
+      "tipo": "EXP",
+      "comb": "L7=L2-L5"
+    },
+    {
+      "n": 8,
+      "tipo": "OPE",
+      "comb": "L8=L2,L3"
+    },
+    {
+      "n": 9,
+      "tipo": "OPE",
+      "comb": "L9=L2,L3"
+    }
+  ],
+  "evaluados": [
+    {
+      "n": 1,
+      "tipo": "HYD",
+      "comb": "WW+HP",
+      "passed": true,
+      "ratio": 30.8,
+      "node": 158,
+      "code": 53.1,
+      "allow": 172.4,
+      "n_sin_admisible": 0,
+      "n_filas": 110
+    },
+    {
+      "n": 5,
+      "tipo": "SUS",
+      "comb": "W+P1",
+      "passed": true,
+      "ratio": 54.0,
+      "node": 158,
+      "code": 62.2,
+      "allow": 115.1,
+      "n_sin_admisible": 0,
+      "n_filas": 110
+    },
+    {
+      "n": 7,
+      "tipo": "EXP",
+      "comb": "L7=L2-L5",
+      "passed": true,
+      "ratio": 43.2,
+      "node": 10,
+      "code": 114.2,
+      "allow": 264.5,
+      "n_sin_admisible": 0,
+      "n_filas": 110
+    }
+  ],
+  "gobernante": {
+    "n": 5,
+    "tipo": "SUS",
+    "comb": "W+P1",
+    "ratio": 54.0,
+    "node": 158,
+    "code": 62.2,
+    "allow": 115.1
+  },
+  "passed_global": true,
+  "casos_desplazamiento": [
+    2,
+    6
+  ],
+  "caso_fig_desplazamiento": 2,
+  "casos_restricciones": [
+    1,
+    8,
+    9
+  ],
+  "desplazamiento_max_abs_mm": {
+    "2": 9.446,
+    "6": 9.358
+  },
+  "carga_max_restriccion": {
+    "1": {
+      "node": 360,
+      "fx": -942.0,
+      "fy": -6876.0,
+      "fz": -27.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    },
+    "8": {
+      "node": 220,
+      "fx": -440.0,
+      "fy": -6470.0,
+      "fz": 549.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    },
+    "9": {
+      "node": 20,
+      "fx": 212.0,
+      "fy": -9475.0,
+      "fz": -85.0,
+      "mx": 0.0,
+      "my": 0.0,
+      "mz": 0.0,
+      "type": "Rigid +Y"
+    }
+  },
+  "input": {
+    "longitud_m": 45.6,
+    "n_elementos": 43,
+    "dimensiones": [
+      {
+        "od_mm": 323.85,
+        "pared_mm": 3.759,
+        "nps": "12",
+        "n_bloques": 2
+      },
+      {
+        "od_mm": 323.85,
+        "pared_mm": 6.35,
+        "nps": "12",
+        "n_bloques": 1
+      },
+      {
+        "od_mm": 273.05,
+        "pared_mm": 4.191,
+        "nps": "10",
+        "n_bloques": 3
+      },
+      {
+        "od_mm": 219.075,
+        "pared_mm": 3.759,
+        "nps": "8",
+        "n_bloques": 2
+      }
+    ],
+    "T1_C": [
+      90.0
+    ],
+    "P1_bar": [
+      6.0
+    ],
+    "PHyd_bar": [
+      9.0
+    ],
+    "materiales": [
+      "(157) A312 TP304L"
+    ],
+    "densidad_fluido_kgm3": [
+      969.0
+    ],
+    "corrosion_mm": [
+      1.0
+    ],
+    "Sc_MPa": 115.0,
+    "Sh_MPa": 115.0,
+    "Sy_MPa": 172.0,
+    "T_ambiente_C": 21.1142,
+    "codos": 10,
+    "reductores": 2,
+    "rigidos": [
+      {
+        "peso_N": 172.0,
+        "tipo": "Flange"
+      },
+      {
+        "peso_N": 4501.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 359.0,
+        "tipo": "Flange"
+      },
+      {
+        "peso_N": 873.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 0.0,
+        "tipo": "Unspecified"
+      },
+      {
+        "peso_N": 1510.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 1510.0,
+        "tipo": "Flange Valve"
+      },
+      {
+        "peso_N": 265.0,
+        "tipo": "Flange"
+      }
+    ],
+    "sif_tees": [
+      {
+        "node": 10,
+        "tipo": "Unreinforced"
+      }
+    ],
+    "restricciones_input": [
+      {
+        "node": 20,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 70,
+        "tipo": "ANC",
+        "gap_mm": null,
+        "mu": null
+      },
+      {
+        "node": 151,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 151,
+        "tipo": "Z",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 175,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 175,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 220,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 240,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 260,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 260,
+        "tipo": "Guide",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 290,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 290,
+        "tipo": "Z",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 360,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 360,
+        "tipo": "X",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 370,
+        "tipo": "+Y",
+        "gap_mm": null,
+        "mu": 0.3
+      },
+      {
+        "node": 370,
+        "tipo": "Z",
+        "gap_mm": 3.0,
+        "mu": 0.3
+      },
+      {
+        "node": 420,
+        "tipo": "ANC",
+        "gap_mm": null,
+        "mu": null
+      }
+    ]
+  },
+  "imagenes": [
+    "img_1.png",
+    "img_2.png",
+    "img_3.png",
+    "img_4.png",
+    "img_5.png"
+  ]
+}

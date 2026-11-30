@@ -1,0 +1,177 @@
+% ===================== RESULTADOS =====================
+\section{Resultados}
+\label{sec:resultados}
+
+Los resultados se extrajeron programáticamente del reporte de salida de
+CAESAR II v15 de la línea TAG 120 (PMTUB6-120-6; fecha de análisis:
+27/10/2026). El reporte incluye los esfuerzos de los casos 1 (HYD), 5 (SUS) y
+7 (EXP), los desplazamientos de los casos 2 y 6 (OPE) y las cargas en
+restricciones de los casos 1 (HYD), 8 y 9 (OPE). Los esfuerzos se expresan en
+\si{MPa}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos}
+\label{ssec:desplazamientos}
+
+La Tabla~\ref{tab:desplaz-max} resume los desplazamientos máximos, con signo y
+nodo, de los casos 2 (OPE) W+T1+P1 y 6 (OPE) L6=L2-L3, y la
+Figura~\ref{fig:desplazamientos} presenta el perfil nodal de $DX$, $DY$ y $DZ$
+del caso 2. El desplazamiento máximo es de \num{16.661}~\si{mm} en la
+dirección $-Z$ en el nodo 489, codo previo al bajante hacia el cabezal, y de
+\num{16.655}~\si{mm} en el caso 6; la coincidencia de ambos valores indica
+que el movimiento es térmico. Ese desplazamiento acumula la dilatación del
+recorrido en dirección $Z$ que precede al bajante, y el bajante de 1.95~\si{m}
+lo absorbe por flexión: el nodo 500 se desplaza \num{7.65}~\si{mm} en $-Z$ y
+el nodo 510, ya en el cabezal, solo \num{0.27}~\si{mm}. El cabezal se mueve
+poco por la proximidad del anclaje del nodo 630 ($DZ = -0.22$~\si{mm} en la
+te del nodo 520) y se dilata hacia su extremo libre, que alcanza
+\num{2.64}~\si{mm} en $-X$ en el nodo 590. Las guías de los nodos 80, 180,
+250, 290, 300 y 480 alcanzan en el caso 2 desplazamientos laterales de
+3.0~\si{mm}, igual a su holgura, es decir, cierran la holgura y entran en
+contacto; las de los nodos 120, 350, 390, 420 y 440 no llegan a cerrarla.
+Los apoyos verticales de los nodos 40, 180 y 350 se separan de la tubería en
+operación ($DY$ de +1.37, +2.41 y +1.18~\si{mm}, respectivamente).
+
+La Figura~\ref{fig:deformada} presenta una vista general del modelo de
+análisis con la configuración deformada en operación superpuesta a la
+geometría sin deformar; se distinguen las subidas verticales del trazado y
+el cabezal del extremo final, con desplazamientos de pocos milímetros a la
+escala de la línea completa.
+
+\input{assets/tab_desplazamientos_max.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_desplazamientos.png}
+    \caption{Perfil de desplazamientos nodales $DX$, $DY$ y $DZ$, caso 2 (OPE) W+T1+P1. Nodos en el orden del modelo.}
+    \label{fig:desplazamientos}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_3.png}
+    \caption{Vista general del modelo de análisis de la línea TAG 120 con la configuración deformada en operación (escala amplificada).}
+    \label{fig:deformada}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Esfuerzos}
+\label{ssec:esfuerzos}
+
+La Tabla~\ref{tab:cumplimiento} presenta el resultado de la verificación de
+esfuerzos de los tres casos con admisible de código. Los tres casos cumplen:
+el caso 1 (HYD) WW+HP alcanza 20.2~\% en el nodo 448 (\num{34.7}~\si{MPa}
+frente a \num{172.4}~\si{MPa}); el caso 5 (SUS) W+P1, 37.5~\% en el nodo 448
+(\num{43.2}~\si{MPa} frente a \num{115.1}~\si{MPa}); y el caso 7 (EXP)
+L7=L2-L5, 40.5~\% en el nodo 520 (\num{111.8}~\si{MPa} frente a
+\num{275.9}~\si{MPa}). El caso gobernante es el 7 (EXP). En cada caso, las
+dos filas del ramal NPS 1/2 (nodos 10 y 20 del elemento 10--20) no tienen
+admisible en el reporte, porque el material asignado a ese elemento carece
+de él (sección~\ref{ssec:condiciones}); esas filas no se computan en la
+relación de utilización.
+
+\input{assets/tab_cumplimiento.tex}
+
+La Figura~\ref{fig:esfuerzos} muestra la relación de utilización nodo a nodo
+de los tres casos. El caso de expansión presenta un pico aislado en la te del
+nodo 520 (40.5~\%), del lado de la derivación anclada, y valores de hasta
+23.0~\% en los codos de los nodos 398 a 410; el resto de la línea se mantiene
+por debajo de 22~\%. Los casos sostenido e hidrostático tienen su máximo en
+el codo de 45\textdegree{} del nodo 448 y en el apoyo del nodo 430, que
+delimitan el vano de 7.38~\si{m} comprendido entre los apoyos de los nodos
+430 y 440.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_esfuerzos.png}
+    \caption{Relación entre el esfuerzo de código y el admisible por nodo para los casos 1 (HYD), 5 (SUS) y 7 (EXP). La línea discontinua indica el límite de 100~\%.}
+    \label{fig:esfuerzos}
+\end{figure}
+
+La Tabla~\ref{tab:top5-ratio} lista los cinco nodos de mayor relación de
+utilización del caso gobernante. En el nodo 520 el rango de esfuerzo
+(\num{111.78}~\si{MPa}) combina flexión (\num{85.13}~\si{MPa}) y torsión
+(\num{35.74}~\si{MPa}) en el lado de la derivación NPS 3, con SIF de 2.274
+en el plano, 2.651 fuera del plano y 1.513 a torsión. Los nodos siguientes,
+410, 398, 409 y 399, pertenecen a los dos codos de la subida de los nodos
+390 a 410 y se sitúan entre 21.5 y 23.0~\%. Las tablas completas de
+esfuerzos por nodo de los tres casos se presentan en el
+\ref{appendix:esfuerzos}.
+
+\input{assets/tab_top5_ratio.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Cargas en Restricciones}
+\label{ssec:restricciones}
+
+La Tabla~\ref{tab:soportes} lista las restricciones del modelo. Por su
+extensión, las tablas de cargas en restricciones de las envolventes de
+operación, casos 8 (máximo algebraico) y 9 (mínimo algebraico) de los casos 2
+y 3, y del caso 1 (HYD) se presentan en el \ref{appendix:restricciones}
+(Tablas~\ref{tab:restricciones-c8}, \ref{tab:restricciones-c9}
+y~\ref{tab:restricciones-c1}). Las restricciones con holgura (GUI w/gap,
+X w/gap y Z w/gap) y los apoyos unidireccionales (+Y) hacen que el análisis
+sea no lineal: una guía transmite carga solo cuando el desplazamiento lateral
+cierra su holgura de 3.0~\si{mm}.
+
+\input{assets/tab_soportes.tex}
+
+Las cargas de la línea son moderadas. En el anclaje de entrada (nodo 610) las
+envolventes de operación dan $M_X = \num{908}$~\si{N.m}, $M_Z =
+\num{729}$~\si{N.m} y $F_Z = \num{575}$~\si{N} (caso 8) y $F_Y =
+\num{-1696}$~\si{N}, $M_Y = \num{-751}$~\si{N.m} y $F_X = \num{-703}$~\si{N}
+(caso 9). En el anclaje de la derivación del nodo 630 dan $M_Y =
+\num{792}$~\si{N.m} (caso 8) y $F_Y = \num{-1854}$~\si{N}, $M_X =
+\num{-684}$~\si{N.m} y $F_Z = \num{-661}$~\si{N} (caso 9). La mayor carga
+vertical en operación es la del apoyo del nodo 260 ($F_Y =
+\num{-2697}$~\si{N}, caso 9), seguida de la del apoyo del nodo 430 ($F_Y =
+\num{-2463}$~\si{N}, caso 9); en el caso 1 (HYD) la mayor carga vertical se
+registra en el apoyo del nodo 430, con $F_Y = \num{-2499}$~\si{N}. La mayor
+carga lateral corresponde a la guía del nodo 300 ($F_Z = \num{1286}$~\si{N},
+caso 8). El apoyo del nodo 530, en el cabezal, y las restricciones con
+holgura del nodo 590 no transmiten carga en ninguno de los casos reportados.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Figuras del Modelo}
+\label{ssec:figuras}
+
+Las Figuras~\ref{fig:vista-1} a~\ref{fig:vista-4} son vistas del modelo de
+análisis que recorren la línea por tramos, con la numeración de nodos, las
+válvulas y las restricciones. La Figura~\ref{fig:vista-1} muestra el tramo
+inicial, desde el anclaje de entrada y la válvula hasta el nodo 140; la
+Figura~\ref{fig:vista-2}, el tramo de los nodos 120 a 300, con las subidas
+de los nodos 160 a 170 y 270 a 280; la Figura~\ref{fig:vista-3}, el tramo de
+los nodos 280 a 420, con la subida de los nodos 330 a 340 y los apoyos
+regularmente espaciados de los nodos 350 a 390; y la
+Figura~\ref{fig:vista-4}, el tramo final de los nodos 430 a 590, con el
+bajante y el cabezal. Estas vistas se incluyen como referencia geométrica; la
+verificación de esfuerzos se sustenta en las Tablas~\ref{tab:cumplimiento}
+y~\ref{tab:top5-ratio}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_4.png}
+    \caption{Vista del modelo de análisis, tramo inicial (nodos 20 a 140): numeración de nodos, válvula y restricciones.}
+    \label{fig:vista-1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_5.png}
+    \caption{Vista del modelo de análisis, tramo de los nodos 120 a 300: numeración de nodos y restricciones.}
+    \label{fig:vista-2}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_6.png}
+    \caption{Vista del modelo de análisis, tramo de los nodos 280 a 420: numeración de nodos y restricciones.}
+    \label{fig:vista-3}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_7.png}
+    \caption{Vista del modelo de análisis, tramo final (nodos 430 a 590) con el bajante y el cabezal: numeración de nodos y restricciones.}
+    \label{fig:vista-4}
+\end{figure}

@@ -1,0 +1,134 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Rango de Expansión en la Te del Nodo 520}
+\label{ssec:gobernante}
+
+El caso 7 (EXP) L7=L2-L5 gobierna la línea con una relación de utilización
+de 40.5~\% en el nodo 520 (\num{111.8}~\si{MPa} frente a
+\num{275.9}~\si{MPa}), lo que deja un margen de 59.5~\% respecto al rango
+admisible $S_A$. El nodo 520 es la primera te del cabezal, de la que nace la
+derivación NPS 3 anclada en el nodo 630 a solo 0.19~\si{m} de distancia
+(0.124~\si{m} de tubería y el par de bridas). El valor gobernante corresponde
+al lado de la derivación, donde coinciden flexión y torsión: con el esfuerzo
+axial del reporte ($F/A = -0.81$~\si{MPa}), la flexión intensificada
+($S_b = 85.13$~\si{MPa}) y la torsión ($S_t = 35.74$~\si{MPa}), la
+Ecuación~(\ref{eq:se}) da $S_E = \sqrt{(0.81 + 85.13)^2 + (2 \times
+35.74)^2} = \num{111.78}$~\si{MPa}, el valor del reporte. La torsión aporta
+de forma apreciable al rango, a diferencia de los codos del trazado, donde
+domina la flexión.
+
+El origen del rango es la dilatación del recorrido principal que llega al
+cabezal. El codo del nodo 489 se desplaza \num{16.66}~\si{mm} en $-Z$ en
+operación y el bajante de 1.95~\si{m} de los nodos 500 a 510 reduce ese
+movimiento a \num{0.27}~\si{mm} en la entrada del cabezal, a costa de
+transmitirle momentos. En el cabezal, el único elemento que se opone a esos
+momentos es la derivación anclada de la te del nodo 520: el apoyo del nodo
+530 no entra en contacto, las restricciones del nodo 590 no cierran su
+holgura y las otras tres derivaciones terminan libres. Como consecuencia, el
+tramo del cabezal comprendido entre los nodos 520 y 590 gira prácticamente
+como un sólido rígido ($RX = -0.144$\textdegree{} en todos sus nodos, caso 2)
+y su rango de esfuerzo es casi nulo, mientras que la derivación corta y
+rígida hacia el nodo 630 concentra la flexión y la torsión en la te. El
+resultado depende, por tanto, de la condición de frontera de las
+derivaciones: si las de los nodos 650, 670 y 680 se conectan en campo a
+boquillas de equipo, como la del nodo 630, el cabezal quedaría más
+restringido y el rango de esfuerzo se redistribuiría entre las cuatro tes,
+lo que el modelo actual no evalúa (sección~\ref{sec:recomendaciones}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 5 (SUS) alcanza 37.5~\% en el nodo 448 (\num{43.2}~\si{MPa} frente a
+\num{115.1}~\si{MPa}), inicio del codo de 45\textdegree{} contiguo al apoyo
+del nodo 440, y 34.6~\% en el apoyo del nodo 430. Ambos puntos delimitan el
+vano de 7.38~\si{m} entre los apoyos de los nodos 430 y 440, el más largo de
+la línea, cuyo momento flector por peso, amplificado en el nodo 448 por el SIF
+del codo (3.611 en el plano), gobierna el caso sostenido. El caso 1 (HYD)
+alcanza 20.2~\% en el mismo nodo 448 (\num{34.7}~\si{MPa} frente a
+\num{172.4}~\si{MPa}; 20.15~\% en la fila del nodo, que la
+Tabla~\ref{tab:top5-hyd} redondea a 20.1~\%), y los cinco nodos de mayor
+relación de ambos casos son los mismos y en el mismo orden: 448, 430, 449,
+290 y 278 (Tablas~\ref{tab:top5-sus} y~\ref{tab:top5-hyd}), como
+corresponde a dos casos de peso y presión que difieren en la presión
+aplicada, en el contenido de agua y en el admisible. La prueba hidrostática
+no condiciona el diseño.
+
+\input{assets/tab_top5_sus.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+El extremo NPS 4 de la reducción 20--600 se modela con el espesor de
+6.020~\si{mm} (Sch 40S) del par de bridas contiguo. El esfuerzo longitudinal
+por presión del reporte en el nodo 600 es de 2.97~\si{MPa}, valor que se
+reproduce con la expresión
+\begin{equation}
+    S_{LP} = \frac{P \, d^2}{D_o^2 - d^2},
+    \qquad d = D_o - 2\,(t_n - c),
+    \label{eq:slp}
+\end{equation}
+donde $P = 0.6$~\si{MPa} es la presión de operación, $D_o = 114.3$~\si{mm} el
+diámetro exterior, $t_n = 6.020$~\si{mm} el espesor nominal, $c =
+1.0$~\si{mm} el sobreespesor de corrosión y $d$ el diámetro interior
+corroído; con el espesor Sch 10S de 3.048~\si{mm} resultarían
+7.92~\si{MPa}. El módulo resistente de la sección,
+\begin{equation}
+    Z = \frac{\pi \left( D_o^4 - d^4 \right)}{32\, D_o},
+    \label{eq:z}
+\end{equation}
+es de \num{45.1e3}~\si{mm^3} con el espesor corroído de la cédula 40S y de
+\num{19.9e3}~\si{mm^3} con el de la cédula 10S, un cociente de 2.27. Si la
+reducción real tiene en su extremo menor el espesor Sch 10S, el rango EXP del
+nodo 600, hoy de 16.0~\%, aumentaría en esa proporción, a igualdad de
+momentos y de SIF, hasta un valor estimado del orden de 37~\%, todavía
+inferior al del caso gobernante. El veredicto de la línea no cambia, pero el
+espesor modelado debe confirmarse (sección~\ref{sec:recomendaciones}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+Los desplazamientos de operación, de hasta \num{16.66}~\si{mm}, son de
+origen térmico y se distribuyen a lo largo de un trazado con numerosos
+cambios de dirección y subidas verticales que aportan flexibilidad; por ello
+el rango de expansión de los codos del recorrido principal no supera
+23.0~\% (codos de los nodos 398 a 410). Seis de las once guías cierran su
+holgura en operación, pero con cargas laterales bajas, de hasta
+\num{1286}~\si{N} (guía del nodo 300, caso 8), y los apoyos verticales de
+los nodos 40, 180 y 350 se separan de la tubería en operación sin que ello
+produzca esfuerzos significativos. El apoyo del nodo 530, en el cabezal, no
+transmite carga en ninguno de los casos reportados, tampoco en la prueba
+hidrostática; su condición real debe confirmarse, porque un apoyo activo en
+ese punto modificaría la distribución de momentos en la te del nodo 520.
+
+Los dos anclajes reciben cargas moderadas, de origen principalmente térmico:
+en el anclaje de entrada (nodo 610) la carga vertical pasa de
+\num{-978}~\si{N} en la prueba hidrostática a \num{-1696}~\si{N} en la
+envolvente mínima de operación, con momentos de hasta \num{908}~\si{N.m}
+($M_X$, caso 8), y en el anclaje de la derivación (nodo 630) los momentos
+alcanzan \num{792}~\si{N.m} ($M_Y$, caso 8) y \num{-684}~\si{N.m} ($M_X$,
+caso 9). Si alguno de estos anclajes representa una boquilla de equipo, sus
+cargas deben contrastarse con las admisibles del fabricante. El extremo del
+cabezal (nodo 590) se desplaza \num{2.64}~\si{mm} en $-X$ y los extremos de
+las derivaciones libres entre \num{0.78} y \num{2.35}~\si{mm}; si estos
+extremos se conectan en campo a equipos, esos desplazamientos generarían
+cargas no evaluadas en este análisis (sección~\ref{sec:alcance}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea TAG 120 cumple ASME B31.3-2022 en los tres casos verificados. El
+diseño está gobernado por el rango de expansión en la te del nodo 520
+(40.5~\%), donde la derivación corta anclada en el nodo 630 concentra la
+flexión y la torsión que el recorrido principal transmite al cabezal; el
+esfuerzo sostenido (37.5~\%) está gobernado por el vano de 7.38~\si{m} entre
+los apoyos de los nodos 430 y 440, y la prueba hidrostática (20.2~\%) tiene
+margen amplio. Los puntos que requieren atención son la condición de
+frontera real de las derivaciones de los nodos 650, 670 y 680 frente a la
+del nodo 630, las cargas en los anclajes de los nodos 610 y 630, la
+condición del apoyo del nodo 530 y dos aspectos de consistencia del modelo:
+el material genérico asignado al tramo inicial (elementos 10--20 y 20--30) y
+el espesor del extremo menor de la reducción 20--600.

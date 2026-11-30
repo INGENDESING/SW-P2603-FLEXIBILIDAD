@@ -1,0 +1,189 @@
+% ===================== RESULTADOS =====================
+\section{Resultados}
+\label{sec:resultados}
+
+Los resultados se extrajeron programáticamente del reporte de salida de
+CAESAR II v15 de la línea PCF 206 (fecha de análisis: 04/10/2026). El
+reporte incluye los esfuerzos de los casos 1 (HYD), 5 (SUS) y 7 (EXP), los
+desplazamientos de los casos 2 y 6 (OPE) y las cargas en restricciones de los
+casos 1 (HYD), 8 y 9 (OPE). Los esfuerzos se expresan en \si{MPa}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos}
+\label{ssec:desplazamientos}
+
+La Tabla~\ref{tab:desplaz-max} resume los desplazamientos máximos, con signo y
+nodo, de los casos 2 (OPE) W+T1+P1 y 6 (OPE) L6=L2-L3, y la
+Figura~\ref{fig:desplazamientos} presenta el perfil nodal de $DX$, $DY$ y $DZ$
+del caso 2. El desplazamiento máximo es de \num{6.176}~\si{mm} en la
+dirección $-Z$ en el nodo 189 (caso 2) y de \num{6.146}~\si{mm} en el mismo
+nodo para el efecto térmico aislado del caso 6; la similitud de ambos valores
+indica que el movimiento es esencialmente térmico. El nodo 189 pertenece al
+desvío que sigue al tramo horizontal de 10.0~\si{m} de los nodos 130 a 170.
+En ese tramo el desplazamiento axial cambia de signo cerca del apoyo del nodo
+140 ($DZ = 0.236$~\si{mm}): el extremo del lado de la bomba se desplaza
+\num{4.262}~\si{mm} en $+Z$ en el codo del nodo 130, y el extremo opuesto
+\num{5.797}~\si{mm} en $-Z$ en el nodo 170. En la parte alta de la línea, el
+codo del nodo 350 se desplaza \num{5.091}~\si{mm} en $-X$ y el nodo 360
+\num{4.435}~\si{mm} en $+Y$. La pierna de arranque se eleva por dilatación
+(\num{2.259}~\si{mm} en el nodo 130) y separa la tubería de los apoyos de los
+nodos 135 ($DY = 2.208$~\si{mm}) y 150, y la dilatación de la pierna de los
+nodos 190 a 200 separa la del apoyo del nodo 210 ($DY = 1.082$~\si{mm}). Las
+guías de los nodos 135, 160, 230 y 390 no cierran su holgura de 3.0~\si{mm}
+(desplazamiento lateral máximo de 1.03~\si{mm}, en el nodo 230), mientras que
+la restricción $Z$ del nodo 370 alcanza un desplazamiento de
+\num{-3.000}~\si{mm}, igual a su holgura, y entra en contacto.
+
+\input{assets/tab_desplazamientos_max.tex}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_desplazamientos.png}
+    \caption{Perfil de desplazamientos nodales $DX$, $DY$ y $DZ$, caso 2 (OPE) W+T1+P1. Nodos en el orden del modelo.}
+    \label{fig:desplazamientos}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Esfuerzos}
+\label{ssec:esfuerzos}
+
+La Tabla~\ref{tab:cumplimiento} presenta el resultado de la verificación de
+esfuerzos de los tres casos con admisible de código. Los tres casos cumplen:
+el caso 1 (HYD) WW+HP alcanza 17.6~\% en el nodo 398 (\num{30.3}~\si{MPa}
+frente a \num{172.4}~\si{MPa}); el caso 5 (SUS) W+P1, 32.3~\% en el nodo 398
+(\num{37.2}~\si{MPa} frente a \num{115.1}~\si{MPa}); y el caso 7 (EXP)
+L7=L2-L5, 41.6~\% en el nodo 50 (\num{117.7}~\si{MPa} frente a
+\num{282.7}~\si{MPa}). El caso gobernante es el 7 (EXP).
+
+\input{assets/tab_cumplimiento.tex}
+
+La Figura~\ref{fig:esfuerzos} muestra la relación de utilización nodo a nodo
+de los tres casos. El caso de expansión presenta sus máximos en el arranque
+de NPS 4, entre el anclaje de la bomba y el \textit{weldolet} del nodo 50
+(entre 23.9~\% y 41.6~\%), y no supera 20~\% en el resto de la línea; el caso
+sostenido se mantiene por debajo de 22~\% salvo en el codo del nodo 398
+(32.3~\%); y el caso hidrostático reproduce la forma del sostenido con menor
+amplitud, porque su admisible es mayor.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/fig_esfuerzos.png}
+    \caption{Relación entre el esfuerzo de código y el admisible por nodo para los casos 1 (HYD), 5 (SUS) y 7 (EXP). La línea discontinua indica el límite de 100~\%.}
+    \label{fig:esfuerzos}
+\end{figure}
+
+La Tabla~\ref{tab:top5-ratio} lista los cinco nodos de mayor relación de
+utilización del caso gobernante. En el nodo 50 el esfuerzo de flexión
+(\num{114.56}~\si{MPa}) aporta casi la totalidad del rango de esfuerzo
+(\num{117.66}~\si{MPa}), con un SIF en el plano de 2.502 correspondiente al
+\textit{weldolet}. Los nodos 20, 30 y 40, de tubería recta NPS 4 Sch 10S
+situada entre el anclaje y el \textit{weldolet}, se sitúan entre 23.9~\% y
+30.2~\%, y el quinto nodo, el codo del nodo 428, alcanza 19.1~\%. Las tablas
+completas de esfuerzos por nodo de los tres casos se presentan en el
+\ref{appendix:esfuerzos}.
+
+\input{assets/tab_top5_ratio.tex}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Cargas en Restricciones}
+\label{ssec:restricciones}
+
+La Tabla~\ref{tab:soportes} lista las restricciones del modelo. Las
+Tablas~\ref{tab:restricciones-c8} y~\ref{tab:restricciones-c9} presentan las
+cargas de las envolventes de operación, casos 8 (máximo algebraico) y 9
+(mínimo algebraico) de los casos 2 y 3; las cargas del caso 1 (HYD) se
+presentan en el \ref{appendix:restricciones}. Las restricciones con
+holgura (GUI w/gap y Z w/gap) y los apoyos unidireccionales (+Y) hacen que el
+análisis sea no lineal: una guía transmite carga solo cuando el desplazamiento
+lateral cierra su holgura de 3.0~\si{mm}, y un apoyo +Y deja de transmitirla
+cuando la tubería se levanta.
+
+\input{assets/tab_soportes.tex}
+
+\input{assets/tab_restricciones_c8.tex}
+
+\input{assets/tab_restricciones_c9.tex}
+
+Las cargas más relevantes corresponden al anclaje del nodo 10, que representa
+la boquilla de descarga de la bomba: $M_X = \num{2327}$~\si{N.m},
+$F_Z = \num{2117}$~\si{N} y $M_Z = \num{287}$~\si{N.m} en el caso 8, y
+$F_Y = \num{-5885}$~\si{N} en el caso 9, frente a $F_Y = \num{-2730}$~\si{N}
+en el caso 1 (HYD). El anclaje del nodo 480 recibe $M_Z = \num{-1433}$~\si{N.m},
+$F_Y = \num{-3085}$~\si{N} y $F_X = \num{-691}$~\si{N} en el caso 9. Entre
+los apoyos, la mayor carga vertical en operación es la del nodo 160
+($F_Y = \num{-5462}$~\si{N}, con una fuerza de fricción
+$F_Z = \num{-1511}$~\si{N}, caso 9), seguida de los nodos 390
+($F_Y = \num{-3909}$~\si{N}) y 230 ($F_Y = \num{-3719}$~\si{N}). Los apoyos
+de los nodos 135, 150 y 210 registran $F_Y = 0$ en el caso 8, lo que
+confirma su despegue en operación. Las guías no transmiten carga en ningún
+caso, y la restricción $Z$ del nodo 370 transmite solo \num{-23}~\si{N}
+(caso 9). En el caso 1 (HYD) la mayor carga vertical se registra en el apoyo
+del nodo 390, con $F_Y = \num{-3964}$~\si{N}.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Figuras del Modelo}
+\label{ssec:figuras}
+
+La Figura~\ref{fig:modelo3d} presenta el trazado de la línea en el modelo de
+diseño, del que se obtuvo la geometría del análisis. Se distinguen la bomba
+centrífuga horizontal con su descarga vertical y sus válvulas, el tramo
+horizontal soportado en pórticos, la subida al nivel elevado y la bajada junto
+a una columna hasta el nivel inferior, donde la línea termina. Las llamadas
+numeradas señalan los soportes del trazado, que coinciden en ubicación general
+con las restricciones del modelo de análisis.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_1.png}
+    \caption{Vista tridimensional del trazado de la línea PCF 206 en el modelo de diseño.}
+    \label{fig:modelo3d}
+\end{figure}
+
+La Figura~\ref{fig:modelo-analisis} muestra el modelo de análisis completo con
+la numeración de nodos y los símbolos de restricción. Se identifican el
+anclaje del nodo 10 en la descarga de la bomba, el tramo horizontal largo
+entre los codos de los nodos 130 y 170 con sus cuatro apoyos, la pierna
+vertical de los nodos 190 a 200, el tramo superior con las tes de los nodos
+220 y 240, la pierna descendente de los nodos 360 a 380 y el tramo final con
+sus válvulas hasta el anclaje del nodo 480.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_5.png}
+    \caption{Modelo de análisis de la línea PCF 206 con numeración de nodos y ubicación de restricciones.}
+    \label{fig:modelo-analisis}
+\end{figure}
+
+Las Figuras~\ref{fig:mapa-sus-general} a~\ref{fig:mapa-sus-detalle-2}
+presentan el mapa de relación de esfuerzo de código del caso sostenido,
+caso 5 (SUS) W+P1, sobre el modelo de análisis: la
+Figura~\ref{fig:mapa-sus-general} recorre la línea completa, la
+Figura~\ref{fig:mapa-sus-detalle-1} amplía el arranque y el tramo horizontal
+largo, y la Figura~\ref{fig:mapa-sus-detalle-2}, el tramo elevado y las
+piernas verticales. La línea se encuentra casi en su totalidad en el primer
+nivel de la escala (inferior a 20~\%); solo los codos de los nodos 130 y 380
+a 400 alcanzan el segundo nivel (entre 20~\% y 40~\%), en concordancia con
+la Tabla~\ref{tab:top5-sus}. Estas figuras representan el caso sostenido; la
+distribución del caso gobernante, el de expansión, se presenta en la
+Figura~\ref{fig:esfuerzos} y en la Tabla~\ref{tab:top5-ratio}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_2.png}
+    \caption{Mapa de relación de esfuerzo de código, caso 5 (SUS) W+P1: vista general del modelo de análisis.}
+    \label{fig:mapa-sus-general}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{assets/img_3.png}
+    \caption{Mapa de relación de esfuerzo de código, caso 5 (SUS) W+P1: detalle del arranque y del tramo horizontal largo.}
+    \label{fig:mapa-sus-detalle-1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{assets/img_4.png}
+    \caption{Mapa de relación de esfuerzo de código, caso 5 (SUS) W+P1: detalle del tramo elevado y de las piernas verticales.}
+    \label{fig:mapa-sus-detalle-2}
+\end{figure}

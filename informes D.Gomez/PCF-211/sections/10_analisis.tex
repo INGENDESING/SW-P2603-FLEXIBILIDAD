@@ -1,0 +1,119 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 130}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+23.6~\% en el nodo 130 (\num{27.2}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 76.4~\% respecto al admisible $S_h$. El nodo 130 es
+la te soldada que une el cabezal en NPS 20 con el segundo ramal en NPS 16, y
+el valor máximo corresponde a la sección del ramal (elemento 130--131,
+$D_o = 406.4$~\si{mm}, espesor de 6.350~\si{mm}). En esa sección concurren la
+componente longitudinal de presión ($S_{LP} = 10.95$~\si{MPa}), el esfuerzo
+de flexión intensificado ($S_b = 15.68$~\si{MPa}, con $i_i = 1.917$ e
+$i_o = 2.117$) y un esfuerzo de torsión de 2.66~\si{MPa}. Su combinación
+reproduce el esfuerzo de código del reporte:
+$\sqrt{(10.95 + 15.68)^2 + (2 \times 2.66)^2} = 27.15$~\si{MPa}, lo que
+confirma que el esfuerzo sostenido se calcula con la componente de presión
+sumada a la axial, conforme a la formulación activa en el
+modelo~\cite{hexagon_cc178}.
+
+La flexión en el nodo 130 se origina en el tramo del segundo ramal comprendido
+entre la te y el codo del nodo 200, de 1.9~\si{m}, que no tiene apoyos y
+soporta en voladizo la válvula bridada de \num{2667}~\si{N} de los nodos
+160--170; el primer apoyo del ramal es el del nodo 210, después del codo. La
+te homóloga del nodo 90 se encuentra en la misma situación, con la válvula de
+los nodos 70--80 en el primer ramal, que además termina en el extremo libre
+del nodo 10, y alcanza 23.1~\% con el mismo esfuerzo de flexión. El resultado
+es, por tanto, un esfuerzo primario de peso concentrado en las uniones del
+múltiple, con margen amplio. Debe tenerse presente que, si el nodo 10 o los
+extremos del cabezal se conectan en campo a una boquilla de bomba, esa
+conexión aportaría una reacción que el modelo no representa: los esfuerzos
+sostenidos en las tes cambiarían y aparecerían cargas en la boquilla que este
+análisis no evalúa (sección~\ref{sec:alcance}).
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 130 (16.0~\%), con un
+esfuerzo de código de \num{27.6}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su
+menor relación de utilización no proviene de un esfuerzo menor, ya que el
+esfuerzo de código es prácticamente igual al del caso SUS, sino de un
+admisible mayor (\num{172.4}~\si{MPa}, igual al esfuerzo de fluencia del
+material asignado en el modelo) frente al admisible sostenido de
+\num{115.1}~\si{MPa}. La prueba hidrostática, por tanto, no condiciona el
+diseño.
+
+El caso 7 (EXP) alcanza 11.5~\% en el nodo 240 (\num{31.3}~\si{MPa} frente a
+\num{272.3}~\si{MPa}), extremo NPS 10 del reductor de los nodos 230--240,
+seguido del nodo 250 y de los nodos 199, 200 y 198 del codo
+(Tabla~\ref{tab:top5-exp}). El rango de expansión se concentra en el tramo
+final del segundo ramal porque es el único que conecta el múltiple con el
+anclaje del nodo 260: el resto del sistema termina en extremos libres y su
+dilatación se desarrolla sin restricción, como muestra el giro de conjunto
+descrito en la sección~\ref{ssec:desplazamientos}. En el nodo 240 el rango
+está dominado por la flexión (\num{27.09}~\si{MPa}), amplificada por el SIF
+del reductor (1.446). El admisible del caso EXP varía de nodo a nodo porque el
+modelo aplica la forma liberal de $S_A$ (Ecuación~\ref{eq:sa_lib}), que
+añade al rango admisible la diferencia entre $S_h$ y el esfuerzo sostenido
+$S_L$ de cada nodo. En la te del nodo 130 la relación del caso EXP es de solo
+2.9~\%, lo que confirma que su criticidad es de origen sostenido.
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+La Tabla~\ref{tab:top5-hyd} confirma que los nodos de mayor relación en el
+caso HYD (130, 90, 198, 180 y 200) son, en el mismo orden, los del caso SUS,
+como corresponde a dos casos de peso y presión que difieren en la presión
+aplicada, en el contenido de agua y en el admisible.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+El desplazamiento máximo, \num{4.796}~\si{mm} en $+Z$ en el nodo 10, se
+produce en el extremo libre del primer ramal y forma parte del giro del
+múltiple alrededor del eje vertical que provoca la dilatación del sistema
+contra el único anclaje. Si el nodo 10 se conecta en campo a una boquilla de
+bomba o a otra línea, ese desplazamiento no podría desarrollarse libremente y
+generaría cargas no evaluadas en este análisis; lo mismo aplica a los
+\num{3.571}~\si{mm} en $-X$ del extremo del cabezal en el nodo 110.
+
+Las cargas en el anclaje del nodo 260 cierran el equilibrio de las fuerzas
+horizontales del sistema. En dirección $Z$, la fuerza del anclaje en
+operación ($F_Z = \num{-8968}$~\si{N}, caso 9) equilibra la suma de las
+fuerzas de fricción de los cuatro apoyos y de la guía del nodo 95 en el
+caso 8 ($1423 + 95 + 2223 + 2543 + 2683 = \num{8967}$~\si{N}), lo que indica
+que la dilatación del tramo entre el codo del nodo 200 y el anclaje, y la del
+cabezal, están restringidas principalmente por fricción. En dirección
+vertical, la operación redistribuye la carga entre los apoyos de los nodos 210
+y 220 y el anclaje: el apoyo del nodo 220 pasa de \num{-765}~\si{N} en el
+caso 1 (HYD) a \num{-8352}~\si{N} en el caso 9, mientras que el anclaje pasa
+de \num{-1017}~\si{N} a $F_Y = \num{+5392}$~\si{N} (caso 8), es decir, a una
+fuerza ascendente sobre el anclaje. Todos los apoyos +Y permanecen en
+contacto en el caso 2 (desplazamiento vertical nulo). El anclaje debe
+diseñarse, por tanto, para la inversión de la carga vertical, junto con
+$M_Y = \num{4547}$~\si{N.m} y $M_X = \num{-2546}$~\si{N.m}. Como la solución
+depende del estado de contacto de los apoyos y de la guía del nodo 95, que
+cierra su holgura, las holguras y el coeficiente de fricción reales influyen
+directamente en la distribución de estas cargas.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 211 cumple ASME B31.3-2022 en los tres casos verificados, con
+márgenes amplios. El diseño está gobernado por el esfuerzo sostenido en las
+tes soldadas de los nodos 130 (23.6~\%) y 90 (23.1~\%), producido por el peso
+de las válvulas en los tramos sin apoyo de los ramales en NPS 16. El rango de
+expansión (11.5~\%) y la prueba hidrostática (16.0~\%) tienen margen amplio.
+Los puntos que requieren atención son las condiciones de frontera del modelo,
+con un único anclaje y tres extremos libres en un múltiple que, según el
+modelo de diseño, se conecta a bombas centrífugas; la inversión de la carga
+vertical en el anclaje del nodo 260; y la diferencia de temperatura asignada
+a la brida de los nodos 10--20 (90~\si{\celsius}) respecto al resto de la
+línea (85~\si{\celsius}).

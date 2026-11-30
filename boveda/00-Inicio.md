@@ -18,6 +18,8 @@ Mapa de contenido de la memoria persistente del proyecto. Esta bóveda sobrevive
 - [[20-Lineas/Resumen de líneas|Resumen de líneas]] — tabla verdad CAESAR de las 8 líneas
 - Notas individuales: [[20-Lineas/SIM-002|SIM-002]] · [[20-Lineas/SIM-003|SIM-003]] · [[20-Lineas/SIM-007|SIM-007]] · [[20-Lineas/SIM-008|SIM-008]] · [[20-Lineas/SIM-009|SIM-009]] · [[20-Lineas/SIM-010|SIM-010]] · [[20-Lineas/SIM-011|SIM-011]] · [[20-Lineas/SIM-012|SIM-012]]
 
+- [[20-Lineas/Paquete D.Gomez|Paquete D.Gomez]] — carpeta 22: 16 líneas del Ing. D. Gómez (CAESAR II v15), informes DOCS-192→207 en `informes D.Gomez/` (2026-11-30)
+
 ### Decisiones y lecciones
 - [[30-Decisiones/Decisiones y lecciones|Decisiones y lecciones]] — por qué se hizo cada cosa, errores ya resueltos (no repetirlos)
 

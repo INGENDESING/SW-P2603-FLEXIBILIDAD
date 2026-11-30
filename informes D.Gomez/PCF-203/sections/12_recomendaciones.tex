@@ -1,0 +1,23 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea PCF 203.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Confirmar si el extremo del recorrido NPS 10 (nodo 520) se une en campo al ramal NPS 10 del conjunto NPS 24 (nodo 770). En caso afirmativo, unir ambos nodos en el modelo, ejecutar de nuevo el análisis y verificar los esfuerzos del tramo descendente de los nodos 430 a 520, el rango de expansión en la unión y las cargas del apoyo del nodo 590 y del anclaje del nodo 650. \\
+        & Ingeniería & Confirmar la condición real de los demás extremos libres (nodos 100, 530, 540, 720, 750, 790, 800 y 810). Si alguno se conecta a una boquilla de equipo o a otra línea, incorporar esa condición al modelo y verificar las cargas resultantes. \\
+        & Ingeniería & Revisar la densidad del fluido asignada a la zona a 65~\si{\celsius} (997~\si{kg/m^3}) y ajustarla a la del fluido a la temperatura de operación en la próxima revisión del modelo. \\
+        & Ingeniería & Verificar el apoyo del nodo 590 y su estructura para $F_Y = \num{-20646}$~\si{N} y el apoyo del nodo 700 para \num{-9211}~\si{N} (caso 1). Confirmar si el anclaje del nodo 10 corresponde a una boquilla de equipo; en tal caso, comparar sus cargas de operación ($M_X = \num{5793}$~\si{N.m}; $F_Y = \num{-9756}$~\si{N}) con las admisibles del fabricante. \\
+        & Ingeniería & Confirmar la función de los apoyos de los nodos 330 y 340, que prácticamente no reciben carga en el modelo. \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías, de los apoyos con holgura de los nodos 260 y 500 y de las restricciones de los nodos 90 y 550, y la de 1.0~\si{mm} de los topes $Z$ de los nodos 260 y 500, porque la distribución de cargas calculada depende del cierre de esas holguras. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

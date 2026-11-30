@@ -1,0 +1,52 @@
+% Separador decimal: punto (convencion del paquete). babel-spanish convierte el punto
+% decimal en coma dentro del modo matematico (y por tanto en num de siunitx);
+% el comando decimalpoint de babel lo anula.
+\decimalpoint
+
+\pagestyle{corporativo}
+
+\begin{frontmatter}
+
+	\title{\projecttitle}
+
+	\author[inst1]{D. Gómez}
+
+	\author[inst1]{F. Navia}
+
+	\author[inst1]{H. Rosero}
+
+	\address[inst1]{DML Ingenieros Consultores S.A.S., Cali, Colombia, 760025}
+
+	\begin{abstract}
+		\thispagestyle{corporativo}
+		Se presenta el análisis de flexibilidad de la línea PCF 204 del
+		proyecto P2603 SW-K60 para Smurfit Westrock, ejecutado conforme a
+		ASME B31.3-2022 con el software CAESAR II v15. La línea, de acero
+		inoxidable ASTM A312 TP304L en NPS 16, con extremos en NPS 10 del lado
+		de la bomba y en NPS 20 del lado del tanque, opera con agua a 6~\si{bar}
+		y 90~\si{\celsius} y se prueba hidrostáticamente a 9~\si{bar}. Se
+		evaluaron nueve casos de carga, de los cuales tres tienen verificación
+		de código: prueba hidrostática (HYD), sostenido (SUS) y rango de
+		expansión (EXP). Los tres casos cumplen el criterio de esfuerzo en la
+		configuración modelada. El caso gobernante es el 5 (SUS) W+P1, con un
+		esfuerzo de código de \num{42.9}~\si{MPa} frente a un admisible de
+		\num{115.1}~\si{MPa} en el nodo 50, codo al pie del montante del lado
+		del tanque, lo que corresponde a una relación de utilización de
+		37.2~\%. El caso EXP alcanza 29.8~\% en el codo del nodo 288 y el caso
+		HYD 23.9~\% en el nodo 50. El modelo no tiene anclajes y las bridas de
+		bomba y tanque son extremos libres: no se calculan cargas en boquillas
+		y el rango de expansión puede estar subestimado. La línea debe
+		reevaluarse con las boquillas modeladas antes de su aceptación
+		definitiva.
+	\end{abstract}
+
+	\begin{keyword}
+		flexibilidad de tuberías \sep CAESAR II \sep ASME B31.3 \sep
+		esfuerzo sostenido \sep rango de esfuerzo por desplazamiento \sep
+		prueba hidrostática
+	\end{keyword}
+
+\end{frontmatter}
+
+\pagestyle{corporativo}
+\thispagestyle{corporativo}

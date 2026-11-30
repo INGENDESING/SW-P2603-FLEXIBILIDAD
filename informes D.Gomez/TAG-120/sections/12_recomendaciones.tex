@@ -1,0 +1,23 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea TAG 120.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Asignar al ramal NPS 1/2 (elemento 10--20) y a la válvula de entrada (elemento 20--30) el material A312 TP304L de la especificación SSS3 y recalcular la línea, de modo que todo el modelo quede verificado conforme a ASME B31.3-2022. \\
+        & Ingeniería & Confirmar la condición real de las derivaciones de los nodos 650, 670 y 680, modeladas como extremos libres, frente a la del nodo 630, modelada como anclaje. Si se conectan a boquillas de equipo, incorporar esa condición al modelo y verificar de nuevo las tes del cabezal y las cargas en las conexiones. \\
+        & Ingeniería & Verificar las estructuras o equipos que reciben los anclajes de los nodos 610 y 630 con las cargas de las envolventes de operación y de la prueba hidrostática (Tablas~\ref{tab:restricciones-c8}, \ref{tab:restricciones-c9} y~\ref{tab:restricciones-c1}); si alguno corresponde a una boquilla de equipo, contrastar sus cargas con las admisibles del fabricante. \\
+        & Ingeniería & Confirmar el espesor del extremo NPS 4 de la reducción 20--600, modelado con 6.020~\si{mm} (Sch 40S), y la condición del apoyo vertical del nodo 530, que no transmite carga en ninguno de los casos reportados; actualizar el modelo y recalcular si alguno difiere de lo instalado. \\
+        & Ingeniería & Confirmar en el diseño de soportes la separación de 7.38~\si{m} entre los apoyos de los nodos 430 y 440, que gobierna el caso sostenido (37.5~\% en el nodo 448); si se añade un apoyo intermedio, incorporarlo al modelo y verificar de nuevo la línea. \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías y de las restricciones de los nodos 40 y 590, porque la distribución de cargas calculada depende del cierre de esas holguras. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

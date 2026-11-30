@@ -1,0 +1,67 @@
+% ===================== ALCANCE =====================
+\section{Alcance y Limitaciones}
+\label{sec:alcance}
+
+\subsection{Alcance del Estudio}
+
+El análisis comprende la línea PCF 204, de 43.6~\si{m} de longitud modelada,
+compuesta por un recorrido principal en NPS 16, un tramo en NPS 10 del lado de
+la bomba, un tramo en NPS 20 del lado del tanque y dos ramales cortos en NPS 2
+y NPS 3 (Tabla~\ref{tab:alcance_incluido}). El modelo de análisis se extiende
+entre la brida NPS 10 del nodo 380, del lado de la bomba, y la brida NPS 20
+del nodo 400, del lado del tanque.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos incluidos en el alcance del análisis.}
+    \label{tab:alcance_incluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Modelo de elementos finitos de la línea PCF 204 con 41 elementos, 14 codos, 2 reductores, 3 válvulas bridadas, 2 bridas, 1 elemento rígido sin tipo y 1 te sin refuerzo (Tabla~\ref{tab:componentes}). \\
+        & Evaluación de esfuerzos según ASME B31.3-2022 en los tres casos con verificación de código: 1 (HYD) WW+HP, 5 (SUS) W+P1 y 7 (EXP) L7=L2-L5. \\
+        & Desplazamientos nodales del caso de operación 2 (OPE) W+T1+P1 y del caso térmico 6 (OPE) L6=L2-L3. \\
+        & Cargas en restricciones del caso 1 (HYD) y de las envolventes de operación 8 y 9 (OPE). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Condiciones de Frontera del Modelo}
+
+El modelo no tiene anclajes. Sus cuatro extremos carecen de restricción y se
+comportan como extremos libres: la brida NPS 10 del nodo 380, en el lado de la
+bomba; la brida NPS 20 del nodo 400, en el lado del tanque; y los extremos de
+los ramales cortos NPS 2 (nodo 10) y NPS 3 (nodo 410) de la te del nodo 20.
+En consecuencia, el análisis no calcula cargas en las boquillas de la bomba ni
+del tanque, y la dilatación térmica de la línea se libera en esos extremos en
+lugar de ser restringida por los equipos, lo que puede subestimar el rango de
+esfuerzo por expansión y las cargas en los soportes próximos a ellos. La
+estabilidad horizontal del modelo depende de la fricción en los apoyos y de
+las restricciones con holgura. La soportación consiste en nueve apoyos
+verticales (+Y) con coeficiente de fricción $\mu = 0.30$; tres guías
+laterales con holgura de 3.0~\si{mm} (nodos 90, 170 y 220); dos topes en
+dirección $Z$ con holgura de 3.0~\si{mm} (nodos 60 y 260); y un tope en
+dirección $X$ con holgura de 3.0~\si{mm} (nodo 360) (Tabla~\ref{tab:soportes}).
+
+\subsection{Limitaciones del Estudio}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos excluidos del alcance del análisis.}
+    \label{tab:alcance_excluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Cargas en las boquillas de la bomba (nodo 380) y del tanque (nodo 400): no se calculan, porque ambos extremos están libres en el modelo. Su verificación frente a las cargas admisibles de los fabricantes requiere modelar las boquillas como anclajes o con su rigidez y repetir el análisis. \\
+        & Rango de esfuerzo por expansión: se reporta para la condición de extremos libres; con las boquillas restringidas, el rango y las cargas en soportes pueden ser mayores que los aquí reportados. \\
+        & Ramal NPS 2 de los nodos 10 a 20: se modela con un material sin esfuerzo admisible asignado y sin condiciones de operación, por lo que no tiene verificación de código en el reporte. \\
+        & Cargas ocasionales de viento y sismo: no están definidas en el modelo ni en los casos de carga; su evaluación, de requerirse, corresponde a un análisis posterior. \\
+        & Verificación estructural de los soportes: el informe reporta las cargas que la tubería transmite, no la capacidad de las estructuras que las reciben. \\
+        & Fatiga detallada: el rango de expansión se verifica con el criterio de B31.3; no se ejecuta un análisis de fatiga específico por ciclos de operación. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

@@ -1,0 +1,148 @@
+% ===================== ANALISIS DE RESULTADOS =====================
+\section{Análisis de Resultados}
+\label{sec:analisis}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Caso Gobernante: Esfuerzo Sostenido en el Nodo 158}
+\label{ssec:gobernante}
+
+El caso 5 (SUS) W+P1 gobierna la línea con una relación de utilización de
+48.6~\% en el nodo 158 (\num{55.9}~\si{MPa} frente a \num{115.1}~\si{MPa}),
+lo que deja un margen de 51.4~\% respecto al admisible $S_h$. El nodo 158 es
+el extremo de entrada del codo de radio largo en NPS 12 Sch 10S de los nodos
+150--160, situado en el extremo del tramo elevado, sobre el descenso vertical
+de 6.66~\si{m}. En ese punto el esfuerzo de código está dominado por la
+flexión (\num{42.76}~\si{MPa} de \num{55.94}~\si{MPa}), amplificada por el
+SIF del codo (4.163 en el plano y 3.469 fuera del plano); el aporte de la
+presión es menor ($S_{LP} = 13.15$~\si{MPa}). Se trata, por tanto, de un
+esfuerzo primario producido por el peso del descenso vertical y de su
+contenido, no por la presión ni por la expansión térmica.
+
+En el mismo nodo, del lado del tramo recto (sin intensificación), el reporte
+da un esfuerzo de flexión de 10.27~\si{MPa}; el cociente $42.76/10.27 = 4.16$
+coincide con el SIF en el plano del codo, lo que confirma que ambos valores
+corresponden al mismo momento. Con el módulo resistente del tubo NPS 12
+calculado con el espesor corroído,
+\begin{equation}
+    Z = \frac{\pi \left( D_o^4 - d^4 \right)}{32\, D_o},
+    \qquad d = D_o - 2\,(t_n - c),
+    \label{eq:z}
+\end{equation}
+donde $D_o = 323.85$~\si{mm} es el diámetro exterior, $t_n = 4.572$~\si{mm}
+el espesor nominal, $c = 1.0$~\si{mm} el sobreespesor de corrosión y $d$ el
+diámetro interior corroído, resulta $Z \approx \num{2.85e5}$~\si{mm^3} y un
+momento flector resultante de aproximadamente 2.9~\si{kN.m} en el nodo 158.
+Ese momento proviene de la parte del peso del descenso vertical que se
+transmite al apoyo del nodo 150, situado 0.50~\si{m} antes del codo, que es
+también el apoyo más cargado en la prueba hidrostática
+($F_Y = \num{-13523}$~\si{N}). La pared delgada de la cédula 10S explica el
+valor elevado del SIF del codo: el codo en NPS 12 del nodo 58, con el mismo
+SIF, alcanza 33.7~\%, y el codo en NPS 10 Sch 10S del nodo 29 (SIF de 4.063),
+32.3~\%.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Comparación entre Casos Verificados}
+\label{ssec:comparacion}
+
+El caso 1 (HYD) alcanza su máximo en el mismo nodo 158 (28.8~\%), con un
+esfuerzo de código de \num{49.6}~\si{MPa} (Tabla~\ref{tab:top5-hyd}). Su menor
+relación de utilización no proviene de un esfuerzo menor en términos
+relativos, sino de un admisible mayor (\num{172.4}~\si{MPa}, igual al esfuerzo
+de fluencia del material asignado en el modelo) frente al admisible sostenido
+de \num{115.1}~\si{MPa}. La prueba hidrostática, por tanto, no condiciona el
+diseño.
+
+El caso 7 (EXP) alcanza 24.4~\% en el nodo 168 (\num{66.8}~\si{MPa} frente a
+\num{273.3}~\si{MPa}), extremo del codo inferior del descenso vertical,
+seguido del nodo 169 del mismo codo, del apoyo del nodo 180 y del codo del
+nodo 158 (Tabla~\ref{tab:top5-exp}). El codo inferior recibe la dilatación
+del descenso de 6.66~\si{m} y la del tramo elevado, que lo desplazan
+\num{8.5}~\si{mm} en $X$; el SIF del codo (4.163) concentra el rango de
+esfuerzo en ese punto. En el apoyo del nodo 180, sobre tubo recto, el rango
+de flexión alcanza \num{41.82}~\si{MPa} porque, al separarse la tubería de
+los apoyos de los nodos 150 y 190, ese apoyo actúa como punto de giro del
+tramo inferior. El admisible del caso EXP varía de nodo a nodo porque el
+modelo aplica la forma liberal de $S_A$ (Ecuación~\ref{eq:sa_lib}); en el
+nodo 158 el admisible se reduce a \num{231.93}~\si{MPa} por su esfuerzo
+sostenido elevado, y aun así la relación del caso EXP es de 15.2~\%.
+
+\input{assets/tab_top5_exp.tex}
+
+\input{assets/tab_top5_hyd.tex}
+
+La Tabla~\ref{tab:top5-hyd} confirma que los nodos de mayor relación en el
+caso HYD (158, 58, 120, 59 y 130) son, salvo el orden, los mismos del caso
+SUS, como corresponde a dos casos de peso y presión que difieren en la
+presión aplicada, en el contenido de agua y en el admisible.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Desplazamientos y Cargas en Restricciones}
+\label{ssec:analisis-restricciones}
+
+El desplazamiento máximo, \num{8.517}~\si{mm} en el nodo 168, se produce en
+el codo inferior del descenso vertical y es de origen térmico. La dilatación
+del descenso empuja hacia abajo el tramo inferior en el entorno del nodo 180
+y la del tramo elevado desplaza lateralmente el codo superior, de modo que,
+en operación, la tubería se separa de los apoyos de los nodos 150, 190, 320
+y 410 ($F_Y = 0$ en el caso 8). La carga que estos apoyos soportan con la
+tubería en frío (\num{13279}~\si{N} en el nodo 150 y \num{3628}~\si{N} en
+el nodo 190, caso 9) se transfiere principalmente al apoyo del nodo 180, que
+pasa de \num{-2495}~\si{N} (caso 8) a \num{-19777}~\si{N} (caso 9), la mayor
+carga del sistema. Este apoyo se modela sin fricción, a diferencia de los
+demás.
+
+La pérdida de contacto de cuatro apoyos en operación tiene dos
+consecuencias. La primera es que el apoyo del nodo 180 debe diseñarse para
+la carga de operación y no para la de peso. La segunda es que el esfuerzo
+sostenido con la configuración de apoyos de operación difiere del evaluado
+en el caso 5 (SUS): el modelo define para ello el caso 4 (Alt-SUS), pero el
+reporte de salida no incluye su verificación de esfuerzos, por lo que debe
+revisarse (sección~\ref{sec:recomendaciones}).
+
+Los anclajes reciben cargas moderadas: el del nodo 10, $F_X = \num{3421}$~\si{N}
+y $M_Z = \num{2433}$~\si{N.m} (caso 8); el del nodo 290, $F_Y = \num{-5718}$~\si{N}
+(caso 9) y $F_Z = \num{2724}$~\si{N} (caso 8). En el caso 1 (HYD) el anclaje
+del nodo 10 recibe $M_X = \num{-1258}$~\si{N.m} y $M_Z = \num{2226}$~\si{N.m},
+valores próximos a los de operación, lo que indica que en ese anclaje
+predominan los momentos de peso. Como la solución depende del estado de
+contacto de los apoyos y de la guía del nodo 150, que cierra su holgura, las
+holguras reales de montaje influyen directamente en la distribución de
+estas cargas.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Observaciones sobre el Modelo}
+\label{ssec:obs-modelo}
+
+En el nodo 470 el modelo define dos veces la te, como te soldada en el
+elemento 360--470 y como ramal sin refuerzo en el elemento 470--480, y en ese
+nodo concurren cuatro elementos; el reporte aplica un factor de
+intensificación de 1.000 en todos ellos, de modo que la intensificación de la
+te no se considera. En el estado actual del modelo el efecto es irrelevante
+para el veredicto, porque la flexión en el nodo 470 es prácticamente nula
+(relación de 10.2~\% en el caso SUS, dominada por la presión, y rango nulo en
+el caso EXP), pero la definición debe corregirse para que la te quede
+representada con un único tipo y su SIF.
+
+El rango de expansión nulo en el nodo 470 se debe a que el conjunto que
+cuelga de la te del nodo 360 (bridas y derivaciones de los nodos 490, 520 y
+530) termina en extremos libres y se desplaza sin restricción, con
+\num{5.47}~\si{mm} en $-Z$ en la brida del nodo 490. Esta brida tiene la misma
+disposición y elevación que la brida anclada del nodo 290. Si corresponde a
+una boquilla de bomba, el modelo subestima los esfuerzos de expansión del
+ramal y no evalúa las cargas sobre esa boquilla; lo mismo aplica, en menor
+medida, al extremo NPS 10 del nodo 460, que se desplaza \num{5.53}~\si{mm}
+en $+Z$.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{Síntesis de Hallazgos}
+
+La línea PCF 212 cumple ASME B31.3-2022 en los tres casos verificados. El
+diseño está gobernado por el esfuerzo sostenido en el codo del nodo 158
+(48.6~\%), donde el peso del descenso vertical genera flexión sobre un codo
+de pared delgada con SIF de 4.163; fuera de ese punto, la relación de
+utilización sostenida no supera 33.7~\%. El rango de expansión (24.4~\%) y la
+prueba hidrostática (28.8~\%) tienen margen amplio. Los puntos que requieren
+atención son la pérdida de contacto de cuatro apoyos en operación y la carga
+resultante en el apoyo del nodo 180, la verificación del caso sostenido con
+la configuración de operación, la definición de la te del nodo 470 y la
+condición real de la brida del nodo 490.

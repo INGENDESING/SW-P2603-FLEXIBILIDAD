@@ -1,0 +1,42 @@
+% ===================== CONCLUSIONES =====================
+\section{Conclusiones}
+\label{sec:conclusiones}
+
+\begin{enumerate}
+    \item La línea PCF 204 cumple los criterios de esfuerzo de ASME
+    B31.3-2022 en los tres casos con verificación de código: 1 (HYD) WW+HP,
+    5 (SUS) W+P1 y 7 (EXP) L7=L2-L5, para la condición de frontera modelada.
+    Ningún nodo con admisible asignado supera el admisible correspondiente.
+
+    \item El modelo no tiene anclajes: las bridas del lado de la bomba (nodo
+    380) y del lado del tanque (nodo 400) y los ramales cortos de los nodos 10
+    y 410 son extremos libres. En consecuencia, no se calculan cargas en las
+    boquillas de los equipos y el rango de esfuerzo por expansión puede estar
+    subestimado. El resultado no permite la aceptación definitiva de la línea
+    sin una reevaluación con las boquillas modeladas.
+
+    \item El caso gobernante es el 5 (SUS) W+P1, con un esfuerzo de código de
+    \num{42.9}~\si{MPa} frente a un admisible de \num{115.1}~\si{MPa} en el
+    nodo 50, lo que corresponde a una relación de utilización de 37.2~\% y a
+    un margen de 62.8~\%. El esfuerzo se debe a la flexión por el peso del
+    voladizo libre del lado del tanque, intensificada por el SIF del codo
+    (3.823).
+
+    \item El caso de prueba hidrostática alcanza 23.9~\% en el nodo 50 y el
+    rango de expansión alcanza 29.8~\% en el codo del nodo 288, en la pierna
+    del lado de la bomba.
+
+    \item El desplazamiento máximo en operación es de \num{11.113}~\si{mm} en
+    dirección $-X$ en el nodo 69; la brida libre del nodo 400 desciende
+    \num{9.696}~\si{mm} y se desplaza \num{8.331}~\si{mm} en $-Z$.
+
+    \item La mayor carga en restricciones corresponde al apoyo del nodo 360
+    ($F_Y = \num{-28623}$~\si{N}; $F_X = \num{-3797}$~\si{N}, caso 9), por la
+    transferencia del peso de la pierna del lado de la bomba debida a su
+    dilatación vertical, seguida del apoyo del nodo 60
+    ($F_Y = \num{-18394}$~\si{N}, caso 9).
+
+    \item El ramal NPS 2 de los nodos 10 a 20 no tiene admisible, temperatura
+    ni presión asignados y queda fuera de la verificación de código; en el
+    nodo 20 se definen a la vez un \textit{weldolet} y una te sin refuerzo.
+\end{enumerate}

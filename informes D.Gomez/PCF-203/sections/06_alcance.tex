@@ -1,0 +1,79 @@
+% ===================== ALCANCE =====================
+\section{Alcance y Limitaciones}
+\label{sec:alcance}
+
+\subsection{Alcance del Estudio}
+
+El análisis comprende la línea PCF 203, de 82.4~\si{m} de longitud modelada,
+compuesta por un recorrido en NPS 10, con un tramo inicial en NPS 14 y
+ramales cortos en NPS 14 y NPS 2, y un conjunto terminal en NPS 24 con
+derivaciones en NPS 3, 6, 8 y 10 (Tabla~\ref{tab:alcance_incluido}). El
+recorrido NPS 10 se extiende entre el anclaje del nodo 10 y el nodo 520; el
+conjunto NPS 24, entre el nodo 540 y el nodo 720, con anclaje en el nodo 650.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos incluidos en el alcance del análisis.}
+    \label{tab:alcance_incluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Modelo de elementos finitos de la línea PCF 203 con 80 elementos, 22 codos, 3 reductores, 5 válvulas bridadas, 3 bridas, 1 par de bridas, 1 elemento rígido sin tipo, 2 tes soldadas, 5 tes sin refuerzo y 1 \textit{weldolet} (Tabla~\ref{tab:componentes}). \\
+        & Evaluación de esfuerzos según ASME B31.3-2022 en los tres casos con verificación de código: 1 (HYD) WW+HP, 5 (SUS) W+P1 y 7 (EXP) L7=L2-L5. \\
+        & Desplazamientos nodales del caso de operación 2 (OPE) W+T1+P1 y del caso térmico 6 (OPE) L6=L2-L3. \\
+        & Cargas en restricciones del caso 1 (HYD) y de las envolventes de operación 8 y 9 (OPE). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Condiciones de Frontera del Modelo}
+
+El modelo tiene dos anclajes: el del nodo 10, en la brida NPS 10 de inicio
+del recorrido, y el del nodo 650, en la brida del extremo del tramo NPS 24
+que contiene la válvula de \num{6404}~\si{N}. Ambos se modelan como
+empotramientos rígidos, sin la flexibilidad propia de una boquilla de equipo.
+
+El recorrido NPS 10 y el conjunto NPS 24 no están unidos en el modelo. El
+recorrido NPS 10 termina en el nodo 520, extremo de la válvula bridada de los
+nodos 510 a 520, sin restricción; el ramal NPS 10 del conjunto NPS 24 termina
+en el nodo 770, también sin restricción, a unos 54~\si{mm} del nodo 520. En
+consecuencia, el análisis trata las dos partes como subsistemas
+independientes: no se transmiten cargas ni desplazamientos entre ellas, la
+válvula de los nodos 510 a 520 queda en voladizo y el conjunto NPS 24 solo
+recibe las cargas de su propio peso y presión. Son también extremos libres
+los nodos 100 (ramal NPS 14 de la te del nodo 70), 530 (ramal NPS 2 del
+\textit{weldolet} del nodo 40), 540 (par de bridas NPS 14 de entrada al
+conjunto), 720 (brida del extremo del colector NPS 24) y 750, 790, 800 y 810
+(derivaciones del colector).
+
+La soportación intermedia consiste en 15 apoyos verticales (+Y), con
+coeficiente de fricción $\mu = 0.30$ salvo en los nodos 120, 180, 210, 330,
+590 y 700; dos apoyos verticales con holgura de 3.0~\si{mm} (nodos 260 y
+500), cada uno con un tope en dirección $Z$ con holgura de 1.0~\si{mm}; siete
+guías laterales con holgura de 3.0~\si{mm}; una restricción vertical
+bidireccional con holgura de 3.0~\si{mm} en el nodo 90; y restricciones en
+$X$ y en $Y$ con holgura de 3.0~\si{mm} en el par de bridas del nodo 550
+(Tabla~\ref{tab:soportes}).
+
+\subsection{Limitaciones del Estudio}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Elementos excluidos del alcance del análisis.}
+    \label{tab:alcance_excluido}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Descripción} \\
+        \midrule
+        & Unión entre el recorrido NPS 10 (nodo 520) y el conjunto NPS 24 (nodo 770): no está modelada. Si en campo ambos tramos son continuos, los esfuerzos del tramo descendente de los nodos 430 a 520, las cargas en los apoyos del conjunto y en el anclaje del nodo 650 y el rango de expansión en la unión pueden diferir de los aquí reportados. \\
+        & Conexiones en los extremos libres (nodos 100, 520, 530, 540, 720, 750, 770, 790, 800 y 810): al no estar restringidas, el análisis no reporta cargas en ellas. Si alguno corresponde a una boquilla de equipo o a otra línea, sus cargas y la compatibilidad de desplazamientos deben verificarse por separado. \\
+        & Boquillas de equipo: si los anclajes de los nodos 10 o 650 corresponden a boquillas, el modelo no representa su flexibilidad y las cargas reportadas deben compararse con las admisibles del fabricante, verificación que no forma parte de este informe. \\
+        & Cargas ocasionales de viento y sismo: no están definidas en el modelo ni en los casos de carga; su evaluación, de requerirse, corresponde a un análisis posterior. \\
+        & Verificación estructural de los soportes y de los anclajes: el informe reporta las cargas que la tubería transmite, no la capacidad de las estructuras que las reciben. \\
+        & Fatiga detallada: el rango de expansión se verifica con el criterio de B31.3; no se ejecuta un análisis de fatiga específico por ciclos de operación. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

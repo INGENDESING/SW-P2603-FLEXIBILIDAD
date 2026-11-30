@@ -1,0 +1,23 @@
+% ===================== RECOMENDACIONES =====================
+\section{Recomendaciones}
+\label{sec:recomendaciones}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Recomendaciones derivadas del análisis de la línea TAG 059.}
+    \label{tab:recomendaciones}
+    \setcounter{itemcount}{0}
+    \begin{tabularx}{\textwidth}{@{}NlX@{}}
+        \toprule
+        \multicolumn{1}{c}{\textbf{Ítem}} & \textbf{Categoría} & \textbf{Recomendación} \\
+        \midrule
+        & Ingeniería & Verificar la estructura que recibe la guía del nodo 150 con la carga lateral de operación $F_X = \num{-15958}$~\si{N} (caso 9), junto con la carga vertical de su apoyo ($F_Y = \num{-5227}$~\si{N}), y la de la guía del nodo 230 con $F_X = \num{6098}$~\si{N} (caso 8). \\
+        & Ingeniería & Verificar la estructura o el equipo que recibe el anclaje del nodo 10 con las cargas de las envolventes de operación ($F_X = \num{8422}$~\si{N}; $M_Y = \num{10790}$~\si{N.m}; $F_Z = \num{-4165}$~\si{N}; $M_X = \num{-1599}$~\si{N.m}). Si el nodo 10 corresponde a una boquilla de equipo, contrastar estas cargas con las admisibles del fabricante. \\
+        & Ingeniería & Diseñar el apoyo vertical del nodo 110 para la carga de operación $F_Y = \num{-11080}$~\si{N} (caso 9), superior en más del doble a la de peso, y no añadir restricciones verticales en el desvío de los nodos 90 a 100 sin repetir el análisis, porque el descenso térmico de \num{12.44}~\si{mm} del nodo 100 forma parte del mecanismo de flexibilidad de la línea. \\
+        & Ingeniería & Confirmar la condición real de la brida del nodo 230, modelada solo con guía lateral, y del extremo del ramal NPS 1/2 (nodo 240). Si la brida se conecta a una boquilla de equipo o a otra línea, incorporar esa condición al modelo y verificar las cargas resultantes. \\
+        & Ingeniería & Asignar al elemento rígido 10--20 el material A312 TP304L de la especificación SSS3 y confirmar el espesor del extremo NPS 8 de la reducción 160--170 (modelado con 8.179~\si{mm}, frente a 3.759~\si{mm} de la tubería NPS 8 Sch 10S); actualizar el modelo y recalcular si alguno de los dos difiere de lo instalado. \\
+        & Construcción & Respetar en campo la holgura de 3.0~\si{mm} de las guías de los nodos 35, 60, 80, 120, 150 y 230, porque la distribución de cargas calculada, en particular la de la guía del nodo 150, depende del cierre de esas holguras, y mantener libre de interferencias el descenso de hasta 12.4~\si{mm} del desvío de los nodos 90 a 100. \\
+        & Documentación & Ante cualquier cambio de trazado, componentes, espesores o condiciones de operación de la línea, ejecutar de nuevo el análisis y emitir una nueva revisión de este informe. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
