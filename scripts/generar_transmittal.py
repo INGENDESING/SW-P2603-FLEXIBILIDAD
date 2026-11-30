@@ -21,9 +21,11 @@ DASH = ROOT / 'dashboard'
 OUT_PDF = DASH / 'assets' / 'informes'
 GRUPOS = [  # orden y número de transmittal por autor (aprobado por el usuario 2026-11-30)
     {'transmittal': 'TR-001', 'elaboro': 'J.ARBOLEDA', 'carpeta': ROOT / 'informes',
-     'descripcion': 'Informes de análisis de flexibilidad elaborados por J. Arboleda'},
+     'descripcion': 'Informes de análisis de flexibilidad elaborados por J. Arboleda',
+     'correo': 'proyectos2@dmlsas.com'},
     {'transmittal': 'TR-002', 'elaboro': 'D.GOMEZ', 'carpeta': ROOT / 'informes D.Gomez',
-     'descripcion': 'Informes de análisis de flexibilidad elaborados por D. Gómez'},
+     'descripcion': 'Informes de análisis de flexibilidad elaborados por D. Gómez',
+     'correo': 'david.gomez@dmlsas.com'},
 ]
 ACENTOS = {"\\'{a}": 'á', "\\'{e}": 'é', "\\'{i}": 'í', "\\'{o}": 'ó', "\\'{u}": 'ú',
            "\\'{A}": 'Á', "\\'{E}": 'É', "\\'{I}": 'Í', "\\'{O}": 'Ó', "\\'{U}": 'Ú',
@@ -105,6 +107,7 @@ def main():
             })
         docs.sort(key=lambda x: x['consecutivo'])
         grupos.append({'transmittal': g['transmittal'], 'elaboro': g['elaboro'], 'descripcion': g['descripcion'],
+                       'correo': g.get('correo'),
                        'rango': f"DOCS-{docs[0]['consecutivo']} a DOCS-{docs[-1]['consecutivo']}" if docs else '',
                        'total': len(docs), 'paginas_total': sum(d['paginas'] or 0 for d in docs),
                        'documentos': docs})

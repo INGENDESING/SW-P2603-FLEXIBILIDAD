@@ -925,3 +925,25 @@ Archivos entregables:
 - **Limitaciones**: el transmittal se regenera a mano (`python scripts/generar_transmittal.py`) cuando cambie un informe o sus fechas; el workflow no lo ejecuta. Fechas de revisión/aprobación de J.ARBOLEDA siguen pendientes.
 
 - **Addenda 2026-11-30 (fechas TR-001)**: `datos_proyecto.tex` de los 12 informes J.ARBOLEDA: fechaReviso 04/09/2026, fechaAprobo 07/09/2026, fechaRevCero 07/09/2026, docFecha 07/09/2026 (antes \today). Recompilados 12/12 (páginas iguales, 0 undefined, 0 [DD/MM/AAAA]); transmittal regenerado.
+
+---
+
+# Plan: Correos de autor + portal completo (Inicio/Técnico con las 30 líneas)
+
+## Contexto
+- Objetivo: (1) correo del autor correspondiente en los 28 informes (J.ARBOLEDA proyectos2@dmlsas.com, D.GOMEZ david.gomez@dmlsas.com); (2) que Inicio, Técnico y la ficha de línea reflejen las 16 líneas de D.GOMEZ y la separación TR-001/TR-002 (hasta ahora solo el Transmittal lo hacía).
+- Instrucción del usuario 2026-11-30: «actualiza el portal completamente».
+
+## Tareas
+- [x] T1. `\ead{...}` en 12 SIM (reemplaza el marcador) y 16 D.Gómez (nuevo `\corref`/`\cortext`); etiqueta «Correo electrónico» vía `\patchcmd{\printFirstPageNotes}` (etoolbox) al final de cada `config/preamble.tex`.
+- [x] T2. Recompilar 28 informes; verificar páginas, 0 undefined, correo en pág. 3.
+- [x] T3. `scripts/generar_lineas_dg.py` → `dashboard/_data/lineas_dgomez.json` (mismo esquema de lineas.json, desde los .OUT v15) + vistas del modelo `assets/iso/DG-*.png` y figuras `assets/graficos/DG-*-{1,2}.png`.
+- [x] T4. `parse_caesar_md.py`: `merge_paquetes()` (elaboro/transmittal/código/PDF para las SIM + fusión de lineas_dgomez.json) para que el workflow no borre las líneas D.Gómez.
+- [x] T5. index.html (filtro por elaborador, columnas Elaboró/Caso/Informe, «sin datos» ≠ FAILED, carga diferida de isométricos tras el render), tecnico.html (optgroups por elaborador, casos evaluados, selector de caso, esfuerzos por nodo), linea.html (elaboró/documento, descarga PDF), transmittal (correo de contacto).
+- [x] T6. Regenerar transmittal.json y lineas.json; verificación local; commit + push; verificación en vivo.
+
+## Revisión (2026-11-30, correos + portal)
+- **Resumen**: 28 informes con el correo del autor correspondiente en la pág. 3 («Correo electrónico: …»). Se recompilaron con las mismas páginas, 0 referencias indefinidas y 28/28 correos verificados con pdftotext. El portal muestra las 30 líneas en Inicio, Técnico y la ficha de línea, con separación TR-001/TR-002.
+- **Verificación**: capturas locales (Inicio con filtro TR-002, Técnico PCF-306, ficha PCF-306) y DOM de páginas SIM (PDF y .md enlazados). Simulación del workflow en un clon limpio: mismas 30 líneas y contenido idéntico al JSON local.
+- **Desviaciones**: el isométrico de SIM-021 (`assets/iso/PCF-302.JPG`) estaba referenciado por el workflow pero no estaba en git. Se agregó al commit.
+- **Limitaciones**: `lineas_dgomez.json` se regenera a mano (la carpeta 22 no está en git). Las figuras D. Gómez de «Resultados gráficos» se generan desde el .OUT; no son exportes de CAESAR.

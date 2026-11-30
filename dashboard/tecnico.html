@@ -24,14 +24,16 @@
 
     <main class="main">
         <h1>Reportes Técnicos Detallados</h1>
-        <p class="hero-subtitle">Datos completos de análisis de flexibilidad - CAESAR II 2019</p>
+        <p class="hero-subtitle">Datos de análisis de flexibilidad · CAESAR II 2019 (TR-001 · J.ARBOLEDA) y CAESAR II v15 (TR-002 · D.GOMEZ)</p>
 
         <!-- Selector de Línea -->
         <section class="card mb-lg">
             <h2>Seleccionar Línea</h2>
+            <div class="filtro-autor" role="tablist" aria-label="Filtrar por elaborador" id="filtro"></div>
             <select id="linea-selector" class="linea-select">
                 <option value="">-- Seleccionar línea --</option>
             </select>
+            <div id="linea-meta" class="linea-meta"></div>
         </section>
 
         <!-- Secciones de Report -->
@@ -40,18 +42,10 @@
             <section class="card mb-lg" id="compliance-section">
                 <h2>CODE COMPLIANCE REPORT</h2>
                 <div id="compliance-summary" class="mb-lg"></div>
+                <p class="caso-caption" id="compliance-caption"></p>
                 <div class="table-container">
                     <table id="compliance-table">
-                        <thead>
-                            <tr>
-                                <th>Elemento</th>
-                                <th>Nodo Desde</th>
-                                <th>Nodo Hasta</th>
-                                <th>Code Stress (kPa)</th>
-                                <th>Allowable (kPa)</th>
-                                <th>Ratio (%)</th>
-                            </tr>
-                        </thead>
+                        <thead></thead>
                         <tbody></tbody>
                     </table>
                 </div>
@@ -59,7 +53,10 @@
 
             <!-- DISPLACEMENTS -->
             <section class="card mb-lg" id="displacements-section">
-                <h2>DISPLACEMENTS REPORT</h2>
+                <div class="seccion-head">
+                    <h2>DISPLACEMENTS REPORT</h2>
+                    <select id="displ-case" class="caso-select" aria-label="Caso de carga de desplazamientos"></select>
+                </div>
                 <div class="table-container">
                     <table id="displacements-table">
                         <thead>
@@ -80,12 +77,16 @@
 
             <!-- RESTRAINTS -->
             <section class="card mb-lg" id="restraints-section">
-                <h2>RESTRAINTS REPORT</h2>
+                <div class="seccion-head">
+                    <h2>RESTRAINTS REPORT</h2>
+                    <select id="restr-case" class="caso-select" aria-label="Caso de carga de restricciones"></select>
+                </div>
                 <div class="table-container">
                     <table id="restraints-table">
                         <thead>
                             <tr>
                                 <th>Nodo</th>
+                                <th>Tipo</th>
                                 <th>FX (N)</th>
                                 <th>FY (N)</th>
                                 <th>FZ (N)</th>
@@ -103,6 +104,7 @@
             <section class="card mb-lg" id="stresses-section">
                 <h2>B31.3 STRESSES REPORT</h2>
                 <div id="stresses-summary" class="mb-lg"></div>
+                <p class="caso-caption" id="stresses-caption"></p>
                 <div class="table-container">
                     <table id="stresses-table">
                         <thead>
@@ -113,6 +115,8 @@
                                 <th>Bending (kPa)</th>
                                 <th>Torsion (kPa)</th>
                                 <th>Code (kPa)</th>
+                                <th>Allowable (kPa)</th>
+                                <th>Ratio (%)</th>
                             </tr>
                         </thead>
                         <tbody></tbody>
@@ -135,169 +139,246 @@
 
     <script src="assets/js/main.js"></script>
     <script>
+        const GRUPOS = [
+            ['TODOS', 'Todos'],
+            ['J.ARBOLEDA', 'TR-001 · J.ARBOLEDA'],
+            ['D.GOMEZ', 'TR-002 · D.GOMEZ']
+        ];
+        const NOMBRES_CASO = { ope: 'Operación (OPE)', sus: 'Sostenido (SUS)', exp: 'Expansión (EXP)', hyd: 'Prueba hidrostática (HYD)',
+                               termico: 'Rango térmico', ope_max: 'Envolvente OPE máx.', ope_min: 'Envolvente OPE mín.' };
         let allData = null;
+        let lineaActual = null;
+
+        function esc(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function fx(v, d) { return (typeof v === 'number') ? v.toFixed(d) : 'N/A'; }
 
         async function loadData() {
             try {
                 const response = await fetch('_data/lineas.json');
                 allData = await response.json();
+                document.getElementById('last-update').textContent = allData.ultima_actualizacion;
 
-                // Poblar selector
-                const selector = document.getElementById('linea-selector');
-                allData.lineas.forEach((linea, index) => {
-                    const option = document.createElement('option');
-                    option.value = index;
-                    option.textContent = `${linea.id} - ${linea.nombre}`;
-                    selector.appendChild(option);
+                const filtro = document.getElementById('filtro');
+                filtro.innerHTML = GRUPOS.map(([v, t]) => {
+                    const n = v === 'TODOS' ? allData.lineas.length : allData.lineas.filter(l => l.elaboro === v).length;
+                    return `<button type="button" role="tab" data-valor="${v}" aria-selected="${v === 'TODOS'}">${esc(t)} <span class="filtro-n">${n}</span></button>`;
+                }).join('');
+                filtro.addEventListener('click', e => { const b = e.target.closest('button'); if (b) poblarSelector(b.dataset.valor); });
+                poblarSelector('TODOS');
+
+                document.getElementById('linea-selector').addEventListener('change', e => {
+                    if (e.target.value !== '') showLineaData(parseInt(e.target.value));
                 });
+                document.getElementById('displ-case').addEventListener('change', e => renderDisplacements(lineaActual, e.target.value));
+                document.getElementById('restr-case').addEventListener('change', e => renderRestraints(lineaActual, e.target.value));
 
-                // Event listener
-                selector.addEventListener('change', (e) => {
-                    if (e.target.value !== '') {
-                        showLineaData(parseInt(e.target.value));
-                    }
-                });
-
+                const id = new URLSearchParams(location.search).get('id');
+                const idx = id ? allData.lineas.findIndex(l => l.id === id) : -1;
+                if (idx >= 0) { document.getElementById('linea-selector').value = idx; showLineaData(idx); }
             } catch (error) {
                 console.error('Error cargando datos:', error);
             }
         }
 
+        function poblarSelector(valor) {
+            document.querySelectorAll('.filtro-autor button').forEach(b =>
+                b.setAttribute('aria-selected', b.dataset.valor === valor ? 'true' : 'false'));
+            const selector = document.getElementById('linea-selector');
+            const actual = selector.value;
+            const grupos = GRUPOS.slice(1).filter(([v]) => valor === 'TODOS' || v === valor);
+            selector.innerHTML = '<option value="">-- Seleccionar línea --</option>' + grupos.map(([v, t]) => {
+                const ops = allData.lineas.map((l, i) => [l, i]).filter(([l]) => l.elaboro === v)
+                    .map(([l, i]) => `<option value="${i}">${esc(l.id)} - ${esc(l.nombre)}</option>`).join('');
+                return ops ? `<optgroup label="${esc(t)}">${ops}</optgroup>` : '';
+            }).join('');
+            if ([...selector.options].some(o => o.value === actual)) selector.value = actual;
+        }
+
+        function opcionesCaso(select, loadCases) {
+            const keys = Object.keys(loadCases || {});
+            select.innerHTML = keys.map(k => {
+                const lc = loadCases[k];
+                return `<option value="${esc(k)}">${esc(lc.caso || NOMBRES_CASO[k] || k.toUpperCase())}</option>`;
+            }).join('');
+            select.style.display = keys.length ? '' : 'none';
+            const pref = keys.includes('ope') ? 'ope' : keys[0];
+            if (pref) select.value = pref;
+            return pref;
+        }
+
         function showLineaData(index) {
             const linea = allData.lineas[index];
-
+            lineaActual = linea;
             document.getElementById('no-data').style.display = 'none';
             document.getElementById('report-content').style.display = 'block';
 
-            // Compliance
+            const meta = [
+                linea.elaboro ? `<span class="autor-tag">${esc(linea.transmittal || '')} · ${esc(linea.elaboro)}</span>` : '',
+                linea.codigo_doc ? `<span class="mono">${esc(linea.codigo_doc)}</span>` : '',
+                linea.software ? esc(linea.software) : '',
+                linea.norma ? 'ASME ' + esc(linea.norma) : '',
+                `<a href="linea.html?id=${encodeURIComponent(linea.id)}">Ver ficha de la línea</a>`,
+                linea.informe_pdf ? `<a href="${esc(linea.informe_pdf)}" target="_blank" rel="noopener">Informe PDF</a>` : ''
+            ].filter(Boolean).join(' · ');
+            document.getElementById('linea-meta').innerHTML = meta;
+
             renderCompliance(linea);
-
-            // Displacements
-            renderDisplacements(linea);
-
-            // Restraints
-            renderRestraints(linea);
-
-            // Stresses
+            renderDisplacements(linea, opcionesCaso(document.getElementById('displ-case'), linea.displacements?.load_cases));
+            renderRestraints(linea, opcionesCaso(document.getElementById('restr-case'), linea.restraints?.load_cases));
             renderStresses(linea);
         }
 
         function renderCompliance(linea) {
             const c = linea.compliance || {};
-            const summary = document.getElementById('compliance-summary');
-            summary.innerHTML = `
+            const has = typeof c.passed === 'boolean';
+            document.getElementById('compliance-summary').innerHTML = `
                 <div class="stats">
                     <div class="stat-card">
-                        <div class="stat-value mono">${typeof c.passed === 'boolean' ? (c.passed ? 'PASSED' : 'FAILED') : 'SIN DATOS'}</div>
+                        <div class="stat-value mono">${has ? (c.passed ? 'PASSED' : 'FAILED') : 'SIN DATOS'}</div>
                         <div class="stat-label">Estado</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-value mono">${(c.max_ratio_pct || 0).toFixed(1)}%</div>
+                        <div class="stat-value mono">${has ? (c.max_ratio_pct || 0).toFixed(1) + '%' : '-'}</div>
                         <div class="stat-label">Ratio Máximo</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-value mono">${c.max_node || '-'}</div>
+                        <div class="stat-value mono">${has ? esc(c.max_node ?? '-') : '-'}</div>
                         <div class="stat-label">Nodo Crítico</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value mono caso-valor">${has ? esc(c.loadcase || '-') : '-'}</div>
+                        <div class="stat-label">Caso Gobernante</div>
                     </div>
                 </div>
             `;
-
+            const thead = document.querySelector('#compliance-table thead');
             const tbody = document.querySelector('#compliance-table tbody');
-            if (c.elements && c.elements.length > 0) {
-                tbody.innerHTML = c.elements.map(el => `
+            const cap = document.getElementById('compliance-caption');
+            if (Array.isArray(c.casos_evaluados) && c.casos_evaluados.length) {
+                cap.textContent = 'Casos con verificación de código (un reporte de esfuerzos por caso en CAESAR II v15).';
+                thead.innerHTML = '<tr><th>Caso</th><th>Estado</th><th>Nodo</th><th>Code (kPa)</th><th>Allowable (kPa)</th><th>Ratio (%)</th></tr>';
+                tbody.innerHTML = c.casos_evaluados.map(e => `
                     <tr>
-                        <td class="mono">${el.element}</td>
-                        <td class="mono">${el.from_node}</td>
-                        <td class="mono">${el.to_node}</td>
-                        <td class="mono">${el.code_stress?.toFixed(1) || 'N/A'}</td>
-                        <td class="mono">${el.allowable?.toFixed(1) || 'N/A'}</td>
-                        <td class="mono">${el.ratio?.toFixed(1) || 'N/A'}%</td>
-                    </tr>
-                `).join('');
+                        <td class="mono">${esc(e.caso)}</td>
+                        <td><span class="linea-status ${typeof e.passed === 'boolean' ? (e.passed ? 'passed' : 'failed') : 'no-data'}">${typeof e.passed === 'boolean' ? (e.passed ? '✓ PASSED' : '✗ FAILED') : '? SIN DATOS'}</span></td>
+                        <td class="mono">${esc(e.node)}</td>
+                        <td class="mono">${fx(e.code_kpa, 1)}</td>
+                        <td class="mono">${fx(e.allowable_kpa, 1)}</td>
+                        <td class="mono">${fx(e.ratio_pct, 1)}</td>
+                    </tr>`).join('');
             } else {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Datos no disponibles</td></tr>';
+                cap.textContent = '';
+                thead.innerHTML = '<tr><th>Elemento</th><th>Nodo Desde</th><th>Nodo Hasta</th><th>Code Stress (kPa)</th><th>Allowable (kPa)</th><th>Ratio (%)</th></tr>';
+                if (c.elements && c.elements.length > 0) {
+                    tbody.innerHTML = c.elements.map(el => `
+                        <tr>
+                            <td class="mono">${esc(el.element)}</td>
+                            <td class="mono">${esc(el.from_node)}</td>
+                            <td class="mono">${esc(el.to_node)}</td>
+                            <td class="mono">${fx(el.code_stress, 1)}</td>
+                            <td class="mono">${fx(el.allowable, 1)}</td>
+                            <td class="mono">${fx(el.ratio, 1)}</td>
+                        </tr>`).join('');
+                } else if (has) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td class="mono">${esc(c.loadcase || '-')}</td>
+                            <td class="mono" colspan="2">Nodo ${esc(c.max_node ?? '-')}</td>
+                            <td class="mono">${fx(c.code_stress_kpa, 1)}</td>
+                            <td class="mono">${fx(c.allowable_kpa, 1)}</td>
+                            <td class="mono">${fx(c.max_ratio_pct, 1)}</td>
+                        </tr>`;
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center">Datos no disponibles</td></tr>';
+                }
             }
         }
 
-        function renderDisplacements(linea) {
-            const d = linea.displacements || {};
+        function renderDisplacements(linea, key) {
             const tbody = document.querySelector('#displacements-table tbody');
-
-            const loadCases = Object.keys(d.load_cases || {});
-            if (loadCases.length > 0) {
-                const opeData = d.load_cases['ope'] || d.load_cases[loadCases[0]];
-                if (opeData.nodes && opeData.nodes.length > 0) {
-                    tbody.innerHTML = opeData.nodes.map(node => `
-                        <tr>
-                            <td class="mono">${node.node}</td>
-                            <td class="mono">${node.dx?.toFixed(3) || 'N/A'}</td>
-                            <td class="mono">${node.dy?.toFixed(3) || 'N/A'}</td>
-                            <td class="mono">${node.dz?.toFixed(3) || 'N/A'}</td>
-                            <td class="mono">${node.rx?.toFixed(4) || 'N/A'}</td>
-                            <td class="mono">${node.ry?.toFixed(4) || 'N/A'}</td>
-                            <td class="mono">${node.rz?.toFixed(4) || 'N/A'}</td>
-                        </tr>
-                    `).join('');
-                } else {
-                    tbody.innerHTML = '<tr><td colspan="7" class="text-center">Datos no disponibles</td></tr>';
-                }
+            const lc = linea?.displacements?.load_cases?.[key];
+            if (lc && lc.nodes && lc.nodes.length > 0) {
+                tbody.innerHTML = lc.nodes.map(node => `
+                    <tr>
+                        <td class="mono">${esc(node.node)}</td>
+                        <td class="mono">${fx(node.dx, 3)}</td>
+                        <td class="mono">${fx(node.dy, 3)}</td>
+                        <td class="mono">${fx(node.dz, 3)}</td>
+                        <td class="mono">${fx(node.rx, 4)}</td>
+                        <td class="mono">${fx(node.ry, 4)}</td>
+                        <td class="mono">${fx(node.rz, 4)}</td>
+                    </tr>`).join('');
             } else {
                 tbody.innerHTML = '<tr><td colspan="7" class="text-center">Datos no disponibles</td></tr>';
             }
         }
 
-        function renderRestraints(linea) {
-            const r = linea.restraints || {};
+        function renderRestraints(linea, key) {
             const tbody = document.querySelector('#restraints-table tbody');
-
-            const loadCases = Object.keys(r.load_cases || {});
-            if (loadCases.length > 0) {
-                const opeData = r.load_cases['ope'] || r.load_cases[loadCases[0]];
-                if (opeData.nodes && opeData.nodes.length > 0) {
-                    tbody.innerHTML = opeData.nodes.map(node => `
-                        <tr>
-                            <td class="mono">${node.node}</td>
-                            <td class="mono">${node.fx?.toFixed(0) || '0'}</td>
-                            <td class="mono">${node.fy?.toFixed(0) || '0'}</td>
-                            <td class="mono">${node.fz?.toFixed(0) || '0'}</td>
-                            <td class="mono">${node.mx?.toFixed(0) || '0'}</td>
-                            <td class="mono">${node.my?.toFixed(0) || '0'}</td>
-                            <td class="mono">${node.mz?.toFixed(0) || '0'}</td>
-                        </tr>
-                    `).join('');
-                } else {
-                    tbody.innerHTML = '<tr><td colspan="7" class="text-center">Datos no disponibles</td></tr>';
-                }
+            const lc = linea?.restraints?.load_cases?.[key];
+            if (lc && lc.nodes && lc.nodes.length > 0) {
+                tbody.innerHTML = lc.nodes.map(node => `
+                    <tr>
+                        <td class="mono">${esc(node.node)}</td>
+                        <td class="tipo-cell">${esc((node.type || '').replace(/^TYPE=/, '').replace(/^Rigid /, ''))}</td>
+                        <td class="mono">${fx(node.fx, 0)}</td>
+                        <td class="mono">${fx(node.fy, 0)}</td>
+                        <td class="mono">${fx(node.fz, 0)}</td>
+                        <td class="mono">${fx(node.mx, 0)}</td>
+                        <td class="mono">${fx(node.my, 0)}</td>
+                        <td class="mono">${fx(node.mz, 0)}</td>
+                    </tr>`).join('');
             } else {
-                tbody.innerHTML = '<tr><td colspan="7" class="text-center">Datos no disponibles</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center">Datos no disponibles</td></tr>';
             }
         }
 
         function renderStresses(linea) {
             const s = linea.stresses || {};
-            const summary = document.getElementById('stresses-summary');
-            summary.innerHTML = `
+            document.getElementById('stresses-summary').innerHTML = `
                 <div class="stats">
                     <div class="stat-card">
-                        <div class="stat-value mono">${(s.max_stress || 0).toFixed(0)}</div>
+                        <div class="stat-value mono">${typeof s.max_stress === 'number' ? s.max_stress.toFixed(0) : '-'}</div>
                         <div class="stat-label">Stress Máx (kPa)</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-value mono">${s.max_node || '-'}</div>
+                        <div class="stat-value mono">${esc(s.max_node ?? '-')}</div>
                         <div class="stat-label">Nodo Crítico</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value mono caso-valor">${esc(s.max_case ?? '-')}</div>
+                        <div class="stat-label">Caso</div>
                     </div>
                 </div>
             `;
-
             const tbody = document.querySelector('#stresses-table tbody');
-            tbody.innerHTML = '<tr><td colspan="6" class="text-center">Datos de stress detallados no disponibles en versión actual</td></tr>';
+            const cap = document.getElementById('stresses-caption');
+            if (Array.isArray(s.rows) && s.rows.length) {
+                cap.textContent = `Esfuerzos por nodo del caso gobernante ${s.caso_tabla || ''}.`;
+                tbody.innerHTML = s.rows.map(r => `
+                    <tr${r.ratio >= 80 ? ' class="fila-alta"' : ''}>
+                        <td class="mono">${esc(r.node)}</td>
+                        <td class="mono">${fx(r.slp, 0)}</td>
+                        <td class="mono">${fx(r.fa, 0)}</td>
+                        <td class="mono">${fx(r.bending, 0)}</td>
+                        <td class="mono">${fx(r.torsion, 0)}</td>
+                        <td class="mono">${fx(r.code, 0)}</td>
+                        <td class="mono">${fx(r.allowable, 0)}</td>
+                        <td class="mono">${fx(r.ratio, 1)}</td>
+                    </tr>`).join('');
+            } else {
+                cap.textContent = '';
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center">Esfuerzos por nodo no exportados para esta línea</td></tr>';
+            }
         }
 
         document.addEventListener('DOMContentLoaded', loadData);
     </script>
 
     <style>
-        .linea-select {
+        .linea-select, .caso-select {
             width: 100%;
             padding: var(--spacing-md);
             background: var(--bg-secondary);
@@ -307,11 +388,17 @@
             font-size: 0.875rem;
             font-family: 'Inter', sans-serif;
         }
-
-        .linea-select:focus {
-            outline: none;
-            border-color: var(--accent-cyan);
-        }
+        .caso-select { width: auto; max-width: 100%; padding: var(--spacing-sm) var(--spacing-md); }
+        .linea-select:focus, .caso-select:focus { outline: none; border-color: var(--accent-cyan); }
+        .linea-meta { margin-top: var(--spacing-md); font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8; }
+        .linea-meta a { color: var(--accent-blue); text-decoration: none; }
+        .linea-meta a:hover { text-decoration: underline; }
+        .seccion-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); }
+        .seccion-head h2 { margin: 0; }
+        .caso-caption { font-size: 0.8rem; color: var(--text-secondary); margin: 0 0 var(--spacing-sm); }
+        .caso-valor { font-size: 1rem; }
+        .tipo-cell { font-size: 0.75rem; white-space: nowrap; }
+        .fila-alta td { background: rgba(245, 158, 11, 0.10); }
 
         #report-content {
             animation: fadeIn 0.3s ease;

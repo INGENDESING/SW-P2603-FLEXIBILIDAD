@@ -425,12 +425,38 @@ class CaesarParser:
             if linea_data:
                 self.data['lineas'].append(linea_data)
 
+        self.merge_paquetes()
         self.data['total_lineas'] = len(self.data['lineas'])
 
         # Logo DML (asset global del dashboard)
         self.copy_logo()
 
         return self.data
+
+    def merge_paquetes(self):
+        """Marca las líneas de los .md (J. Arboleda, TR-001) con su informe del
+        transmittal y agrega las líneas del paquete D. Gómez (TR-002), que se generan
+        localmente con scripts/generar_lineas_dg.py porque su fuente (carpeta 22,
+        CAESAR II v15) no está en el repositorio."""
+        data_dir = self.root_dir / 'dashboard' / '_data'
+        docs = {}
+        tj = data_dir / 'transmittal.json'
+        if tj.exists():
+            for grp in json.loads(tj.read_text(encoding='utf-8')).get('grupos', []):
+                for doc in grp.get('documentos', []):
+                    docs[doc['linea']] = (grp['transmittal'], doc)
+        for linea in self.data['lineas']:
+            linea.setdefault('elaboro', 'J.ARBOLEDA')
+            tr, doc = docs.get(linea['id'], ('TR-001', {}))
+            linea.setdefault('transmittal', tr)
+            linea.setdefault('codigo_doc', doc.get('codigo'))
+            linea.setdefault('informe_pdf', doc.get('pdf'))
+        dg = data_dir / 'lineas_dgomez.json'
+        if dg.exists():
+            ids = {l['id'] for l in self.data['lineas']}
+            for linea in json.loads(dg.read_text(encoding='utf-8')).get('lineas', []):
+                if linea['id'] not in ids:
+                    self.data['lineas'].append(linea)
 
     def save_json(self, output_path: str):
         """Guarda los datos parseados en formato JSON"""

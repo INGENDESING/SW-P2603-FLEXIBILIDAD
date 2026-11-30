@@ -29,6 +29,9 @@
             <p class="hero-subtitle">Análisis de Flexibilidad de Tuberías | Smurfit Westrock</p>
         </section>
 
+        <!-- Filtro por elaborador (TR-001 J.ARBOLEDA / TR-002 D.GOMEZ) -->
+        <div class="filtro-autor" role="tablist" aria-label="Filtrar por elaborador" id="filtro"></div>
+
         <!-- Stats Generales -->
         <section class="stats" id="stats">
             <div class="stat-card">
@@ -41,7 +44,7 @@
             </div>
             <div class="stat-card">
                 <div class="stat-value" id="stat-ratio">--%</div>
-                <div class="stat-label">Ratio Máximo</div>
+                <div class="stat-label" id="stat-ratio-label">Ratio Máximo</div>
             </div>
             <div class="stat-card">
                 <div class="stat-value mono" id="stat-date">--</div>
@@ -71,15 +74,17 @@
                         <tr>
                             <th>ID</th>
                             <th>Línea</th>
+                            <th>Elaboró</th>
                             <th>Estado</th>
                             <th>Ratio Máx.</th>
                             <th>Nodo Crítico</th>
-                            <th>Fecha</th>
+                            <th>Caso</th>
+                            <th>Informe</th>
                         </tr>
                     </thead>
                     <tbody id="lineas-tbody">
                         <tr>
-                            <td colspan="6" class="text-center">Cargando datos...</td>
+                            <td colspan="8" class="text-center">Cargando datos...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -109,180 +114,162 @@
     <script src="assets/js/images.js"></script>
     <script src="assets/js/charts.js"></script>
     <script>
-        // Cargar datos y renderizar
+        const GRUPOS = [
+            ['TODOS', 'Todos'],
+            ['J.ARBOLEDA', 'TR-001 · J.ARBOLEDA'],
+            ['D.GOMEZ', 'TR-002 · D.GOMEZ']
+        ];
+        let DATA = null;
+        let charts = [];
+
+        function esc(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // Estado de cumplimiento: sin datos nunca se pinta como fallido
+        function estado(linea) {
+            const c = linea.compliance || {};
+            if (typeof c.passed !== 'boolean') return { cls: 'no-data', txt: '? SIN DATOS', has: false };
+            return c.passed ? { cls: 'passed', txt: '✓ PASSED', has: true } : { cls: 'failed', txt: '✗ FAILED', has: true };
+        }
+
         async function loadData() {
             try {
                 const response = await fetch('_data/lineas.json');
-                const data = await response.json();
+                DATA = await response.json();
+                document.getElementById('stat-date').textContent = DATA.ultima_actualizacion;
+                document.getElementById('last-update').textContent = DATA.ultima_actualizacion;
 
-                // Actualizar stats
-                document.getElementById('stat-total').textContent = data.total_lineas;
-                document.getElementById('stat-date').textContent = data.ultima_actualizacion;
+                const filtro = document.getElementById('filtro');
+                filtro.innerHTML = GRUPOS.map(([v, t]) => {
+                    const n = v === 'TODOS' ? DATA.lineas.length : DATA.lineas.filter(l => l.elaboro === v).length;
+                    return `<button type="button" role="tab" data-valor="${v}" aria-selected="${v === 'TODOS'}">${esc(t)} <span class="filtro-n">${n}</span></button>`;
+                }).join('');
+                filtro.addEventListener('click', e => { const b = e.target.closest('button'); if (b) aplicar(b.dataset.valor); });
 
-                // Calcular stats
-                let passedCount = 0;
-                let maxRatio = 0;
-                data.lineas.forEach(linea => {
-                    if (linea.compliance && linea.compliance.passed) passedCount++;
-                    if (linea.compliance && linea.compliance.max_ratio_pct > maxRatio) {
-                        maxRatio = linea.compliance.max_ratio_pct;
-                    }
-                });
-
-                document.getElementById('stat-passed').textContent = passedCount;
-                document.getElementById('stat-ratio').textContent = maxRatio.toFixed(1) + '%';
-                document.getElementById('last-update').textContent = data.ultima_actualizacion;
-
-                // Renderizar tabla
-                renderTable(data.lineas);
-
-                // Renderizar grid
-                renderGrid(data.lineas);
-
-                // Renderizar gráficas
-                renderCharts(data);
-
+                const hash = decodeURIComponent(location.hash.slice(1));
+                const porHash = { 'TR-001': 'J.ARBOLEDA', 'TR-002': 'D.GOMEZ' }[hash];
+                aplicar(porHash || 'TODOS');
             } catch (error) {
                 console.error('Error cargando datos:', error);
                 document.getElementById('lineas-tbody').innerHTML =
-                    '<tr><td colspan="6" class="text-center">Error al cargar datos</td></tr>';
+                    '<tr><td colspan="8" class="text-center">Error al cargar datos</td></tr>';
             }
+        }
+
+        function aplicar(valor) {
+            document.querySelectorAll('.filtro-autor button').forEach(b =>
+                b.setAttribute('aria-selected', b.dataset.valor === valor ? 'true' : 'false'));
+            const lineas = valor === 'TODOS' ? DATA.lineas : DATA.lineas.filter(l => l.elaboro === valor);
+
+            const passedCount = lineas.filter(l => l.compliance?.passed === true).length;
+            const conRatio = lineas.filter(l => estado(l).has);
+            const top = conRatio.reduce((a, l) => (!a || l.compliance.max_ratio_pct > a.compliance.max_ratio_pct) ? l : a, null);
+            document.getElementById('stat-total').textContent = lineas.length;
+            document.getElementById('stat-passed').textContent = passedCount;
+            document.getElementById('stat-ratio').textContent = top ? top.compliance.max_ratio_pct.toFixed(1) + '%' : '--';
+            document.getElementById('stat-ratio-label').textContent = top ? `Ratio Máximo · ${top.id}` : 'Ratio Máximo';
+
+            renderTable(lineas);
+            renderGrid(lineas);
+            renderCharts(lineas);
+            // Las tarjetas se crean después de DOMContentLoaded: activar la carga diferida aquí
+            if (window.ImageUtils) window.ImageUtils.initLazyLoading();
         }
 
         function renderTable(lineas) {
             const tbody = document.getElementById('lineas-tbody');
             tbody.innerHTML = lineas.map(linea => {
-                const compliance = linea.compliance || {};
-                const hasData = typeof compliance.passed === 'boolean';
-                const passed = compliance.passed;
-                const ratio = compliance.max_ratio_pct || 0;
-                const node = compliance.max_node || '-';
-
+                const c = linea.compliance || {};
+                const e = estado(linea);
+                const pdf = linea.informe_pdf
+                    ? `<a class="link-pdf mono" href="${esc(linea.informe_pdf)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc((linea.codigo_doc || '').replace(/^.*-(DOCS-\d+)$/, '$1') || 'PDF')}</a>`
+                    : '-';
                 return `
-                    <tr onclick="window.location='linea.html?id=${linea.id}'" style="cursor: pointer;">
-                        <td class="mono">${linea.id}</td>
-                        <td>${linea.nombre}</td>
-                        <td>
-                            <span class="linea-status ${hasData ? (passed ? 'passed' : 'failed') : 'no-data'}">
-                                ${hasData ? (passed ? '✓ PASSED' : '✗ FAILED') : '? SIN DATOS'}
-                            </span>
-                        </td>
-                        <td class="mono">${hasData ? ratio.toFixed(1) + '%' : '-'}</td>
-                        <td class="mono">${hasData ? node : '-'}</td>
-                        <td>${linea.fecha_analisis}</td>
+                    <tr onclick="window.location='linea.html?id=${encodeURIComponent(linea.id)}'" style="cursor: pointer;">
+                        <td class="mono">${esc(linea.id)}</td>
+                        <td>${esc(linea.nombre)}</td>
+                        <td><span class="autor-tag">${esc(linea.elaboro || '-')}</span></td>
+                        <td><span class="linea-status ${e.cls}">${e.txt}</span></td>
+                        <td class="mono">${e.has ? c.max_ratio_pct.toFixed(1) + '%' : '-'}</td>
+                        <td class="mono">${e.has ? esc(c.max_node ?? '-') : '-'}</td>
+                        <td class="mono caso-cell">${e.has ? esc(c.loadcase || '-') : '-'}</td>
+                        <td>${pdf}</td>
                     </tr>
                 `;
-            }).join('');
+            }).join('') || '<tr><td colspan="8" class="text-center">Sin líneas</td></tr>';
         }
 
         function renderGrid(lineas) {
             const grid = document.getElementById('lineas-grid');
             grid.innerHTML = lineas.map(linea => {
-                const compliance = linea.compliance || {};
-                const hasData = typeof compliance.passed === 'boolean';
-                const passed = compliance.passed;
-                const ratio = compliance.max_ratio_pct || 0;
-
-                // Ruta al isométrico (assets/iso/, generada por el parser)
+                const c = linea.compliance || {};
+                const e = estado(linea);
                 const isoPath = linea.isometrico || 'assets/iso/placeholder.png';
-
                 return `
-                    <div class="linea-card" onclick="window.location='linea.html?id=${linea.id}'">
-                        <img data-src="${isoPath}" alt="${linea.nombre}" class="linea-image lightbox-enabled loading">
+                    <div class="linea-card" onclick="window.location='linea.html?id=${encodeURIComponent(linea.id)}'">
+                        <img data-src="${esc(isoPath)}" alt="${esc(linea.nombre)}" class="linea-image lightbox-enabled loading">
                         <div class="linea-content">
-                            <div class="linea-id mono">${linea.id}</div>
-                            <div class="linea-title">${linea.nombre}</div>
-                            <span class="linea-status ${hasData ? (passed ? 'passed' : 'failed') : 'no-data'}">
-                                ${hasData ? (passed ? '✓ PASSED' : '✗ FAILED') : '? SIN DATOS'}
-                            </span>
-                            <div class="linea-ratio mono">Ratio: ${ratio.toFixed(1)}%</div>
+                            <div class="linea-id mono">${esc(linea.id)} <span class="autor-tag">${esc(linea.elaboro || '')}</span></div>
+                            <div class="linea-title">${esc(linea.nombre)}</div>
+                            <span class="linea-status ${e.cls}">${e.txt}</span>
+                            <div class="linea-ratio mono">Ratio: ${e.has ? c.max_ratio_pct.toFixed(1) + '%' : '-'}</div>
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        function renderCharts(data) {
+        function renderCharts(lineas) {
             const ctx1 = document.getElementById('compliance-chart');
             const ctx2 = document.getElementById('status-chart');
+            if (!ctx1 || !ctx2 || typeof Chart === 'undefined') return;
+            charts.forEach(ch => ch.destroy());
+            charts = [];
 
-            if (!ctx1 || !ctx2) return;
+            const labels = lineas.map(l => l.id);
+            const ratios = lineas.map(l => estado(l).has ? l.compliance.max_ratio_pct : null);
+            const colors = ratios.map(r => r === null ? '#94a3b8' : r < 80 ? '#10b981' : r < 95 ? '#f59e0b' : '#ef4444');
 
-            // Datos para gráfica de compliance
-            const labels = data.lineas.map(l => l.id);
-            const ratios = data.lineas.map(l => l.compliance?.max_ratio_pct || 0);
-            const colors = ratios.map(r => r < 80 ? '#10b981' : r < 95 ? '#f59e0b' : '#ef4444');
-
-            // Gráfica de barras: Ratios de compliance
-            new Chart(ctx1, {
+            charts.push(new Chart(ctx1, {
                 type: 'bar',
                 data: {
                     labels: labels,
-                    datasets: [{
-                        label: 'Ratio de Compliance (%)',
-                        data: ratios,
-                        backgroundColor: colors,
-                        borderColor: colors,
-                        borderWidth: 1
-                    }]
+                    datasets: [{ label: 'Ratio de Compliance (%)', data: ratios, backgroundColor: colors, borderColor: colors, borderWidth: 1 }]
                 },
                 options: {
                     responsive: true,
+                    maintainAspectRatio: false,
                     plugins: {
                         legend: { display: false },
-                        title: {
-                            display: true,
-                            text: 'Ratio de Compliance por Línea',
-                            color: '#475569'
-                        }
+                        title: { display: true, text: 'Ratio de Compliance por Línea (%)', color: '#475569' }
                     },
                     scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: 'rgba(0, 0, 0, 0.06)' },
-                            ticks: { color: '#64748b' }
-                        },
-                        x: {
-                            grid: { display: false },
-                            ticks: { color: '#64748b' }
-                        }
+                        y: { beginAtZero: true, suggestedMax: 100, grid: { color: 'rgba(0, 0, 0, 0.06)' }, ticks: { color: '#64748b' } },
+                        x: { grid: { display: false }, ticks: { color: '#64748b', autoSkip: false, maxRotation: 90, minRotation: 45, font: { size: 10 } } }
                     }
                 }
-            });
+            }));
 
-            // Gráfica de pie: Estados
-            const passedCount = data.lineas.filter(l => l.compliance?.passed).length;
-            const failedCount = data.total_lineas - passedCount;
-
-            new Chart(ctx2, {
+            const passed = lineas.filter(l => l.compliance?.passed === true).length;
+            const failed = lineas.filter(l => l.compliance?.passed === false).length;
+            const sinDatos = lineas.length - passed - failed;
+            const dl = ['PASSED', 'FAILED'], dv = [passed, failed], dc = ['#10b981', '#ef4444'];
+            if (sinDatos) { dl.push('SIN DATOS'); dv.push(sinDatos); dc.push('#94a3b8'); }
+            charts.push(new Chart(ctx2, {
                 type: 'doughnut',
-                data: {
-                    labels: ['PASSED', 'FAILED'],
-                    datasets: [{
-                        data: [passedCount, failedCount],
-                        backgroundColor: ['#10b981', '#ef4444'],
-                        borderColor: ['#10b981', '#ef4444'],
-                        borderWidth: 1
-                    }]
-                },
+                data: { labels: dl, datasets: [{ data: dv, backgroundColor: dc, borderColor: dc, borderWidth: 1 }] },
                 options: {
                     responsive: true,
+                    maintainAspectRatio: false,
                     plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: { color: '#475569' }
-                        },
-                        title: {
-                            display: true,
-                            text: 'Distribución de Estados',
-                            color: '#475569'
-                        }
+                        legend: { position: 'bottom', labels: { color: '#475569' } },
+                        title: { display: true, text: 'Distribución de Estados', color: '#475569' }
                     }
                 }
-            });
+            }));
         }
 
-        // Inicializar
         document.addEventListener('DOMContentLoaded', loadData);
     </script>
 
@@ -295,7 +282,15 @@
 
         .chart-wrapper {
             position: relative;
-            height: 300px;
+            height: 320px;
+        }
+
+        .caso-cell { font-size: 0.75rem; white-space: nowrap; }
+        .link-pdf { font-size: 0.8rem; color: var(--accent-blue); text-decoration: none; white-space: nowrap; }
+        .link-pdf:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .charts-container { grid-template-columns: 1fr; }
         }
     </style>
 </body>

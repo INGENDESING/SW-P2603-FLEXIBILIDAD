@@ -98,6 +98,7 @@
                             <div class="tr-num mono">${esc(g.transmittal)}</div>
                             <h2>Elaborados por ${esc(g.elaboro)}</h2>
                             <p class="tr-desc">${esc(g.descripcion)} · ${esc(g.rango)}</p>
+                            ${g.correo ? `<p class="tr-desc">Contacto: <a href="mailto:${esc(g.correo)}">${esc(g.correo)}</a></p>` : ''}
                         </div>
                         <div class="tr-meta">
                             <div><strong>${g.total}</strong> informes</div>
@@ -178,6 +179,8 @@
         .tr-head h2 { margin: 0.15rem 0; }
         .tr-num { font-size: 0.8rem; font-weight: 600; color: var(--accent-blue); letter-spacing: 0.04em; }
         .tr-desc { color: var(--text-secondary); font-size: 0.875rem; margin: 0; }
+        .tr-desc a { color: var(--accent-blue); text-decoration: none; }
+        .tr-desc a:hover { text-decoration: underline; }
         .tr-meta { font-size: 0.875rem; color: var(--text-secondary); text-align: right; display: grid; gap: 0.15rem; align-content: start; }
         .tr-codigo { white-space: nowrap; font-size: 0.8rem; }
         .tr-titulo { font-weight: 500; }

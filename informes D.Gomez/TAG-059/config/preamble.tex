@@ -65,3 +65,7 @@ headheight=3.0cm, headsep=0.3cm]{geometry}
 \input{config/datos_proyecto.tex}
 
 % \journal definido en main.tex
+
+% DML: etiqueta del correo del autor correspondiente en espanol
+\usepackage{etoolbox}
+\patchcmd{\printFirstPageNotes}{Email address:}{Correo electr\'{o}nico:}{}{\PackageWarning{dml}{No se pudo traducir la etiqueta del correo}}

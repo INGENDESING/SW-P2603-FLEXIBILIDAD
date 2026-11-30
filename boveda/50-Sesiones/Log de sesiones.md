@@ -142,3 +142,7 @@ Luego reportar al usuario: estado global, última tarea, pendientes y próximo p
   - Tubería de 10" partida en x=578.9, 912.0 y 1118.4 (soporte SP-04 ANCH); tubería de 10" partida en x=1961.4 e integrado niple stub 4" hacia la válvula de drenaje.
   - Verificación topológica: 1 solo componente conexo (`grupos_conexos == 1`), 0 duplicados, 0 solapes, 5 extremos libres físicos exactos coincidentes con el trazado.
   - Archivo saneado listo para importación en CAESAR II 2019: `21 SUCCION BOMBA PP30SR19/5000.pcf` (24 238 bytes).
+
+### 2026-11-30 (cierre: correos y portal completo)
+- Correo del autor correspondiente en los 28 informes (proyectos2@ / david.gomez@) y etiqueta «Correo electrónico». Los 28 PDF se recompilaron con las mismas páginas.
+- Portal: Inicio y Técnico muestran las 30 líneas (14 TR-001 J.ARBOLEDA + 16 TR-002 D.GOMEZ) con filtro por elaborador. Técnico añade casos evaluados, selector de caso y esfuerzos por nodo. La ficha de línea enlaza al PDF del informe. El Transmittal muestra el correo de contacto. Ver [[Decisiones y lecciones]].

@@ -94,3 +94,10 @@ Registro de por qué se hizo cada cosa y errores ya resueltos. **Consultar antes
 - **Lección**: editar .tex con Write/Edit, nunca con python/heredoc desde la terminal: la terminal colapsa las barras invertidas (`\textdegree` quedó como TAB + "extdegree"). Verificar con `grep -nP "[\x00-\x08\x0B\x0C\x0E-\x1F]" sections/*.tex`.
 - **Lección**: babel-spanish pone coma decimal dentro de `\num` → `\decimalpoint` al inicio de `01_frontmatter.tex`.
 - Fecha de corrida posterior a la de emisión (PCF 307): se omite del texto; el usuario pidió incluir la línea con las fechas dadas.
+
+## Portal web con las 30 líneas y correos de autor (2026-11-30)
+
+- **Correos de autor correspondiente** (dados por el usuario): J. Arboleda `proyectos2@dmlsas.com`, D. Gómez `david.gomez@dmlsas.com`. Distintos del correo del pie de página (`administrativo@dmlsas.com.co`, membrete). La etiqueta inglesa de elsarticle «Email address» se traduce con etoolbox `patchcmd` sobre `printFirstPageNotes`, al final de `config/preamble.tex`.
+- **Líneas D. Gómez en Inicio/Técnico**: la carpeta 22 (CAESAR v15) no está en git, así que el workflow no puede parsearla. Solución: `scripts/generar_lineas_dg.py` genera `dashboard/_data/lineas_dgomez.json` (versionado) y `parse_caesar_md.py::merge_paquetes()` lo fusiona en `lineas.json` en cada corrida del workflow. Cada línea lleva `elaboro`, `transmittal`, `codigo_doc` e `informe_pdf` (tomados de transmittal.json).
+- **Lección**: no regenerar `lineas.json` localmente con el parser completo, porque hay .md locales no versionados (SIM-022, carpeta 21) que el workflow no ve. Se fusiona sobre el JSON actual.
+- **Lección**: las imágenes con carga diferida del Inicio se creaban después del `initLazyLoading` de images.js. Ahora se llama de nuevo tras cada render.

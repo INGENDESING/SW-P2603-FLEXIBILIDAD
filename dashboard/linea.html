@@ -40,7 +40,7 @@
 
         <!-- Isométrico Grande -->
         <section class="card mb-lg">
-            <h2>Isométrico</h2>
+            <h2 id="titulo-iso">Isométrico</h2>
             <div class="isometrico-container">
                 <img id="linea-isometrico" src="" alt="Isométrico" class="isometrico-img">
             </div>
@@ -110,9 +110,17 @@
         <!-- Link al archivo original -->
         <section class="card">
             <h2>Descargas</h2>
-            <a id="download-md" href="" class="download-btn" download>
-                <span>⬇</span> Descargar Reporte Original (.md)
-            </a>
+            <div class="descargas">
+                <a id="download-pdf" href="#" class="download-btn" target="_blank" rel="noopener" style="display: none;">
+                    <span>⬇</span> <span id="download-pdf-label">Informe (.pdf)</span>
+                </a>
+                <a id="download-md" href="" class="download-btn" download>
+                    <span>⬇</span> Descargar Reporte Original (.md)
+                </a>
+                <a id="link-tecnico" href="tecnico.html" class="download-btn">
+                    <span>›</span> Ver datos técnicos completos
+                </a>
+            </div>
         </section>
     </main>
 
@@ -165,7 +173,15 @@
             // Breadcrumb y títulos
             document.getElementById('linea-id').textContent = linea.id;
             document.getElementById('linea-titulo').textContent = linea.nombre;
-            document.getElementById('linea-subtitulo').textContent = `Job: ${linea.job_name} | Fecha: ${linea.fecha_analisis}`;
+            document.getElementById('linea-subtitulo').textContent = [
+                `Job: ${linea.job_name}`,
+                `Fecha: ${linea.fecha_analisis}`,
+                linea.elaboro ? `Elaboró: ${linea.elaboro}${linea.transmittal ? ' (' + linea.transmittal + ')' : ''}` : '',
+                linea.codigo_doc ? `Documento: ${linea.codigo_doc}` : '',
+                linea.norma ? `ASME ${linea.norma}` : ''
+            ].filter(Boolean).join(' | ');
+            const hIso = document.getElementById('titulo-iso');
+            if (hIso && linea.transmittal === 'TR-002') hIso.textContent = 'Vista del modelo';
 
             // Isométrico (ruta relativa a dashboard/, copiada por el parser)
             const isoPath = linea.isometrico || 'assets/iso/placeholder.png';
@@ -205,7 +221,16 @@
             document.getElementById('allowable').textContent = hasData ? (c.allowable_kpa || 0).toFixed(0) + ' kPa' : '-';
 
             // Descarga del reporte original (copiado a dashboard/assets/md/)
-            document.getElementById('download-md').href = linea.reporte_md || '#';
+            const md = document.getElementById('download-md');
+            if (linea.reporte_md) md.href = linea.reporte_md; else md.style.display = 'none';
+            if (linea.informe_pdf) {
+                const pdf = document.getElementById('download-pdf');
+                pdf.href = linea.informe_pdf;
+                pdf.style.display = '';
+                document.getElementById('download-pdf-label').textContent =
+                    `Informe ${linea.codigo_doc ? linea.codigo_doc.replace(/^.*-(DOCS-\d+)$/, '$1') + ' ' : ''}(.pdf)`;
+            }
+            document.getElementById('link-tecnico').href = `tecnico.html?id=${encodeURIComponent(linea.id)}`;
 
             // Tabla de desplazamientos
             renderDisplacementsTable(linea);
@@ -446,6 +471,8 @@
             font-weight: 500;
             transition: all var(--transition-normal);
         }
+
+        .descargas { display: flex; flex-wrap: wrap; gap: var(--spacing-md); }
 
         .download-btn:hover {
             background: rgba(0, 245, 255, 0.1);
