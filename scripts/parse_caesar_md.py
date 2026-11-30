@@ -326,7 +326,9 @@ class CaesarParser:
             # que son salidas gráficas de CAESAR, no el isométrico de Plant 3D).
             # Se prefiere PCF*; hoy los PCF*.png/.jpeg viven en Graficas/.
             iso_src = None
-            for ext in ['*.png', '*.jpeg', '*.jpg']:
+            # Mayúsculas incluidas: en el runner Linux glob distingue mayúsculas
+            # (p. ej. PCF-302.JPG de SIM-021); en Windows el orden no cambia.
+            for ext in ['*.png', '*.jpeg', '*.jpg', '*.PNG', '*.JPEG', '*.JPG']:
                 iso_files = [f for f in md_path.parent.glob(ext)
                              if not f.name.startswith('ResultadosGraficos')]
                 graf_dir = md_path.parent / 'Graficas'
